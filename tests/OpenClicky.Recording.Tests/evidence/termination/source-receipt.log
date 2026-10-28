@@ -1,0 +1,39 @@
+
+Algorithm : SHA256
+Hash      : F38CD4149DEF6972009672B3289B1CB97D80C425A2535C55F153B3ECE3558CD2
+Path      : D:\OpenClicky\.codex-build\aside-recording-engine-20261028\apps\windows\OpenClicky.Recording\Contract.cs
+
+Algorithm : SHA256
+Hash      : 34A79FB66ACF3967FACCC42ECA960BCF87F6D367180EABB6DC740FB42DFF6140
+Path      : D:\OpenClicky\.codex-build\aside-recording-engine-20261028\apps\windows\OpenClicky.Recording\FfmpegRecorder.cs
+
+Algorithm : SHA256
+Hash      : F394D593A89C060A3126B2B2FDA07E0A09E5FAD52AFDFB0A21CBB851FBF796E3
+Path      : D:\OpenClicky\.codex-build\aside-recording-engine-20261028\apps\windows\OpenClicky.Recording\PendingRecordingTermination.cs
+
+Algorithm : SHA256
+Hash      : 10E5D1CFCC7F40F6D7D5A5BD76724FC74A10195F9674B18A9D2B67C4EBBDFF0B
+Path      : D:\OpenClicky\.codex-build\aside-recording-engine-20261028\apps\windows\OpenClicky.Recording\ProcessBoundary.cs
+
+Algorithm : SHA256
+Hash      : 3CFCE54331E52BF95D3D1EDC45DBBCF4931DA7042E8724062A8D0412A6A9060C
+Path      : D:\OpenClicky\.codex-build\aside-recording-engine-20261028\apps\windows\OpenClicky.Recording\RecordingSession.cs
+
+Algorithm : SHA256
+Hash      : 26C765E560DA25136610CF4DF52E9CD1661D50D7721593AEA466A9ED3CEE40EB
+Path      : D:\OpenClicky\.codex-build\aside-recording-engine-20261028\tests\OpenClicky.Recording.Tests\FaultTests.cs
+
+Algorithm : SHA256
+Hash      : 3E96E7131CA12542AC4C449900E9EC850F22DEE55FA847BD1D81EE432D820278
+Path      : D:\OpenClicky\.codex-build\aside-recording-engine-20261028\tests\OpenClicky.Recording.Tests\RecorderTests.cs
+
+Algorithm : SHA256
+Hash      : 48212B4FAC50E1AB0B060C9C94FB8D39BBC217909DE38EAB73C095BCF4EAFB43
+Path      : D:\OpenClicky\.codex-build\aside-recording-engine-20261028\tests\OpenClicky.Recording.Tests\SyntheticTests.cs
+
+Algorithm : SHA256
+Hash      : B96B1C8F1D541899D049956567AF1C08C1E5C65C33CBBDD5F4C7CF03EDD374C0
+Path      : D:\OpenClicky\.codex-build\aside-recording-engine-20261028\tests\OpenClicky.Recording.Tests\TerminationRegressionTests.cs
+
+Encoder inventory after full tests:
+No ffmpeg/ffprobe processes observed.
