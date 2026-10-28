@@ -1186,6 +1186,9 @@ public sealed class TalkOrchestrator : IDisposable
         }
         finally
         {
+            // Early returns also own the background take. Drain it before announcing Idle or
+            // releasing the turn, so its gesture cannot outlive the turn that consumed it.
+            await highlight.ConfigureAwait(false);
             if (entered) _currentTurnRequiresScreen = true;
             if (walkthrough is not null)
             {
