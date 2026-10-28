@@ -18,5 +18,5 @@ $p.WaitForExit()
 $code = $p.ExitCode
 Set-Content (Join-Path $evidence 'smoke-exit.txt') $code
 $latest = Get-ChildItem (Join-Path $bin 'synthetic-meeting-evidence') -Directory | Sort-Object LastWriteTimeUtc -Descending | Select-Object -First 1
-if ($latest) { Copy-Item $latest.FullName (Join-Path $evidence 'run') -Recurse -Force; Get-Content (Join-Path $latest.FullName 'result.log') }
+if ($latest) { New-Item -ItemType Directory -Force (Join-Path $evidence 'run') | Out-Null; Copy-Item (Join-Path $latest.FullName '*') (Join-Path $evidence 'run') -Recurse -Force; Get-Content (Join-Path $latest.FullName 'result.log') }
 exit $code

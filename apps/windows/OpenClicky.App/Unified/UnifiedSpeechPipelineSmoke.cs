@@ -62,7 +62,8 @@ internal static class UnifiedSpeechPipelineSmoke
             File.WriteAllText(Path.Combine(folder, "stored-record.json"), JsonSerializer.Serialize(saved, new JsonSerializerOptions { WriteIndented = true }));
             File.WriteAllText(Path.Combine(folder, "stored-notes.md"), meeting.Export(saved.Id, saved.Revision));
             log.WriteLine("TRANSCRIPT: " + transcript);
-            log.WriteLine($"COVERAGE: {saved.Segments.Count} fixed-window segment(s), {saved.Notes.Count} verbatim source-linked note(s), {saved.Notes.Count(n => n.IsAction)} literal ACTION:-prefixed action note(s). No semantic decision/action extraction claim.");
+            log.WriteLine($"COVERAGE: {saved.Segments.Count} fixed-window segment(s), {saved.Notes.Count} verbatim source-linked note(s), {saved.Notes.Count(n => n.IsAction)} explicit sentence-cue action candidate(s). No semantic decision/action extraction claim.");
+            Require(saved.Notes.Count(n => n.IsAction) == 1, "Expected one explicit-cue action candidate");
             Require(transcript.Contains("blue", StringComparison.OrdinalIgnoreCase) && transcript.Contains("Friday", StringComparison.OrdinalIgnoreCase), "Synthetic decision/action content not recognized");
             Require(fake.Created == 1 && fake.Source is { Running: false, Disposed: true, StopCount: 1 }, "Fixture capture owner still active");
             Require(File.Exists(meeting.MediaPath(saved.Id, "playback.wav")), "Canonical playback missing");
