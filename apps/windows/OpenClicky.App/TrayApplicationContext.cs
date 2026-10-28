@@ -96,7 +96,7 @@ internal sealed partial class TrayApplicationContext : ApplicationContext
             _mic,
             () => _dictationActive
                 ? DictationWhisperPlan() is { } dictation
-                    ? new LocalWhisperSttClient(NewSttMic(), _whisperRuntime, dictation, WhisperPrompt.FromDictionary(_settings.DictionaryWords ?? []), Log)
+                    ? new LocalWhisperSttClient(NewSttMic(), _whisperRuntime, dictation, CurrentDictationPrompt(), Log)
                     : _settings.UseWindowsSpeech ? new LocalSpeechSttClient() : null
                 : _settings.UseWindowsSpeech || _settings.AuthProvider != AuthProvider.OpenRouter
                 ? TalkWhisperPlan() is { } talk
@@ -279,6 +279,7 @@ internal sealed partial class TrayApplicationContext : ApplicationContext
         };
 
         _tray.ContextMenuStrip = BuildTrayMenu();
+        InitializeUnifiedWorkspace();
         _home.SetToolsMenu(BuildClassicToolsMenu());
         _tray.DoubleClick += (_, _) => ShowHome();
         WireShellEvents();
@@ -1428,12 +1429,12 @@ internal sealed partial class TrayApplicationContext : ApplicationContext
 
     protected override void ExitThreadCore()
     {
+        if (!_unifiedExitConfirmed) { _ = ConfirmUnifiedExitAsync(); return; }
         CloseReplay();
         _lifetime.Cancel();
         DisposeShell();
         CancelAllRuns();
-        _talk.Dispose();
-        _whisperRuntime.Dispose();
+
         _physicalInput.Dispose();
         _guideTimer.Dispose();
         _capture.Dispose();
@@ -1445,12 +1446,6 @@ internal sealed partial class TrayApplicationContext : ApplicationContext
         _home.Dispose();
         _sandbox?.Dispose();
         _submissionCts?.Cancel();
-        Task.Run(async () =>
-        {
-            try { if (_workspaceRuntime is not null) await _workspaceRuntime.DisposeAsync(); } catch { }
-            try { if (_agUi is not null) await _agUi.DisposeAsync(); } catch { }
-            try { if (_browserBridge is not null) await _browserBridge.DisposeAsync(); } catch { }
-        }).Wait(TimeSpan.FromSeconds(5));
         base.ExitThreadCore();
     }
 
@@ -1563,3 +1558,4 @@ internal static class DebugLog
         }
     }
 }
+

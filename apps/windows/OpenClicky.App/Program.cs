@@ -12,6 +12,23 @@ internal static class Program
             Environment.ExitCode = ChromeBridgeNativeHostApp.RunAsync(args, Console.OpenStandardInput(), Console.OpenStandardOutput(), CancellationToken.None).GetAwaiter().GetResult();
             return;
         }
+        if (args.Contains("--unified-mvp-smoke"))
+        {
+            Environment.ExitCode = UnifiedCompositionSmoke.RunAsync().GetAwaiter().GetResult();
+            return;
+        }
+        if (args.Contains("--unified-mvp"))
+        {
+            using var isolatedMutex = new Mutex(true, @"Local\OpenClicky.UnifiedMvp", out var isolatedNew);
+            if (!isolatedNew) { Environment.ExitCode = 2; return; }
+            ApplicationConfiguration.Initialize();
+            Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
+            Application.ThreadException += (_, e) => LogUnhandled("unified-ui", e.Exception);
+            try { using var isolated = new UnifiedMvpApplicationContext(); Application.Run(isolated); }
+            catch (Exception e) { LogUnhandled("unified-start", e); Environment.ExitCode = 1; }
+            finally { isolatedMutex.ReleaseMutex(); }
+            return;
+        }
         using var reopenRequest = new EventWaitHandle(false, EventResetMode.AutoReset, @"Local\OpenClicky.App.OpenWorkspace");
         // Prevent a second tray host from fighting over the same PTT hook / Credential Manager session.
         _singleInstance = new Mutex(initiallyOwned: true, @"Local\OpenClicky.App.SingleInstance", out var createdNew);
@@ -75,3 +92,4 @@ internal static class Program
         _singleInstance = null;
     }
 }
+
