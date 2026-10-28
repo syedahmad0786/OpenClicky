@@ -116,7 +116,9 @@ describe("shell contract", () => {
 
   it("knows every sidebar section and settings action", () => {
     expect(settingsSections).toHaveLength(17);
-    expect(settingsActions).toHaveLength(58);
+    expect(settingsActions).toHaveLength(60);
+    expect(settingsActions).toContain("dictation.tools");
+    expect(settingsActions).toContain("connector.edit");
     expect(settingsSections).not.toContain("billing");
     expect(settingsActions).not.toContain("formatDisk");
   });
