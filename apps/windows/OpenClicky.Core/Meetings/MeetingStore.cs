@@ -176,6 +176,16 @@ public sealed class MeetingStore
         return results.AsReadOnly();
     }
 
+    public IReadOnlyList<MeetingSession> List(int limit = 100)
+    {
+        if (limit < 1 || limit > 100) throw new ArgumentOutOfRangeException(nameof(limit));
+        using var connection = Open(); using var command = connection.CreateCommand();
+        command.CommandText = "SELECT content,revision FROM meeting_records ORDER BY rowid DESC LIMIT $limit";
+        command.Parameters.AddWithValue("$limit", limit); using var reader = command.ExecuteReader();
+        var result = new List<MeetingSession>(); long bytes = 0;
+        while (reader.Read()) { var json = reader.GetString(0); bytes += Encoding.UTF8.GetByteCount(json); if (bytes > MaxSearchBytes) break; result.Add(Decode(json, reader.GetInt64(1))); }
+        return result;
+    }
     public bool Delete(string id)
     {
         MeetingSession.ValidateId(id);
@@ -207,3 +217,4 @@ public sealed class MeetingStore
         return count;
     }
 }
+
