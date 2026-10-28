@@ -60,7 +60,8 @@ public class OwnedJobSessionTests
             _=> {cancel.Cancel();return Task.FromResult<IOwnedBrowserAutomationHost>(new Host());},
             _=> {constructed=true;throw new Exception();},Identity,cancel.Token));
         Assert.False(constructed);
-    }    [Fact] public void RouteSnapshotSurvivesLaterPersistedSelection()
+    }
+    [Fact] public void RouteSnapshotSurvivesLaterPersistedSelection()
     {
         var root=Path.Combine(Path.GetTempPath(),"owned-route-fixture-"+Guid.NewGuid().ToString("N"));var file=Path.Combine(root,"connection.json");
         try {
@@ -70,4 +71,16 @@ public class OwnedJobSessionTests
             BrowserConnectionStore.Save(file,new(OwnedWorkspaceId:"second"));
             Assert.Equal("first",sent.WorkspaceId);Assert.Equal("second",BrowserConnectionStore.Load(file).OwnedWorkspaceId);
         } finally {if(Directory.Exists(root))Directory.Delete(root,true);}
+    }    // Source-boundary checks complement executed factory tests; they do not claim a live parent queue journey.
+    [Fact] public void ParentQueueCapturesRouteBeforeRunAndSteeringPreservesIt()
+    {
+        var root=new DirectoryInfo(AppContext.BaseDirectory);
+        while(root is not null && !File.Exists(Path.Combine(root.FullName,"OpenClicky.sln")))root=root.Parent;
+        Assert.NotNull(root);
+        var source=File.ReadAllText(Path.Combine(root!.FullName,"apps/windows/OpenClicky.App/Work/TrayApplicationContext.Work.cs"));
+        Assert.Contains("BrowserRoute { get; init; } = ReadBrowserRoute();",source);
+        Assert.Contains("_queuedStarts[jobId] = new(followUp, routineId, fromTalk, before);",source);
+        Assert.Contains("queued with { Ask = ask }",source);
+        Assert.Contains("CaptureBrowserRoute(run, queued?.BrowserRoute);",source);
+        Assert.DoesNotContain("CaptureBrowserRoute(run);",source);
     }}
