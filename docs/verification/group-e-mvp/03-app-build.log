@@ -1,0 +1,21 @@
+  Determining projects to restore...
+  Restored D:\OpenClicky\.codex-build\aside-e-jobs-mvp-20261028\apps\windows\OpenClicky.Agent\OpenClicky.Agent.csproj (in 324 ms).
+  Restored D:\OpenClicky\.codex-build\aside-e-jobs-mvp-20261028\apps\windows\OpenClicky.Capture\OpenClicky.Capture.csproj (in 324 ms).
+  Restored D:\OpenClicky\.codex-build\aside-e-jobs-mvp-20261028\apps\windows\OpenClicky.Overlay\OpenClicky.Overlay.csproj (in 324 ms).
+  Restored D:\OpenClicky\.codex-build\aside-e-jobs-mvp-20261028\apps\windows\OpenClicky.Input\OpenClicky.Input.csproj (in 324 ms).
+  Restored D:\OpenClicky\.codex-build\aside-e-jobs-mvp-20261028\apps\windows\OpenClicky.App\OpenClicky.App.csproj (in 324 ms).
+  2 of 7 projects are up-to-date for restore.
+  OpenClicky.Core -> D:\OpenClicky\.codex-build\aside-e-jobs-mvp-20261028\apps\windows\OpenClicky.Core\bin\Release\net8.0\OpenClicky.Core.dll
+  OpenClicky.Input -> D:\OpenClicky\.codex-build\aside-e-jobs-mvp-20261028\apps\windows\OpenClicky.Input\bin\Release\net8.0-windows\OpenClicky.Input.dll
+  OpenClicky.Capture -> D:\OpenClicky\.codex-build\aside-e-jobs-mvp-20261028\apps\windows\OpenClicky.Capture\bin\Release\net8.0-windows10.0.19041.0\OpenClicky.Capture.dll
+  OpenClicky.Overlay -> D:\OpenClicky\.codex-build\aside-e-jobs-mvp-20261028\apps\windows\OpenClicky.Overlay\bin\Release\net8.0-windows\OpenClicky.Overlay.dll
+  OpenClicky.Providers -> D:\OpenClicky\.codex-build\aside-e-jobs-mvp-20261028\apps\windows\OpenClicky.Providers\bin\Release\net8.0\OpenClicky.Providers.dll
+  OpenClicky.Agent -> D:\OpenClicky\.codex-build\aside-e-jobs-mvp-20261028\apps\windows\OpenClicky.Agent\bin\Release\net8.0-windows\OpenClicky.Agent.dll
+  OpenClicky.App -> D:\OpenClicky\.codex-build\aside-e-jobs-mvp-20261028\apps\windows\OpenClicky.App\bin\Release\net8.0-windows10.0.19041.0\OpenClicky.App.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:08.03
+EXIT=0

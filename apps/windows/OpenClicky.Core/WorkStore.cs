@@ -457,6 +457,31 @@ public sealed class WorkStore
         }
     }
 
+    /// <summary>Only call after visible user confirmation. Atomically rejects a changed/deleted snapshot,
+    /// including changes from another store instance. No job is started and no schema migration is needed.</summary>
+    public Routine? ApplyRoutineChange(Routine expected, RoutineChange change, DateTimeOffset now, TimeZoneInfo zone, RoutineTiming? timing = null)
+    {
+        var next = RoutineChanges.Preview(expected, change, now, zone, timing);
+        lock (_sync)
+        {
+            using var connection = Open();
+            using var command = connection.CreateCommand();
+            command.CommandText = (next is null ? "DELETE FROM routines" : "UPDATE routines SET cadence=$cadence,minute_of_day=$minute,weekday_mask=$mask,interval_minutes=$interval,is_paused=$paused,next_run_at_utc=$next,consecutive_failures=$failures")
+                + " WHERE id=$id AND job_id=$job AND cadence=$oldCadence AND minute_of_day=$oldMinute AND weekday_mask=$oldMask AND interval_minutes=$oldInterval AND is_paused=$oldPaused AND next_run_at_utc=$oldNext AND last_run_at_utc IS $oldLast AND last_outcome=$oldOutcome AND consecutive_failures=$oldFailures";
+            void Add(string key, object? value) => command.Parameters.AddWithValue(key, value ?? DBNull.Value);
+            Add("$id", expected.Id); Add("$job", expected.JobId); Add("$oldCadence", expected.Cadence.ToString());
+            Add("$oldMinute", expected.MinuteOfDay); Add("$oldMask", expected.WeekdayMask); Add("$oldInterval", expected.IntervalMinutes);
+            Add("$oldPaused", expected.IsPaused ? 1 : 0); Add("$oldNext", Stamp(expected.NextRunAt));
+            Add("$oldLast", expected.LastRunAt is { } last ? Stamp(last) : null); Add("$oldOutcome", expected.LastOutcome); Add("$oldFailures", expected.ConsecutiveFailures);
+            if (next is not null)
+            {
+                Add("$cadence", next.Cadence.ToString()); Add("$minute", next.MinuteOfDay); Add("$mask", next.WeekdayMask); Add("$interval", next.IntervalMinutes);
+                Add("$paused", next.IsPaused ? 1 : 0); Add("$next", Stamp(next.NextRunAt)); Add("$failures", next.ConsecutiveFailures);
+            }
+            if (command.ExecuteNonQuery() != 1) throw new InvalidOperationException("The routine changed or was deleted. Review its current status and confirm again.");
+            return next;
+        }
+    }
     public void DeleteRoutine(string routineId)
     {
         lock (_sync)
