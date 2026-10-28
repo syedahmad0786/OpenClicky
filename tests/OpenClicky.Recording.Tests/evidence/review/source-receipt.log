@@ -1,0 +1,31 @@
+Recording validation receipt 2026-10-28T09:15:23.2497232+05:00
+
+Algorithm : SHA256
+Hash      : 765A9DF200F88A9EC32D778451B06C765AB2C5D8F48FCE0F7FECE7532DE134F1
+Path      : D:\OpenClicky\.codex-build\aside-recording-engine-20261028\apps\windows\OpenClicky.Recording\Contract.cs
+
+Algorithm : SHA256
+Hash      : 34A79FB66ACF3967FACCC42ECA960BCF87F6D367180EABB6DC740FB42DFF6140
+Path      : D:\OpenClicky\.codex-build\aside-recording-engine-20261028\apps\windows\OpenClicky.Recording\FfmpegRecorder.cs
+
+Algorithm : SHA256
+Hash      : 10E5D1CFCC7F40F6D7D5A5BD76724FC74A10195F9674B18A9D2B67C4EBBDFF0B
+Path      : D:\OpenClicky\.codex-build\aside-recording-engine-20261028\apps\windows\OpenClicky.Recording\ProcessBoundary.cs
+
+Algorithm : SHA256
+Hash      : C507E297DB97E7F1797347AEE67D03889FB88C6D116149CD98331F4ED240209B
+Path      : D:\OpenClicky\.codex-build\aside-recording-engine-20261028\apps\windows\OpenClicky.Recording\RecordingSession.cs
+
+Algorithm : SHA256
+Hash      : CD1017ED2ED0A5FCD6CCFD3D35DB719D16DC69665943F3EAA083A55CDE69B036
+Path      : D:\OpenClicky\.codex-build\aside-recording-engine-20261028\tests\OpenClicky.Recording.Tests\FaultTests.cs
+
+Algorithm : SHA256
+Hash      : 67BF9B612C648AEBE3638213F9569490075192A53CE73157136DDA2FBAA909C1
+Path      : D:\OpenClicky\.codex-build\aside-recording-engine-20261028\tests\OpenClicky.Recording.Tests\RecorderTests.cs
+
+Algorithm : SHA256
+Hash      : 48212B4FAC50E1AB0B060C9C94FB8D39BBC217909DE38EAB73C095BCF4EAFB43
+Path      : D:\OpenClicky\.codex-build\aside-recording-engine-20261028\tests\OpenClicky.Recording.Tests\SyntheticTests.cs
+
+Process inventory command complete; no rows means no ffmpeg/ffprobe process observed.
