@@ -1,0 +1,39 @@
+using System.Net;
+using System.Text;
+using OpenClicky.Providers.Circleback;
+using Xunit;
+namespace OpenClicky.Core.Tests.Circleback;
+public sealed class CirclebackClientTests
+{
+ const string Meeting = """{"id":"m1","name":"Review","notes":"notes","privateNotes":"private","actionItems":[{"id":1,"title":"Follow up","status":"PENDING"}]}""";
+ sealed class Handler(Func<HttpRequestMessage,CancellationToken,Task<HttpResponseMessage>> send):HttpMessageHandler {protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage r,CancellationToken c)=>send(r,c);}
+ static HttpResponseMessage Json(string body,HttpStatusCode status=HttpStatusCode.OK)=>new(status){Content=new StringContent(body,Encoding.UTF8,"application/json")};
+ static CirclebackClient Client(Func<HttpRequestMessage,CancellationToken,Task<HttpResponseMessage>> send,int max=4194304)=>new(_=>ValueTask.FromResult<string?>("fixture-token"),new Handler(send),max);
+ [Fact] public async Task Typed_meeting_and_bearer_scope(){using var client=Client((r,c)=>{Assert.Equal(HttpMethod.Get,r.Method);Assert.Equal("https://circleback.ai/api/meeting/m1",r.RequestUri!.AbsoluteUri);Assert.Equal("Bearer",r.Headers.Authorization!.Scheme);Assert.Equal("fixture-token",r.Headers.Authorization.Parameter);Assert.Null(r.Content);return Task.FromResult(Json(Meeting));});var result=await client.GetMeetingAsync("m1");Assert.Equal("notes",result.Meeting.Notes);Assert.Equal("private",result.Meeting.PrivateNotes);Assert.Equal("Follow up",Assert.Single(result.Meeting.ActionItems!).Title);Assert.Equal("/api/meeting/m1",result.Source.Endpoint.AbsolutePath);}
+ [Fact] public async Task Transcript_seconds(){using var client=Client((r,c)=>{Assert.EndsWith("/meeting/m1/transcript",r.RequestUri!.AbsoluteUri);return Task.FromResult(Json("""[{"speaker":"Jane","text":"Hello","timestamp":4.56}]"""));});Assert.Equal(4.56,Assert.Single((await client.GetTranscriptAsync("m1")).Segments).Timestamp);}
+ [Fact] public async Task Opaque_explicit_pagination(){int calls=0;using var client=Client((r,c)=>{calls++;var response=Json("["+Meeting+"]");if(calls==1)response.Headers.TryAddWithoutValidation("Link","</api/meetings?cursor=a%2Fb%3D>; rel=\"next\"");else Assert.Equal("?cursor=a%2Fb%3D",r.RequestUri!.Query);return Task.FromResult(response);});var first=await client.ListMeetingsAsync();Assert.Equal(1,calls);Assert.Single(first.Meetings);Assert.NotNull(first.NextPage);await client.ListMeetingsAsync(first.NextPage);Assert.Equal(2,calls);}
+ [Theory][InlineData("http://circleback.ai/api/meetings")][InlineData("https://evil.example/api/meetings")][InlineData("https://circleback.ai.evil.example/api/meetings")][InlineData("https://user@circleback.ai/api/meetings")][InlineData("https://circleback.ai/api/meeting/m1")][InlineData("https://circleback.ai:444/api/meetings")]
+ public async Task Unsafe_page_never_sends(string url){using var client=Client((r,c)=>throw new Xunit.Sdk.XunitException("No send"));await Assert.ThrowsAsync<CirclebackException>(()=>client.ListMeetingsAsync(new Uri(url)));}
+ [Fact] public async Task Foreign_next_rejected(){using var client=Client((r,c)=>{var response=Json("[]");response.Headers.TryAddWithoutValidation("Link","<https://evil.example/api/meetings>; rel=\"next\"");return Task.FromResult(response);});await Assert.ThrowsAsync<CirclebackException>(()=>client.ListMeetingsAsync());}
+ [Theory][InlineData(401,CirclebackErrorKind.Revoked)][InlineData(403,CirclebackErrorKind.Revoked)][InlineData(429,CirclebackErrorKind.RateLimited)][InlineData(503,CirclebackErrorKind.Unavailable)][InlineData(302,CirclebackErrorKind.UnsafeEndpoint)]
+ public async Task Sanitized_errors(int status,CirclebackErrorKind expected){using var client=Client((r,c)=>{var response=Json("sensitive response",(HttpStatusCode)status);response.Headers.TryAddWithoutValidation("Retry-After","17");return Task.FromResult(response);});var error=await Assert.ThrowsAsync<CirclebackException>(()=>client.ListMeetingsAsync());Assert.Equal(expected,error.Kind);Assert.DoesNotContain("sensitive",error.ToString());if(status==429)Assert.Equal(TimeSpan.FromSeconds(17),error.RetryAfter);}
+ [Theory][InlineData("null")][InlineData("{}")][InlineData("[{\"id\":\"m1\"}]")][InlineData("not json")]
+ public async Task Malformed_list(string body){using var client=Client((r,c)=>Task.FromResult(Json(body)));Assert.Equal(CirclebackErrorKind.MalformedResponse,(await Assert.ThrowsAsync<CirclebackException>(()=>client.ListMeetingsAsync())).Kind);}
+ [Fact] public async Task Bounded_body(){using var client=Client((r,c)=>Task.FromResult(Json(new string(' ',100))),32);Assert.Equal(CirclebackErrorKind.ResponseTooLarge,(await Assert.ThrowsAsync<CirclebackException>(()=>client.ListMeetingsAsync())).Kind);}
+ [Theory][InlineData("""[{"speaker":"Jane","text":"Hello"}]""")][InlineData("""[{"speaker":"Jane","text":"Hello","timestamp":-1}]""")][InlineData("[null]")]
+ public async Task Malformed_transcript(string body){using var client=Client((r,c)=>Task.FromResult(Json(body)));Assert.Equal(CirclebackErrorKind.MalformedResponse,(await Assert.ThrowsAsync<CirclebackException>(()=>client.GetTranscriptAsync("m1"))).Kind);}
+ [Fact] public void Rejects_auto_redirect_transport(){Assert.Throws<ArgumentException>(()=>new CirclebackClient(_=>ValueTask.FromResult<string?>("fixture"),new HttpClientHandler{AllowAutoRedirect=true}));}
+ [Fact] public async Task Http_failures_sanitized(){using var client=Client((r,c)=>throw new HttpRequestException("sensitive"));var e=await Assert.ThrowsAsync<CirclebackException>(()=>client.ListMeetingsAsync());Assert.Equal(CirclebackErrorKind.Unavailable,e.Kind);Assert.DoesNotContain("sensitive",e.ToString());}
+ sealed class UnboundedContent : HttpContent
+ {
+  protected override bool TryComputeLength(out long length){length=0;return false;}
+  protected override Task SerializeToStreamAsync(Stream stream,TransportContext? context)=>stream.WriteAsync(new byte[100]).AsTask();
+ }
+ [Fact] public async Task Bounds_body_without_content_length(){using var client=Client((r,c)=>Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK){Content=new UnboundedContent()}),32);Assert.Equal(CirclebackErrorKind.ResponseTooLarge,(await Assert.ThrowsAsync<CirclebackException>(()=>client.ListMeetingsAsync())).Kind);}
+ [Fact] public async Task Cancellation_during_send(){using var cts=new CancellationTokenSource();using var client=Client(async(r,c)=>{cts.Cancel();await Task.Delay(Timeout.Infinite,c);return Json("[]");});await Assert.ThrowsAnyAsync<OperationCanceledException>(()=>client.ListMeetingsAsync(cancellationToken:cts.Token));}
+ [Fact] public async Task Revocation_checked_every_request(){int tokens=0,sends=0;using var client=new CirclebackClient(_=>ValueTask.FromResult<string?>(++tokens==1?"fixture":null),new Handler((r,c)=>{sends++;return Task.FromResult(Json("[]"));}));await client.ListMeetingsAsync();await Assert.ThrowsAsync<CirclebackException>(()=>client.ListMeetingsAsync());Assert.Equal(1,sends);Assert.Equal(2,tokens);}
+ [Fact] public async Task Cancellation(){using var client=Client(async(r,c)=>{await Task.Delay(Timeout.Infinite,c);return Json("[]");});using var cts=new CancellationTokenSource();cts.Cancel();await Assert.ThrowsAnyAsync<OperationCanceledException>(()=>client.ListMeetingsAsync(cancellationToken:cts.Token));}
+ [Fact] public async Task Missing_token(){using var client=new CirclebackClient(_=>ValueTask.FromResult<string?>(null),new Handler((r,c)=>throw new Xunit.Sdk.XunitException("No send")));Assert.Equal(CirclebackErrorKind.Revoked,(await Assert.ThrowsAsync<CirclebackException>(()=>client.ListMeetingsAsync())).Kind);}
+ [Theory][InlineData("../x")][InlineData("x/y")][InlineData("x?x")][InlineData("")]
+ public async Task Unsafe_id(string id){using var client=Client((r,c)=>throw new Xunit.Sdk.XunitException("No send"));await Assert.ThrowsAsync<ArgumentException>(()=>client.GetMeetingAsync(id));}
+}
