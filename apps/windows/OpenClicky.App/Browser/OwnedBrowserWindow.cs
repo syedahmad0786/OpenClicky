@@ -4,7 +4,7 @@ using OpenClicky.Core.OwnedBrowser;
 namespace OpenClicky.App;
 
 /// <summary>Caller owns the canonical store; dispose window before releasing store.</summary>
-internal sealed class OwnedBrowserWindow : Form
+internal sealed partial class OwnedBrowserWindow : Form
 {
     private readonly OwnedBrowserStore store;
     private readonly OwnedBrowserChromeBridge chrome;
