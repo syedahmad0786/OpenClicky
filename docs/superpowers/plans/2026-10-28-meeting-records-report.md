@@ -1,35 +1,22 @@
-# Task 1 meeting records verification
+# Meeting records review-fix verification
 
-Status: DONE for nonvisual local foundation; parent review/integration remains required.
-Base: c769b53bb084b0109f023f7b5f64bea7d38d3060.
-Branch: aside/meeting-records-20261028.
+Implemented nonvisual revision-safe meeting foundation. Parent integration/release remains separate.
 
-## Owned deliverables
-- Core/Meetings/MeetingSession.cs: immutable validated snapshots, consent gating, deterministic verbatim extraction, source-note cascade.
-- Core/Meetings/MeetingStore.cs: dedicated meeting_records table via unchanged LocalSqliteStore.Open, transactional upsert, durable read, literal title/transcript search, delete and explicit retention purge.
-- Core/Meetings/MeetingExport.cs: schema-versioned timestamped JSON and escaped timestamp/source-linked Markdown strings.
-- Core.Tests/Meetings/MeetingRecordsTests.cs: 13 focused tests, disposable synthetic SQLite fixtures.
-- Exact public signatures and constraints: sibling 2026-10-28-meeting-records.md.
+## API handoff
+See 2026-10-28-meeting-records.md for exact signatures, constructor additions, constants and migration behavior. Critical caller change: retain returned snapshot from Create/Save/Update; pass its Revision to DeleteSource. Save is no longer an unrestricted upsert. IDs deleted/purged cannot be reused. Imported completed data uses MeetingOrigin.Imported without recording consent.
 
-## Test evidence
-All logs and captured process exit files are in this worktree's ignored .codex-build/meeting-evidence/.
-- red.log / red.exit: 8 failed, 2 passed; exit 1. Throwing API skeleton compiled; expected missing-behavior failures. An earlier test-target typing compilation issue was corrected before behavioral red; no production behavior was added before red.
-- search-red.log / search-red.exit: 1 failed, 12 passed; exit 1. Demonstrated raw serialized JSON cannot support literal Unicode/quoted text search; fixed by querying decoded JSON segment text with SQLite json_each/json_extract.
-- green.log / green.exit: 13 passed, 0 failed, 0 skipped; exit 0.
-- full-core.log / full-core.exit: 2362 passed, 0 failed, 0 skipped; exit 0, Release configuration. Build output has no warnings/errors.
-- git diff --check: exit 0 before commit.
-Commands: dotnet test tests/OpenClicky.Core.Tests -c Release --filter FullyQualifiedName~Meetings; dotnet test tests/OpenClicky.Core.Tests -c Release.
+## Real test evidence
+Ignored `.codex-build/meeting-evidence/` in this worktree retains complete process output and separately captured actual exits:
+- review-red.log/.exit: 4 failures, 13 passes, exit 1. Behavioral failures demonstrate delete/purge resurrection, absent aggregate limits and malformed quote entities before implementation.
+- review-unicode-red.log/.exit: 1 failure, 22 passes, exit 1. Unicode surrogate-pair regression exposed per-char HTML encoding corruption.
+- review-green.log/.exit: 23 passes, zero failures/skips, exit 0. Command: dotnet test tests/OpenClicky.Core.Tests -c Release --filter FullyQualifiedName~Meetings.
+- review-full-core.log/.exit: 2371 passed, 1 failed, exit 1. Unrelated CompanionWorkflowTests.EarlyReturnTurnDropsHighlight intermittent fixture failure; not changed or suppressed.
+- review-full-core-rerun.log/.exit: 2372 passed, zero failures/skips, exit 0. Command for both full runs: dotnet test tests/OpenClicky.Core.Tests -c Release.
+- No compiler warnings/errors in final focused/full logs. Full solution build was not run: scope was focused/full Core, no UI/integration changes.
 
-The rollback test installs a real BEFORE UPDATE trigger that raises SQLite ABORT; failed replacement preserves previous source ID. This is real local-database acceptance, not a provider mock.
+New fixtures exercise two concurrently racing SQLite writers with one winner, immutable input revisions, stale source deletion and stale update rejection, durable delete/purge tombstones after reopening, persisted consent/lifecycle enforcement, imported completed records, aggregate/serialized budgets with unchanged prior persisted data, bounded search materialization and Unicode/quoted/control-link export fidelity. Existing real SQLite update-abort trigger test now supplies the actual persisted revision. All data is disposable synthetic local fixtures.
 
-## Limits and semantics
-- No capture, transcription engine, UI/caller integration, remote API/model, memory promotion or cloud sync. Recording is a consent-gated record state, not evidence hardware started. StartRecording is draft-only; completion can be represented by constructing a Completed snapshot.
-- Consent is caller-attested source description and timestamp, not independently verified legal consent or device identity. End-to-end recorder consent must be wired by parent.
-- Source deletion removes the segment and referencing extracts from a returned snapshot; caller must Save it. Session Delete/PurgeExpired remove durable rows. Retention is explicit caller-invoked purge, not an autonomous scheduler. Exports/backups/WAL are not securely erased.
-- Export methods return content, not files. Caller owns destination selection, atomic file persistence and UI acceptance. Export timestamp is caller-supplied. JSON exports preserve source data verbatim; Markdown escapes user-supplied syntax and HTML.
-- Notes copy all source segments exactly; action candidates require a leading ACTION: marker after whitespace. No summaries, speaker names, owner assignments, due dates or decision labels are inferred. All extracted notes/actions remain unverified candidates.
-- Search is literal, ordered by session ID and bounded to 1..100 results; title and decoded transcript text only. SQLite lower() supplies ASCII case folding, not full Unicode case normalization. Search includes expired records until explicit purge.
-- Per-field and count bounds cap finite snapshot input, not total database growth. No encrypted-at-rest guarantee or protection against a maliciously replaced local SQLite file. Store uses a new dedicated table, no edits to shared schema helper.
-- Initial record DTOs are transport values; MeetingSession construction is the validation boundary, including duplicate IDs, references and exact extract text. Read-only defensive copies prevent later collection mutation.
-- Test fixtures were synthetic, temporary and disposed; persistent full logs/exits remain only in owned ignored evidence directory. No secrets read and no personal data or hardware accessed.
-- Parent owns independent spec/code review, shell wiring, final integration gates and release.
+## Limitations / review notes
+TDD red covered four original behavioral defects plus the Unicode follow-up; concurrency/lifecycle/serialized/search cases were added after implementation as regression verification, not claimed red-first. Application-owned transactions serialize SQLite writers and optimistic revisions reject stale snapshots. Conflicts throw InvalidOperationException; no custom conflict DTO. Source deletion increments revision even when source ID is absent. Search budget returns a prefix without a continuation token, and bounds managed materialization rather than SQL scan CPU. Limits do not cap total database or permanent tombstone growth. Expired data remains searchable until explicit purge. Historical oversized or invalid lifecycle snapshots fail closed on read; parent must decide any explicit repair/import path. No capture execution, provider calls, UI, account access, encryption or secure physical erasure is established. Markdown is escaped presentation, not byte-verbatim text: JSON is the fidelity export; CR is removed and LF becomes br.
+
+All commands are finished; no background workers or pending writes. Only owned source/tests/plan/report committed. Pre-existing untracked review-fixes instruction file deliberately not staged.
