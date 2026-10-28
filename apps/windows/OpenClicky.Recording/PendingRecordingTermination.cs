@@ -23,14 +23,21 @@ public sealed class PendingRecordingTermination
     private readonly object _gate = new();
     private Task? _kill;
     private Task<TerminationAttempt>? _retry;
-    public Task<TerminationAttempt> Completion { get; }
+    private readonly TaskCompletionSource<TerminationAttempt> _completion = new(TaskCreationOptions.RunContinuationsAsynchronously);
+    public Task<TerminationAttempt> Completion => _completion.Task;
 
     internal PendingRecordingTermination(IEncoderProcess process, Task? exit, Task? kill,
         IRecordingFiles files, string partial, TimeSpan timeout)
     {
         _process = process; _exit = exit; _kill = kill; _files = files; _partial = partial; _timeout = timeout;
         Owners[Id] = this;
-        Completion = WatchAsync();
+        _ = CompleteObservationAsync();
+    }
+
+    private async Task CompleteObservationAsync()
+    {
+        try { _completion.TrySetResult(await WatchAsync()); }
+        catch (Exception ex) { _completion.TrySetException(ex); }
     }
 
     private async Task<TerminationAttempt> WatchAsync()
@@ -76,3 +83,4 @@ public sealed class PendingRecordingTermination
         catch (TimeoutException) { return new(false, diagnostic + " Exit/cleanup unconfirmed; ownership retained; host/operator escalation required."); }
     }
 }
+
