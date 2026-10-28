@@ -31,7 +31,7 @@ internal sealed class MeetingWorkspaceWindow : Form
    var uri=new Uri(e.Request.Uri);
    if(uri.GetLeftPart(UriPartial.Authority)!=MeetingWindowContracts.Origin) {e.Response=env.CreateWebResourceResponse(null,403,"Denied","");return;}
    if(uri.AbsolutePath.StartsWith("/media/",StringComparison.Ordinal)) {
-    try {var id=uri.AbsolutePath[7..]; var path=composition.MediaPath(id); if(path==null) throw new IOException(); e.Response=env.CreateWebResourceResponse(File.OpenRead(path),200,"OK","Content-Type: "+(path.EndsWith(".wav")?"audio/wav":"video/mp4"));}
+    try {var parts=uri.AbsolutePath[7..].Split('/');if(parts.Length>2||uri.Query!="")throw new IOException();var path=composition.MediaPath(parts[0],parts.Length==2?parts[1]:null);if(path==null)throw new IOException();var length=new FileInfo(path).Length;var range=e.Request.Headers.Contains("Range")?e.Request.Headers.GetHeader("Range"):null;try{var r=MeetingMediaRange.Parse(range,length);var headers="Content-Type: "+(path.EndsWith(".wav")?"audio/wav":"video/mp4")+"\r\nAccept-Ranges: bytes\r\nContent-Length: "+r.Length+(r.Status==206?"\r\nContent-Range: bytes "+r.Start+"-"+(r.Start+r.Length-1)+"/"+length:"");e.Response=env.CreateWebResourceResponse(new MeetingMediaRange.Slice(File.OpenRead(path),r.Start,r.Length),r.Status,r.Status==206?"Partial Content":"OK",headers);}catch(ArgumentException){e.Response=env.CreateWebResourceResponse(null,416,"Range Not Satisfiable","Content-Range: bytes */"+length);}}
     catch {e.Response=env.CreateWebResourceResponse(null,404,"Unavailable","");}
    }
   };

@@ -16,7 +16,8 @@ internal sealed class MeetingWorkspaceBridge(MeetingComposition composition, Fun
    var payload=root.GetProperty("payload"); if(payload.ValueKind!=JsonValueKind.Object) throw new ArgumentException();
    string Id()=>payload.GetProperty("id").GetString()??throw new ArgumentException();
    switch(root.GetProperty("command").GetString()) {
-    case "ready": case "refresh": case "refreshSources": break;
+    case "ready": case "refresh": break;
+    case "refreshSources": composition.RefreshSources(); break;
     case "selectMeeting": composition.Select(Id()); break;
     case "startRecording": await composition.StartAsync(payload.Deserialize<MeetingStart>(MeetingWindowContracts.Json)??throw new ArgumentException()); break;
     case "stopRecording": await composition.StopAsync(); break;

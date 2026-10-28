@@ -2,7 +2,7 @@ export type CaptureState = "idle"|"awaiting-consent"|"starting"|"recording"|"sto
 export type ProcessingState = "not-requested"|"queued"|"transcribing"|"extracting"|"complete"|"failed"|"cancelled";
 export type Origin = "local"|"circleback"|"imported";
 export interface MeetingItem {id:string;title:string;createdAt:string;origin:Origin;revision:number}
-export interface MeetingDetail extends MeetingItem {segments:{id:string;startMs:number;endMs:number;text:string}[];notes:{id:string;segmentId:string;text:string;isAction:boolean}[];mediaUrl:string|null;mediaRetained:boolean;truncated:boolean;sourceSummary:string}
+export interface MeetingDetail extends MeetingItem {segments:{id:string;startMs:number;endMs:number;text:string}[];notes:{id:string;segmentId:string;text:string;isAction:boolean}[];mediaArtifacts?:{name:string;url:string}[];mediaUrl:string|null;mediaRetained:boolean;truncated:boolean;sourceSummary:string}
 export interface MeetingsState {
  items:MeetingItem[];selectedId:string|null;detail:MeetingDetail|null;
  capture:{sessionId:string|null;state:CaptureState;startedAt:string|null;sourceSummary:string;canStart:boolean;canStop:boolean;error:string|null};
