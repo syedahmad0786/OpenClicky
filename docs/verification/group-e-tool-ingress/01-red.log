@@ -1,0 +1,11 @@
+  Determining projects to restore...
+  Restored D:\OpenClicky\.codex-build\aside-e-routine-tool-wiring-20261028\apps\windows\OpenClicky.Providers\OpenClicky.Providers.csproj (in 292 ms).
+  Restored D:\OpenClicky\.codex-build\aside-e-routine-tool-wiring-20261028\apps\windows\OpenClicky.Core\OpenClicky.Core.csproj (in 292 ms).
+  Restored D:\OpenClicky\.codex-build\aside-e-routine-tool-wiring-20261028\tests\OpenClicky.Core.Tests\OpenClicky.Core.Tests.csproj (in 292 ms).
+  OpenClicky.Core -> D:\OpenClicky\.codex-build\aside-e-routine-tool-wiring-20261028\apps\windows\OpenClicky.Core\bin\Debug\net8.0\OpenClicky.Core.dll
+  OpenClicky.Providers -> D:\OpenClicky\.codex-build\aside-e-routine-tool-wiring-20261028\apps\windows\OpenClicky.Providers\bin\Debug\net8.0\OpenClicky.Providers.dll
+D:\OpenClicky\.codex-build\aside-e-routine-tool-wiring-20261028\tests\OpenClicky.Core.Tests\RoutineToolIngressTests.cs(18,22): error CS0103: The name 'RoutineToolIngress' does not exist in the current context [D:\OpenClicky\.codex-build\aside-e-routine-tool-wiring-20261028\tests\OpenClicky.Core.Tests\OpenClicky.Core.Tests.csproj]
+D:\OpenClicky\.codex-build\aside-e-routine-tool-wiring-20261028\tests\OpenClicky.Core.Tests\RoutineToolIngressTests.cs(30,51): error CS0103: The name 'RoutineToolIngress' does not exist in the current context [D:\OpenClicky\.codex-build\aside-e-routine-tool-wiring-20261028\tests\OpenClicky.Core.Tests\OpenClicky.Core.Tests.csproj]
+D:\OpenClicky\.codex-build\aside-e-routine-tool-wiring-20261028\tests\OpenClicky.Core.Tests\RoutineToolIngressTests.cs(33,93): error CS0103: The name 'RoutineToolIngress' does not exist in the current context [D:\OpenClicky\.codex-build\aside-e-routine-tool-wiring-20261028\tests\OpenClicky.Core.Tests\OpenClicky.Core.Tests.csproj]
+D:\OpenClicky\.codex-build\aside-e-routine-tool-wiring-20261028\tests\OpenClicky.Core.Tests\RoutineToolIngressTests.cs(37,22): error CS0103: The name 'RoutineToolIngress' does not exist in the current context [D:\OpenClicky\.codex-build\aside-e-routine-tool-wiring-20261028\tests\OpenClicky.Core.Tests\OpenClicky.Core.Tests.csproj]
+EXIT=1
