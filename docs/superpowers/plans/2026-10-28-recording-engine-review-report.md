@@ -1,5 +1,7 @@
 # Recording-engine review-fix report
 
+UPDATE: Cleanup/disposal semantics below are superseded by 2026-10-28-recording-engine-termination-report.md. The historical incident remains applicable.
+
 Scope: recording library/tests only, no App/root/solution changes, no merge. No new dependencies. This report supersedes implementation claims in the original Task2 report but retains its safety incident.
 
 ## APIs and semantics

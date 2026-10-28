@@ -33,10 +33,12 @@ internal sealed class FakeProcess : IEncoderProcess
 {
     internal readonly TaskCompletionSource Done = new(TaskCreationOptions.RunContinuationsAsynchronously);
     internal bool Killed, Disposed, KillFails, BlockStop, BlockError;
+    internal Action? KillAction;
+    internal int KillCount, DisposeCount;
     public Task Exit => Done.Task;
     public int ExitCode { get; set; }
     public Task<string> ReadErrorAsync() => BlockError ? new TaskCompletionSource<string>().Task : Task.FromResult("fake diagnostic");
     public Task StopAsync() { if (BlockStop) return new TaskCompletionSource().Task; Done.TrySetResult(); return Task.CompletedTask; }
-    public void Kill() { Killed = true; if (KillFails) throw new IOException("kill fault"); Done.TrySetResult(); }
-    public void Dispose() => Disposed = true;
+    public void Kill() { Interlocked.Increment(ref KillCount); KillAction?.Invoke(); Killed = true; if (KillFails) throw new IOException("kill fault"); Done.TrySetResult(); }
+    public void Dispose() { Interlocked.Increment(ref DisposeCount); Disposed = true; }
 }

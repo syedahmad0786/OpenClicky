@@ -21,7 +21,7 @@ public sealed class RecordingSession : IAsyncDisposable
     private readonly CancellationTokenRegistration _registration;
     private readonly TaskCompletionSource _cancelSignal = new(TaskCreationOptions.RunContinuationsAsynchronously);
     private bool _cancel, _terminal;
-    private Task? _stop, _dispose;
+    private Task? _stop, _dispose, _kill;
     public Task<RecordingResult> Completion { get; }
 
     internal RecordingSession(IEncoderProcess process, string partial, string final,
@@ -52,8 +52,8 @@ public sealed class RecordingSession : IAsyncDisposable
 
     private async Task KillAsync()
     {
-        try { await Task.Run(_process.Kill).WaitAsync(_timeout); }
-        catch (Exception ex) { Note(" Kill failed: " + ex.Message); }
+        try { if (_kill == null || _kill.IsCompleted) _kill = Task.Run(_process.Kill); await _kill.WaitAsync(_timeout); }
+        catch (Exception ex) { Note(" Kill failed: " + ex.Message); if (_kill != null) _ = _kill.ContinueWith(t => _ = t.Exception, TaskContinuationOptions.OnlyOnFaulted); }
     }
 
     private async Task<bool> Bounded(Task task, string operation)
@@ -76,6 +76,7 @@ public sealed class RecordingSession : IAsyncDisposable
         Task? exit = null;
         Task<string>? drain = null;
         var reaped = false;
+        PendingRecordingTermination? pending = null;
         try
         {
             exit = _process.Exit; // Exactly one waiter for the entire session.
@@ -119,17 +120,26 @@ public sealed class RecordingSession : IAsyncDisposable
             if (!reaped)
             {
                 await KillAsync();
-                if (exit != null) await Bounded(exit, "cleanup reap");
+                if (exit != null) reaped = await Bounded(exit, "cleanup reap");
             }
-            if (media == null)
+            if (media == null && reaped)
             {
                 try { _files.Delete(_partial); }
                 catch (Exception ex) { Note(" Partial deletion failed; manual recovery required: " + ex.Message); }
             }
-            try { _process.Dispose(); }
-            catch (Exception ex) { Note(" Process disposal failed: " + ex.Message); }
+            if (reaped && (_kill == null || _kill.IsCompleted))
+            {
+                try { _process.Dispose(); }
+                catch (Exception ex) { Note(" Process disposal failed: " + ex.Message); }
+            }
+            else
+            {
+                if (!reaped) status = RecordingStatus.TerminationFailed;
+                Note(" Ownership retained; retry termination or escalate to host/operator. Partial retained until verified exit.");
+                pending = new PendingRecordingTermination(_process, exit, _kill, _files, _partial, _timeout);
+            }
         }
-        lock (_gate) return new(status, exitCode, media, _request, _diagnostic.ToString());
+        lock (_gate) return new(status, exitCode, media, _request, _diagnostic.ToString()) { ProcessExited = reaped, PendingTermination = pending };
     }
 
     public Task StopAsync()
@@ -143,7 +153,7 @@ public sealed class RecordingSession : IAsyncDisposable
         Task stop;
         try { stop = _process.StopAsync(); }
         catch (Exception ex) { Note(" stdin failed: " + ex.Message); stop = Task.CompletedTask; }
-        if (!await Bounded(stop, "stdin")) { RequestCancel(); await KillAsync(); }
+        if (!await Bounded(stop, "stdin")) RequestCancel();
         if (!await Bounded(Completion, "stop")) RequestCancel();
         await Completion;
     }
@@ -152,14 +162,14 @@ public sealed class RecordingSession : IAsyncDisposable
 
     public ValueTask DisposeAsync()
     {
-        lock (_gate) return new(_dispose ??= DisposeCoreAsync());
+        // Never execute the disposal body inline under _gate: registration disposal can wait
+        // for a token callback that itself needs _gate, even when Completion is already done.
+        lock (_gate) return new(_dispose ??= Task.Run(DisposeCoreAsync));
     }
 
     private async Task DisposeCoreAsync()
     {
-        await CancelAsync();
-        _registration.Dispose();
+        try { await CancelAsync(); }
+        finally { _registration.Dispose(); }
     }
 }
-
-
