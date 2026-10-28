@@ -4,7 +4,7 @@ using OpenClicky.Core.Dictation;
 
 namespace OpenClicky.Agent;
 
-public sealed class DictationTarget
+public sealed partial class DictationTarget
 {
     private readonly int[] _runtimeId;
     private readonly AutomationElement _element;
@@ -104,6 +104,7 @@ public sealed class DictationTarget
         CancellationToken cancellationToken = default, bool requireCurrentFocus = false,
         IEnumerable<string>? exclusions = null)
     {
+        if (text.IndexOfAny(['\r', '\n']) >= 0) return new(false, false, "Multiline requires certified value insertion; formatted draft retained.", false, null);
         if (string.IsNullOrWhiteSpace(text)) return new(false, false, "Write or dictate some text before inserting.", false, null);
         if (text.Length > 12000) return new(false, false, "Dictation is limited to 12,000 characters.", false, null);
         cancellationToken.ThrowIfCancellationRequested();

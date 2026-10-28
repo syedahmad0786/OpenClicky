@@ -29,7 +29,7 @@ public static class DictationFlow
     {
         var text = raw?.Trim() ?? "";
         if (text.Length == 0) return new(DictationDeliveryKind.Nothing, "", null);
-        var spoken = text;
+
         ct.ThrowIfCancellationRequested();
 
         DictationFieldContext? context = null;
@@ -43,17 +43,24 @@ public static class DictationFlow
         if (options.Cleanup && cleaner is not null && LongEnoughToTidy(text))
             text = await TryCleanAsync(text, context, cleaner, options, ct) ?? text;
 
-        // Unread context: fit after the session's previous phrase, so phrases never glue together. Line breaks the speaker did
-        // not dictate (a tidy-up adding them) are folded, since they would be typed as Enter.
+        // Unread context: fit after the session's previous phrase. Formatting is preserved unless the field is single-line.
+        // Multiline must use the explicit safe capability, never the legacy typing path.
         var fitted = DictationTextFit.Fit(text, context?.BeforeText ?? options.FallbackBefore ?? "", context?.AfterText ?? "",
-            (context?.SingleLine ?? false) || !spoken.Contains('\n'));
+            context?.SingleLine == true);
         ct.ThrowIfCancellationRequested();
 
         FieldInsertOutcome? insert = null;
         if (field is not null)
         {
             // An insert that throws counts as unverified, so the text still reaches the clipboard.
-            try { insert = await field.InsertAsync(fitted, ct); }
+            try
+            {
+                insert = fitted.IndexOfAny(['\r', '\n']) >= 0
+                    ? field is ISafeMultilineDictationField safe
+                        ? await safe.InsertMultilineAsync(fitted, ct)
+                        : new(false, null, null, "No certified multiline destination. Formatted draft retained.")
+                    : await field.InsertAsync(fitted, ct);
+            }
             catch (Exception ex) when (!ct.IsCancellationRequested) { insert = new(false, null, null, ex.Message); }
             if (insert.Verified) return new(DictationDeliveryKind.Inserted, fitted, insert);
         }

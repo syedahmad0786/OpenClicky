@@ -275,12 +275,14 @@ internal sealed partial class TrayApplicationContext
                 }
                 break;
             case DictationDeliveryKind.Clipboard when !copied:
-                const string lost = "I couldn't reach the clipboard, so those words were not kept. Try dictating again.";
+                const string lost = "I couldn't reach the clipboard. The full formatted draft is retained in the dictation editor.";
+                _home.AcceptDictationTranscript(delivery.Text);
                 if (_shell is { IsActive: true } shell) shell.AddToast(lost);
                 else _tray.ShowBalloonTip(5000, "OpenClicky dictation", lost, ToolTipIcon.Warning);
                 if (current) _home.SetDictationResult(lost);
                 break;
             case DictationDeliveryKind.Clipboard:
+                _home.AcceptDictationTranscript(delivery.Text); // retain an editable draft even with the shell active
                 // Once per dictation: later phrases join the same clipboard text, so the notice is refreshed, never stacked.
                 // Typed-but-unconfirmed words may already be in the field: that warning stays for the rest of the dictation.
                 var sameSession = session is not null && ReferenceEquals(session, _dictationSession);

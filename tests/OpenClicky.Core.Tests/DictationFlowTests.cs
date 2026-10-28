@@ -183,18 +183,18 @@ public class DictationFlowTests
     }
 
     [Fact]
-    public async Task CleanerLineBreaksAreFoldedWhenTheRawHadNone()
+    public async Task UncertifiedMultilineIsRetainedWithoutLegacyInput()
     {
         var multiLine = new DictationFieldContext("Notepad", null, "", "", "", SingleLine: false);
         var field = new FakeField(multiLine);
         var d = await DictationFlow.DeliverAsync("first point second point", field, Returns("First point.\nSecond point."), On, _ => { }, default);
-        Assert.Equal("First point. Second point.", field.Inserted);
-        Assert.DoesNotContain('\n', d.Text);
+        Assert.Null(field.Inserted);
+        Assert.Equal("First point.\nSecond point.", d.Text);
 
         // A dictated line break is kept in a multi-line field.
         var field2 = new FakeField(multiLine);
         await DictationFlow.DeliverAsync("first point\nsecond point", field2, Returns("First point.\nSecond point."), On, _ => { }, default);
-        Assert.Equal("First point.\nSecond point.", field2.Inserted);
+        Assert.Null(field2.Inserted);
     }
 
     [Fact]

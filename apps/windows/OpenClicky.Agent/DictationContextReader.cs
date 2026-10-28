@@ -49,7 +49,7 @@ public static class DictationContextReader
 
             var processId = element.Current.ProcessId;
             var (appName, processName) = Describe(processId);
-            var singleLine = element.Current.ControlType == ControlType.Edit && !value.Contains('\n') && !value.Contains('\r');
+            var singleLine = target.IsKnownSingleLine;
             var host = BrowserAddressReader.IsBrowser(processName) ? SiteHost(target.Window, clock, budget) : null;
             return DictationFieldContext.FromValue(appName, host, value, start, length, singleLine);
         }
