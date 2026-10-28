@@ -1,0 +1,5 @@
+MODEL: C:\Users\ahmad\AppData\Local\OpenClicky\models\ggml-small.en.bin
+VOICE: Microsoft David Desktop
+TRANSCRIPT: This is a synthetic meeting for a local software test. No real people are present. Decision, we will use blue folders for the imaginary library. Action, Alex will label the blue folders on Friday. This concludes the synthetic meeting.
+COVERAGE: 1 fixed-window segment(s), 1 verbatim source-linked note(s), 0 literal ACTION:-prefixed action note(s). No semantic decision/action extraction claim.
+PASS: canonical consent/start/stop/finalize/local inference/store/reopen/export; fake source disposed; no new ffmpeg remains. Exit 0.

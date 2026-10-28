@@ -12,6 +12,11 @@ internal static class Program
             Environment.ExitCode = ChromeBridgeNativeHostApp.RunAsync(args, Console.OpenStandardInput(), Console.OpenStandardOutput(), CancellationToken.None).GetAwaiter().GetResult();
             return;
         }
+        if (args.Contains("--synthetic-meeting-pipeline-smoke"))
+        {
+            Environment.ExitCode = UnifiedSpeechPipelineSmoke.RunAsync().GetAwaiter().GetResult();
+            return;
+        }
         if (args.Contains("--unified-mvp-smoke"))
         {
             Environment.ExitCode = UnifiedCompositionSmoke.RunAsync().GetAwaiter().GetResult();
