@@ -34,10 +34,10 @@ public class FaultTests
         if (kill) await session.CancelAsync(); else await session.StopAsync();
         var result = await session.Completion.WaitAsync(TimeSpan.FromSeconds(2));
         Assert.Contains(kill ? "Kill failed" : stdin ? "stdin failed" : "stderr drain failed", result.Diagnostic);
-        Assert.True(fake.Process.Disposed);
-        if (kill || stdin) Assert.Empty(Directory.GetFiles(root));
+        Assert.Equal(!kill, fake.Process.Disposed);
+        if (stdin) Assert.Empty(Directory.GetFiles(root));
         // A failed kill explicitly cannot prove the child exited.
-        if (kill) Assert.False(fake.Process.Exit.IsCompleted);
+        if (kill) { Assert.False(fake.Process.Exit.IsCompleted); Assert.Equal("TerminationFailed", result.Status.ToString()); fake.Process.KillFails = false; fake.Process.Done.TrySetResult(); Assert.True((await result.PendingTermination!.Completion.WaitAsync(TimeSpan.FromSeconds(2))).ProcessExited); Assert.Empty(Directory.GetFiles(root)); }
     }
 
     [Theory]
