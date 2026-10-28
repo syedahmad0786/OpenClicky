@@ -129,5 +129,53 @@
       "Static inspection did not load the assembly, resolve dependencies through a CLR, decompile C#, or execute target code."
     ]
   },
-  "externalActivity": "Separate Claude desktop task and native Overlay.Smoke observed; integration isolated to avoid conflict."
+  "externalActivity": "Separate Claude desktop task and native Overlay.Smoke observed; integration isolated to avoid conflict.",
+  "frontend": {
+    "passed": 353,
+    "failed": 0,
+    "files": 30,
+    "scope": "Vitest suite including extension modules",
+    "warnings": [
+      "CopilotKit fixture has zero-height scroll container"
+    ]
+  },
+  "frontendBuild": {
+    "typecheckExit": 0,
+    "viteExit": 0,
+    "serverExit": 0,
+    "warnings": [
+      "Production bundles exceed 500kB warning threshold"
+    ],
+    "scope": "Isolated checkout, no publishing"
+  },
+  "browser": {
+    "checks": 27,
+    "exitCode": 0,
+    "chrome": "156.0.8078.48",
+    "scope": "Existing PageSession in disposable headless Chrome, not native extension or user-profile acceptance",
+    "harnessAdaptation": "Only profile root and import path adapted to stay within attached repository"
+  },
+  "nonInputNativeFixtures": [
+    {
+      "name": "--companion-shape",
+      "exitCode": 0,
+      "scope": "WinForms geometry; never shown or given desktop input"
+    },
+    {
+      "name": "--dictation-ui-state",
+      "exitCode": 0,
+      "scope": "WinForms controls, drafts/state/error behavior; no Show/input/microphone"
+    },
+    {
+      "name": "--whisper-warm-reuse",
+      "exitCode": 0,
+      "scope": "Real runtime lifecycle with injected fake inference engine; no model/audio capture"
+    }
+  ],
+  "newModuleReview": {
+    "meetingRecords": "Fixing stale-save resurrection and byte budgets",
+    "ownedBrowser": "Fixing initialization race under file lease",
+    "circleback": "Fixing operation deadlines, sanitized token failures and pagination grammar",
+    "recording": "Blocked until structural synthetic-only test barrier and lifecycle cleanup fixes; safety incident documented"
+  }
 }

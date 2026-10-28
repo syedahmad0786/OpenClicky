@@ -1,0 +1,1522 @@
+{
+  "observedAt": "2026-10-28T04:01:57.669Z",
+  "baseCommit": "efc737e4bc40b35f7fb285e5ace4a03bbec8b95e",
+  "scope": "101 ledger IDs,99 through G-S7; prior ledger cells preserved verbatim as historical inputs, not current acceptance",
+  "features": [
+    {
+      "id": "A1",
+      "feature": "Notch",
+      "referenceBehavior": "Dark pill top-centre; hover/activation expands a tabbed peek (Home · Chat · Settings · transient Document); follows the display under the cursor; never takes focus; files can be dropped on it",
+      "historicalDisposition": "Missing (normal Home window + round dock)",
+      "requestedCutoff": true,
+      "currentClassification": "Implementation exists; native acceptance remains scoped/pending",
+      "currentVerification": "Global baseline: Release build, Core/Input and frontend unit suites; not row-specific end-to-end proof",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "A2",
+      "feature": "Home tab",
+      "referenceBehavior": "Time-of-day greeting with name; hold-keys hint; jobs working/need-you line; featured job result card; connected-apps pill; (referral pill = Skip)",
+      "historicalDisposition": "Missing",
+      "requestedCutoff": true,
+      "currentClassification": "Implementation exists; native acceptance remains scoped/pending",
+      "currentVerification": "Global baseline: Release build, Core/Input and frontend unit suites; not row-specific end-to-end proof",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "A3",
+      "feature": "Chat tab",
+      "referenceBehavior": "History rows (text, hand-off, drawing, action captions, date separators), composer with attachments/drop/paste, talk button, earlier/newest controls, full-reply view, read-aloud switch, empty/error states",
+      "historicalDisposition": "Partial (Chat tab + React chat)",
+      "requestedCutoff": true,
+      "currentClassification": "Implementation exists; native acceptance remains scoped/pending",
+      "currentVerification": "Global baseline: Release build, Core/Input and frontend unit suites; not row-specific end-to-end proof",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "A4",
+      "feature": "Document tab",
+      "referenceBehavior": "Viewer for Markdown, spreadsheet (sum/avg/count), PDF first pages, text; open in app / show in Explorer / close",
+      "historicalDisposition": "Missing",
+      "requestedCutoff": true,
+      "currentClassification": "Implementation exists; native acceptance remains scoped/pending",
+      "currentVerification": "Global baseline: Release build, Core/Input and frontend unit suites; not row-specific end-to-end proof",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "A5",
+      "feature": "Notch cards",
+      "referenceBehavior": "~20 transient cards under the notch: activity strip, text input/response with auto-dismiss, job update/needs-you, muted speaker, mic trouble, dictation clipboard, dictionary learned, document access, app updated, tips",
+      "historicalDisposition": "Missing (balloon tips)",
+      "requestedCutoff": true,
+      "currentClassification": "Implementation exists; native acceptance remains scoped/pending",
+      "currentVerification": "Global baseline: Release build, Core/Input and frontend unit suites; not row-specific end-to-end proof",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "A6",
+      "feature": "Agents dock",
+      "referenceBehavior": "Paper-note job cards fanned at the right screen edge / carousel either side of the notch; states Queued/Working/NeedsYou/Done/Failed/Stopped/New; plan checklist, live line, progress, file chips, ready-output button, footer requests, \"+N more\"",
+      "historicalDisposition": "Missing (Work tab lists)",
+      "requestedCutoff": true,
+      "currentClassification": "Implementation exists; native acceptance remains scoped/pending",
+      "currentVerification": "Global baseline: Release build, Core/Input and frontend unit suites; not row-specific end-to-end proof",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "A7",
+      "feature": "Visual system",
+      "referenceBehavior": "Dark near-black panels, rounded cards, white pill secondary / blue gradient primary buttons, green status badges, small-caps section headers; paper/ink job cards; accent = cursor colour (blue #3380FF default, red, yellow, green); spring motion with reduced-motion fallback; follows Windows light/dark",
+      "historicalDisposition": "Missing (light green WinForms theme)",
+      "requestedCutoff": true,
+      "currentClassification": "Implementation exists; native acceptance remains scoped/pending",
+      "currentVerification": "Global baseline: Release build, Core/Input and frontend unit suites; not row-specific end-to-end proof",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "A8",
+      "feature": "Tray menu",
+      "referenceBehavior": "Open Settings · Pause/Resume · Report a bug · Request a feature · What's new · Check for updates · Quit",
+      "historicalDisposition": "Partial (different items)",
+      "requestedCutoff": true,
+      "currentClassification": "Implementation exists; native acceptance remains scoped/pending",
+      "currentVerification": "Global baseline: Release build, Core/Input and frontend unit suites; not row-specific end-to-end proof",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "A9",
+      "feature": "General behaviour",
+      "referenceBehavior": "Show in taskbar; show in screen recordings (capture exclusion); launch at login; pause (ignore shortcuts)",
+      "historicalDisposition": "Missing",
+      "requestedCutoff": true,
+      "currentClassification": "Implementation exists; native acceptance remains scoped/pending",
+      "currentVerification": "Global baseline: Release build, Core/Input and frontend unit suites; not row-specific end-to-end proof",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "A10",
+      "feature": "Updates",
+      "referenceBehavior": "Hourly check, \"Install & Relaunch\", install on quit, \"What's new\"",
+      "historicalDisposition": "Missing",
+      "requestedCutoff": true,
+      "currentClassification": "Implementation exists; native acceptance remains scoped/pending",
+      "currentVerification": "Global baseline: Release build, Core/Input and frontend unit suites; not row-specific end-to-end proof",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "A11",
+      "feature": "Onboarding",
+      "referenceBehavior": "Intro (welcome, colour pick), permission cards (mic, screen), hands-on tour (mic check, voice hello, draw demo, circle-to-ask, drive demo, text mode, dictation, finale)",
+      "historicalDisposition": "Built (sub-project H, 25 Oct). A 12-step tour card sits under the notch on first run and is replayed from Settings → General. Every step can be skipped, and nothing runs until you click. The permission cards explain what leaves the PC and open `ms-settings:` pages; they change nothing. The draw demo is an offline canned reply. The drive demo is the offline sandbox practice run, always Confirm-each with the C12 consent card, and the access setting is never touched. Native check pending the user's list below. Evidence: `OnboardingFlowTests`, `OnboardingContractTests`, `OnboardingDrawDemoTests`; vitest `onboarding/Onboarding.test.tsx` and `settings.test.tsx`; render check of the dev shell page (commits 5bc3abd..508bd43)",
+      "requestedCutoff": true,
+      "currentClassification": "Implementation exists; native acceptance remains scoped/pending",
+      "currentVerification": "Global baseline: Release build, Core/Input and frontend unit suites; not row-specific end-to-end proof",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "A11-S1",
+      "feature": "Onboarding extras",
+      "referenceBehavior": "Discovery-source chips, skill selection, squad packs, hatch flight, intro video, tour music",
+      "historicalDisposition": "Skip: marketing/telemetry, or art and sound we would invent wholesale; the spec's intro is welcome + colour",
+      "requestedCutoff": true,
+      "currentClassification": "Not implemented as reference; alternative/local behavior or retired reference needs separate decision",
+      "currentVerification": "No new implementation acceptance",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "A11-S2",
+      "feature": "Onboarding sign-in, speaker check, interview, email draft, paywall",
+      "referenceBehavior": "Sign-in step, \"set volume to 50%\", interview that builds personal agents, email-draft step, onboarding paywall",
+      "historicalDisposition": "Skip. Sign-in stays in Settings → Account and is never automated; voice hello links there. The volume change would alter a Windows setting for the user. The interview, email draft and paywall are not in the spec.",
+      "requestedCutoff": true,
+      "currentClassification": "Not implemented as reference; alternative/local behavior or retired reference needs separate decision",
+      "currentVerification": "No new implementation acceptance",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "A11-S3",
+      "feature": "Tour navigation",
+      "referenceBehavior": "Clickable progress dots, resume mid-tour after a restart",
+      "historicalDisposition": "Skip: the dots show progress only; a tour quit half-way starts again next launch (Skip is one click)",
+      "requestedCutoff": true,
+      "currentClassification": "Unimplemented feature gap",
+      "currentVerification": "No new implementation acceptance",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "A12",
+      "feature": "Accounts/plans/paywall/referral/telemetry",
+      "referenceBehavior": "Google sign-in via Supabase, Stripe plans, usage leases, Invite & Earn, PostHog, Sentry",
+      "historicalDisposition": "Skip — OpenClicky keeps ChatGPT sign-in, no billing, no telemetry",
+      "requestedCutoff": true,
+      "currentClassification": "Excluded: unsafe/proprietary/commercial or explicit user/native platform boundary",
+      "currentVerification": "No new implementation acceptance",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "B1",
+      "feature": "Hotkeys",
+      "referenceBehavior": "Hold Ctrl+Alt to talk; double-tap Ctrl for text mode; hold Ctrl+Win to dictate; double-tap Ctrl+Win hands-free dictation; modifier-only chords; recorder (tap ≤0.4 s, double-tap ≤0.5 s, 7 s timeout, conflict error); Start-menu masking; Esc cancels",
+      "historicalDisposition": "Partial (one configurable chord, Win+Alt+Space)",
+      "requestedCutoff": true,
+      "currentClassification": "Implementation exists; native acceptance remains scoped/pending",
+      "currentVerification": "Global baseline: Release build, Core/Input and frontend unit suites; not row-specific end-to-end proof",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "B2",
+      "feature": "Text mode",
+      "referenceBehavior": "Small input card under the notch, streamed answer with copy/dismiss/auto-dismiss/follow-up",
+      "historicalDisposition": "Partial (Home composer)",
+      "requestedCutoff": true,
+      "currentClassification": "Implementation exists; native acceptance remains scoped/pending",
+      "currentVerification": "Global baseline: Release build, Core/Input and frontend unit suites; not row-specific end-to-end proof",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "B3",
+      "feature": "Speech-to-text",
+      "referenceBehavior": "Cloud streaming, pre-warmed on key-down, batch fallback, vocabulary keyterms",
+      "historicalDisposition": "Have (local Whisper) — keep local default",
+      "requestedCutoff": true,
+      "currentClassification": "Implementation exists; native acceptance remains scoped/pending",
+      "currentVerification": "Global baseline: Release build, Core/Input and frontend unit suites; not row-specific end-to-end proof",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "B4",
+      "feature": "Voice out",
+      "referenceBehavior": "10 named voices with previews, speed 0.5–1.5x, line-by-line queue with gaps, warm connection, text fallback",
+      "historicalDisposition": "Partial (Windows SAPI voice)",
+      "requestedCutoff": true,
+      "currentClassification": "Implementation exists; native acceptance remains scoped/pending",
+      "currentVerification": "Global baseline: Release build, Core/Input and frontend unit suites; not row-specific end-to-end proof",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "B5",
+      "feature": "Captions",
+      "referenceBehavior": "Word-by-word captions at screen bottom while it talks",
+      "historicalDisposition": "Missing",
+      "requestedCutoff": true,
+      "currentClassification": "Implementation exists; native acceptance remains scoped/pending",
+      "currentVerification": "Global baseline: Release build, Core/Input and frontend unit suites; not row-specific end-to-end proof",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "B6",
+      "feature": "Devices",
+      "referenceBehavior": "Mic list + test meter + recover/fallback; output device list + test sound; muted-speaker card (copies reply to clipboard)",
+      "historicalDisposition": "Partial (mic list + test)",
+      "requestedCutoff": true,
+      "currentClassification": "Implementation exists; native acceptance remains scoped/pending",
+      "currentVerification": "Global baseline: Release build, Core/Input and frontend unit suites; not row-specific end-to-end proof",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "B7",
+      "feature": "Brain turn",
+      "referenceBehavior": "Screenshot of every display per turn, settle wait, self-overlay excluded; history caps; compaction; ≤5 tool rounds; reply mixes spoken lines and drawing calls",
+      "historicalDisposition": "Built — every display, own windows excluded; native check pending (POINT/MARK parsing already there)",
+      "requestedCutoff": true,
+      "currentClassification": "Implementation exists; native acceptance remains scoped/pending",
+      "currentVerification": "Global baseline: Release build, Core/Input and frontend unit suites; not row-specific end-to-end proof",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "B8",
+      "feature": "Talk tools",
+      "referenceBehavior": "open URL, copy, insert text, capture screen, shell/file tools, web search, memory, calendar, Spotify, spawn/steer/status/interrupt agents, artifacts, routines, show result",
+      "historicalDisposition": "Partial (agent mode + official web help)",
+      "requestedCutoff": true,
+      "currentClassification": "Implementation exists; native acceptance remains scoped/pending",
+      "currentVerification": "Global baseline: Release build, Core/Input and frontend unit suites; not row-specific end-to-end proof",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "B9",
+      "feature": "Memory",
+      "referenceBehavior": "Save/recall memory; server-side user layer",
+      "historicalDisposition": "Have (local memory) — Extra kept",
+      "requestedCutoff": true,
+      "currentClassification": "Implementation exists; native acceptance remains scoped/pending",
+      "currentVerification": "Global baseline: Release build, Core/Input and frontend unit suites; not row-specific end-to-end proof",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "C1",
+      "feature": "Companion cursor",
+      "referenceBehavior": "Rounded glowing triangle in the accent colour following the pointer on a spring; listening waveform, thinking dots, word-by-word message bubble, label bubble; dock into notch; hide; shake to detach and click to talk",
+      "historicalDisposition": "Partial (mint face buddy + round dock)",
+      "requestedCutoff": true,
+      "currentClassification": "Implementation exists; native acceptance remains scoped/pending",
+      "currentVerification": "Global baseline: Release build, Core/Input and frontend unit suites; not row-specific end-to-end proof",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "C2",
+      "feature": "Pointing",
+      "referenceBehavior": "Fly to target, dashed glowing click ring with label and pulse",
+      "historicalDisposition": "Have (fly-to + label) — restyle",
+      "requestedCutoff": true,
+      "currentClassification": "Implementation exists; native acceptance remains scoped/pending",
+      "currentVerification": "Global baseline: Release build, Core/Input and frontend unit suites; not row-specific end-to-end proof",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "C3",
+      "feature": "Drawing engine",
+      "referenceBehavior": "Primitives line/arrow/curve/poly/path/circle/rect/dot/image/text/highlight/graph/timeline/figure/scene3d; helpers point/target/frame/ring/trace/scroll/spotlight/button/sticky/photo/card/tie; live edits; timed to speech",
+      "historicalDisposition": "Partial (7 shapes)",
+      "requestedCutoff": true,
+      "currentClassification": "Implementation exists; native acceptance remains scoped/pending",
+      "currentVerification": "Global baseline: Release build, Core/Input and frontend unit suites; not row-specific end-to-end proof",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "C4",
+      "feature": "3D figures",
+      "referenceBehavior": "Direct3D figures (box, sphere, cylinder, cone, torus, capsule, tube, lathe, extrude, gear, spring …) on screen",
+      "historicalDisposition": "Partial (WebView cube/pyramid)",
+      "requestedCutoff": true,
+      "currentClassification": "Implementation exists; native acceptance remains scoped/pending",
+      "currentVerification": "Global baseline: Release build, Core/Input and frontend unit suites; not row-specific end-to-end proof",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "C5",
+      "feature": "Screen highlight",
+      "referenceBehavior": "Draw on screen while holding talk keys; strokes classified (circle/line/scribble) and the UI text under them sent with the question",
+      "historicalDisposition": "Partial (drag-rectangle region ask)",
+      "requestedCutoff": true,
+      "currentClassification": "Implementation exists; native acceptance remains scoped/pending",
+      "currentVerification": "Global baseline: Release build, Core/Input and frontend unit suites; not row-specific end-to-end proof",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "C6",
+      "feature": "Walkthroughs",
+      "referenceBehavior": "Box snaps to the real UIA control; watches the user's click to advance; ≤15 steps; hover targets complete after 2 s",
+      "historicalDisposition": "Partial (Next/Back/Recheck window)",
+      "requestedCutoff": true,
+      "currentClassification": "Implementation exists; native acceptance remains scoped/pending",
+      "currentVerification": "Global baseline: Release build, Core/Input and frontend unit suites; not row-specific end-to-end proof",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "C7",
+      "feature": "Saved drawings",
+      "referenceBehavior": "Save/clear offer, replay in window/full-screen/board, record to video, print, keep in chat",
+      "historicalDisposition": "Missing",
+      "requestedCutoff": true,
+      "currentClassification": "Implementation exists; native acceptance remains scoped/pending",
+      "currentVerification": "Global baseline: Release build, Core/Input and frontend unit suites; not row-specific end-to-end proof",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "C8",
+      "feature": "Drive (computer use)",
+      "referenceBehavior": "Offer + consent card; holds mouse/keys while driving; Esc pill; mouse move ~40 px takes back; elevated-window detection",
+      "historicalDisposition": "Partial (access modes + confirm dialogs) — keep OpenClicky safety rules",
+      "requestedCutoff": true,
+      "currentClassification": "Implementation exists; native acceptance remains scoped/pending",
+      "currentVerification": "Global baseline: Release build, Core/Input and frontend unit suites; not row-specific end-to-end proof",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "D1",
+      "feature": "Hold/hands-free dictation",
+      "referenceBehavior": "Hold Ctrl+Win, release inserts at caret; double-tap for hands-free",
+      "historicalDisposition": "Built — hold and double-tap hands-free with Stop and activity card; native check pending the user's list below. Evidence: `DictationGateTests`, `DictationCardsTests`, `DictationFlowTests`; SecretStore.Smoke `--automatic-dictation`, `--dictation-ui-state` (commits 2d9dc1e..3463e6b)",
+      "requestedCutoff": true,
+      "currentClassification": "Implementation exists; native acceptance remains scoped/pending",
+      "currentVerification": "Global baseline: Release build, Core/Input and frontend unit suites; not row-specific end-to-end proof",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "D2",
+      "feature": "Context + cleanup",
+      "referenceBehavior": "Reads focused field over UIA (app, site, nearby text) to clean up the transcript",
+      "historicalDisposition": "Built — field context read over UIA (≤2,000 chars before/after/selected, passwords and own windows never read) and AI tidy-up with a result guard and 6 s timeout; native check pending. Evidence: `DictationFieldContextTests`, `DictationCleanupTests`, `DictationTextFitTests`; Agent.Smoke `--dictation` (`dictation_context`, `dictation_flow`)",
+      "requestedCutoff": true,
+      "currentClassification": "Implementation exists; native acceptance remains scoped/pending",
+      "currentVerification": "Global baseline: Release build, Core/Input and frontend unit suites; not row-specific end-to-end proof",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "D3",
+      "feature": "Insertion",
+      "referenceBehavior": "Paste + verify + clipboard restore; per-app strategies; refuses passwords/address bars; clipboard fallback card",
+      "historicalDisposition": "Built — keeps the verified Unicode `SendInput` + UIA read-back, refuses passwords; a failed or unverifiable insert goes to the clipboard with a card; native check pending. Evidence: `DictationFlowTests`; Agent.Smoke `--dictation` fixture check (real control read back as `Say: Hello, world.`; real clipboard read back, user's clipboard restored)",
+      "requestedCutoff": true,
+      "currentClassification": "Implementation exists; native acceptance remains scoped/pending",
+      "currentVerification": "Global baseline: Release build, Core/Input and frontend unit suites; not row-specific end-to-end proof",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "D4",
+      "feature": "Dictionary",
+      "referenceBehavior": "≤50 custom words; learns single-word corrections after insertion; \"added to dictionary\" card",
+      "historicalDisposition": "Built — ≤50 words of ≤60 characters in the Whisper prompt and tidy-up; single-word corrections learned with an Undo card; native check pending. Evidence: `DictationCorrectionDetectorTests`, `LevenshteinTests`, `WhisperPromptTests`, `SettingsCatalogTests`",
+      "requestedCutoff": true,
+      "currentClassification": "Implementation exists; native acceptance remains scoped/pending",
+      "currentVerification": "Global baseline: Release build, Core/Input and frontend unit suites; not row-specific end-to-end proof",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "D5",
+      "feature": "Languages",
+      "referenceBehavior": "~50 languages + auto-detect",
+      "historicalDisposition": "Built — 50 language codes plus auto-detect and an optional multilingual Whisper model (size and SHA-256 verified, downloaded only on click); native check pending. Evidence: `WhisperModelChoiceTests`, `SettingsPatchTests`, vitest `voicePages.test.tsx`",
+      "requestedCutoff": true,
+      "currentClassification": "Implementation exists; native acceptance remains scoped/pending",
+      "currentVerification": "Global baseline: Release build, Core/Input and frontend unit suites; not row-specific end-to-end proof",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "D-S1",
+      "feature": "Paste-based insertion (clipboard snapshot/restore) and blind paste for apps without UIA",
+      "referenceBehavior": "Pastes with Ctrl+V and restores the clipboard; pastes blind where UIA gives nothing",
+      "historicalDisposition": "Skip — we keep the verified insertion, which never touches the clipboard and can be checked; fields it cannot insert into get the clipboard card (D3) instead of an unverified blind paste",
+      "requestedCutoff": true,
+      "currentClassification": "Partial: verified private paste exists; blind paste remains intentionally unavailable",
+      "currentVerification": "No new implementation acceptance",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "D-S2",
+      "feature": "Terminal-specific insertion",
+      "referenceBehavior": "Per-terminal strategies",
+      "historicalDisposition": "Skip — terminals expose no writable `ValuePattern`, so they take the clipboard path; revisit if users ask",
+      "requestedCutoff": true,
+      "currentClassification": "Unimplemented feature gap",
+      "currentVerification": "No new implementation acceptance",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "D-S3",
+      "feature": "Streaming (cloud) STT, warm sockets, batch upload",
+      "referenceBehavior": "Cloud speech-to-text",
+      "historicalDisposition": "Skip — dictation stays on local Whisper; speech never leaves the PC",
+      "requestedCutoff": true,
+      "currentClassification": "Not implemented as reference; alternative/local behavior or retired reference needs separate decision",
+      "currentVerification": "No new implementation acceptance",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "D-S4",
+      "feature": "14-day local transcript archive",
+      "referenceBehavior": "Keeps dictated transcripts for 14 days",
+      "historicalDisposition": "Skip — not in the spec; it would keep a store of everything dictated; add only if a history UI is asked for",
+      "requestedCutoff": true,
+      "currentClassification": "Unimplemented feature gap",
+      "currentVerification": "No new implementation acceptance",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "D-S5",
+      "feature": "Word limits / paywall",
+      "referenceBehavior": "Weekly word cap tied to plans",
+      "historicalDisposition": "Skip — OpenClicky has no plans or limits",
+      "requestedCutoff": true,
+      "currentClassification": "Excluded: unsafe/proprietary/commercial or explicit user/native platform boundary",
+      "currentVerification": "No new implementation acceptance",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "D-S6",
+      "feature": "Seeding the account name and per-session context keyterms into the vocabulary",
+      "referenceBehavior": "Adds the signed-in name and session terms to the vocabulary",
+      "historicalDisposition": "Skip — the dictionary covers names the user cares about, and field context already reaches the tidy-up",
+      "requestedCutoff": true,
+      "currentClassification": "Unimplemented feature gap",
+      "currentVerification": "No new implementation acceptance",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "E1",
+      "feature": "Clickys (companions)",
+      "referenceBehavior": "Named agents with their own memory/workspace, roster with portraits, starter cast",
+      "historicalDisposition": "Have (companions, `AGENTS.md`, per-companion job folders) — the roster UI with portraits and a starter cast is a Skip (E-S6); the classic Work panel keeps creating companions",
+      "requestedCutoff": true,
+      "currentClassification": "Implementation exists; native acceptance remains scoped/pending",
+      "currentVerification": "Global baseline: Release build, Core/Input and frontend unit suites; not row-specific end-to-end proof",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "E2",
+      "feature": "Jobs",
+      "referenceBehavior": "≤80 jobs, colour tags, rail phases, `output/` `tmp/` `note.md`, `WORK.md` index, runs block, 7-day restart interruption memory",
+      "historicalDisposition": "Built — ≤80 jobs (oldest finished ones without a routine trimmed), least-used colour tags, queued/needs-you states, a job folder with `output/` `tmp/` `note.md` `runs.md`, `WORK.md` with a job list and a 50-run block that never drops the user's own text, and restart recovery (Stopped, \"Interrupted when OpenClicky closed\"; needs-you steps older than 7 days stop); native check pending. Evidence: `JobColoursTests`, `WorkStoreTests`, `WorkIndexTests`, `FileCarryOverTests`, `WorkNativeAcceptanceTests` (store check: 3 jobs, structured replies, the real `WORK.md` read back from a temp folder) (commits 6ed26a1..2e719bc (plan 9eb52e1))",
+      "requestedCutoff": true,
+      "currentClassification": "Implementation exists; native acceptance remains scoped/pending",
+      "currentVerification": "Global baseline: Release build, Core/Input and frontend unit suites; not row-specific end-to-end proof",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "E3",
+      "feature": "Structured result",
+      "referenceBehavior": "Final reply parsed into summary, next actions, done title, artifacts, routine request, computer-use request, user step (wait-for URL), learned how-tos, answer",
+      "historicalDisposition": "Built — the last fenced result block gives title, summary, ≤4 points, a stat, ≤3 next steps, files (accepted only inside the job folder), a routine request, a your-turn step and learned how-tos; the job card shows them. The computer-use request block and rich answer cards are Skips (E-S1, E-S2); native check pending. Evidence: `JobResultTests`, `JobCardsTests`, `ShellStateBuilderTests`, `WorkNativeAcceptanceTests` (shell check: real `ShellStateBuilder` card compared to `tests/fixtures/shell-job-card.work.v1.json`), vitest `work-card.acceptance.test.tsx` renders it (commits 6ed26a1..2e719bc (plan 9eb52e1))",
+      "requestedCutoff": true,
+      "currentClassification": "Implementation exists; native acceptance remains scoped/pending",
+      "currentVerification": "Global baseline: Release build, Core/Input and frontend unit suites; not row-specific end-to-end proof",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "E4",
+      "feature": "Live progress",
+      "referenceBehavior": "Plan checklist, live step phrases, commentary, thinking heading, spoken start/finish announcements, update bubble beside cursor; quiet during calls/screen share/DND",
+      "historicalDisposition": "Built — live plan checklist and step phrases per job, spoken start/finish lines, cursor updates beside the cursor, and quiet during calls and presentations (no sound or bubble; the card still appears); native check pending. Evidence: `JobProgressTests`, `JobAnnouncerTests`, `QuietStateTests`, `JobCardsTests`; vitest `notch.test.tsx`, `JobDeck.test.tsx` (commits 6ed26a1..2e719bc (plan 9eb52e1))",
+      "requestedCutoff": true,
+      "currentClassification": "Implementation exists; native acceptance remains scoped/pending",
+      "currentVerification": "Global baseline: Release build, Core/Input and frontend unit suites; not row-specific end-to-end proof",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "E5",
+      "feature": "Follow-up / steer / interrupt / prewarm",
+      "referenceBehavior": "Steer mid-turn, interrupt, follow-up resumes a finished job, prewarm on key-down; 5 concurrent jobs",
+      "historicalDisposition": "Built — up to 5 concurrent jobs, one desktop lease so only one run uses the screen and input (others wait with \"Waiting for the screen\"), steer a running job, follow-up and Try again from the card; Esc stops the run holding the lease. Prewarm and resuming a finished job's engine session are Skips (E-S4, E-S5); native check pending. Evidence: `JobAdmissionTests`, `DesktopLeaseTests`, `JobSteerTests`, `McpDesktopBridgeTests`; vitest `notch.test.tsx` (steer, follow-up and Try again intents) (commits 6ed26a1..2e719bc (plan 9eb52e1))",
+      "requestedCutoff": true,
+      "currentClassification": "Implementation exists; native acceptance remains scoped/pending",
+      "currentVerification": "Global baseline: Release build, Core/Input and frontend unit suites; not row-specific end-to-end proof",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "E6",
+      "feature": "User step watcher",
+      "referenceBehavior": "\"Your turn\" step with a page; browser address checked every 2.5 s up to 6 h to detect done",
+      "historicalDisposition": "Built — a \"Your turn\" card with Open page (http/https only, only on click); the browser address is read locally every 2.5 s for up to 6 h, or the user presses \"I'm done\"; cards survive a restart; native check pending. Evidence: `UserStepWatchTests`, `JobResultTests` (commits 6ed26a1..2e719bc (plan 9eb52e1))",
+      "requestedCutoff": true,
+      "currentClassification": "Implementation exists; native acceptance remains scoped/pending",
+      "currentVerification": "Global baseline: Release build, Core/Input and frontend unit suites; not row-specific end-to-end proof",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "E7",
+      "feature": "Learned how-tos",
+      "referenceBehavior": "≤60 saved; newest 10 + 5 most related added to prompts",
+      "historicalDisposition": "Built — ≤60 how-tos of ≤240 characters in `howtos.json`; the newest 10 plus the 5 most related go into a job prompt (marked as untrusted notes). A how-to list/edit UI is a Skip (E-S8); native check pending. Evidence: `HowTosTests`, `FileCarryOverTests` (commits 6ed26a1..2e719bc (plan 9eb52e1))",
+      "requestedCutoff": true,
+      "currentClassification": "Implementation exists; native acceptance remains scoped/pending",
+      "currentVerification": "Global baseline: Release build, Core/Input and frontend unit suites; not row-specific end-to-end proof",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "E8",
+      "feature": "Routines",
+      "referenceBehavior": "Voice-created only (routines tool: create/update/pause/resume/delete/run_now/status); Settings list with Run now/Pause/Delete and status; 30 s scheduler, stale 2 h, 3 min after wake, network wait, AC keep-awake, retry 300 s, pause after 3 failures",
+      "historicalDisposition": "Built — a 30 s scheduler (stale after 2 h, held 3 min after wake, waits for the network, keeps the PC awake on AC while a routine runs, retries after 300 s, pauses after 3 failures in a row); \"Schedule this?\" confirm cards from voice or a job result (a routine is never created without Schedule); Settings → Routines shows status with Run now, Pause/Resume and Delete. Editing routines by voice is a Skip (E-S9); native check pending. Evidence: `RoutineSchedulerTests`, `RoutineRequestsTests`, `JobResultTests`; vitest `workPages.test.tsx` (Routines), `NotchCards.test.tsx` (commits 6ed26a1..2e719bc (plan 9eb52e1))",
+      "requestedCutoff": true,
+      "currentClassification": "Implementation exists; native acceptance remains scoped/pending",
+      "currentVerification": "Global baseline: Release build, Core/Input and frontend unit suites; not row-specific end-to-end proof",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "E9",
+      "feature": "Agent settings",
+      "referenceBehavior": "Agent folder picker; auto-approve extra usage (→ Skip, no billing); speak start/finish; updates beside cursor; \"what agents can reach\" (Windows privacy states, opens ms-settings)",
+      "historicalDisposition": "Built — Settings → Agents has the agent folder (Change/Reset; new jobs live there, and `WORK.md` and `howtos.json` are carried over once), speak start/finish and updates-beside-cursor toggles, and \"What agents can reach\" rows that open the matching Windows privacy page; extra-usage approval is a Skip (E-S3); native check pending. Evidence: `FileCarryOverTests`, `WorkStoreTests`, `JobAnnouncerTests`; vitest `workPages.test.tsx` (Agents) (commits 6ed26a1..2e719bc (plan 9eb52e1))",
+      "requestedCutoff": true,
+      "currentClassification": "Implementation exists; native acceptance remains scoped/pending",
+      "currentVerification": "Global baseline: Release build, Core/Input and frontend unit suites; not row-specific end-to-end proof",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "E10",
+      "feature": "Proactive",
+      "referenceBehavior": "Morning paper, suggestion cards, integration nudges (10 s dwell, ≤3/24 h, 48 h snooze), meeting countdown (from 75 s) — paused in 1.1.1",
+      "historicalDisposition": "Built — brief, suggestions, connect nudges, meeting countdown; off by default; native check pending (rows P1–P4 below; sub-project P).",
+      "requestedCutoff": true,
+      "currentClassification": "Implementation exists; native acceptance remains scoped/pending",
+      "currentVerification": "Global baseline: Release build, Core/Input and frontend unit suites; not row-specific end-to-end proof",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "E11",
+      "feature": "Agent engine",
+      "referenceBehavior": "Own H1 runner (loopback /turn /events /steer /cancel /prewarm), Codex and Pi options, 120 steps, 30 min",
+      "historicalDisposition": "Built — keeps OpenWork/OpenCode and adds steer and 5-way concurrency under the desktop lease; engine prewarm and server pooling are a Skip (E-S4); native check pending. Evidence: `JobAdmissionTests`, `JobSteerTests`, `DesktopLeaseTests`, `OpenWorkServerServiceTests` (commits 6ed26a1..2e719bc (plan 9eb52e1))",
+      "requestedCutoff": true,
+      "currentClassification": "Implementation exists; native acceptance remains scoped/pending",
+      "currentVerification": "Global baseline: Release build, Core/Input and frontend unit suites; not row-specific end-to-end proof",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "E-S1",
+      "feature": "Rich answer cards (numbers with was/of/better, ranked lists, drafts, ask rows, \"quiet\")",
+      "referenceBehavior": "A card grammar for answers: figures with before/after, ranked lists, drafts, questions with buttons",
+      "historicalDisposition": "Skip — `stat` + `points` + `next` cover the common result shapes; the full card grammar is a large UI surface, revisit after side-by-side review",
+      "requestedCutoff": true,
+      "currentClassification": "Unimplemented feature gap",
+      "currentVerification": "No new implementation acceptance",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "E-S2",
+      "feature": "Computer-use request block (\"one step on your PC\")",
+      "referenceBehavior": "The model asks to run one step on the PC and the user approves it",
+      "historicalDisposition": "Skip — OpenWork jobs already carry the desktop tools under the user's access mode, with Confirm-each per action and the C12 drive consent; a separate request/approve round trip adds nothing",
+      "requestedCutoff": true,
+      "currentClassification": "Unimplemented feature gap",
+      "currentVerification": "No new implementation acceptance",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "E-S3",
+      "feature": "Extra-usage approval (\"needs more agent messages\")",
+      "referenceBehavior": "Asks before spending more of a plan's agent messages",
+      "historicalDisposition": "Skip — OpenClicky has no plans or billing",
+      "requestedCutoff": true,
+      "currentClassification": "Excluded: unsafe/proprietary/commercial or explicit user/native platform boundary",
+      "currentVerification": "No new implementation acceptance",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "E-S4",
+      "feature": "Engine prewarm (`/prewarm`) and server pooling",
+      "referenceBehavior": "Warms the engine on key-down and reuses servers",
+      "historicalDisposition": "Skip — each run starts its own OpenWork server (about 30 s budget); pooling is an engine performance change, revisit if start latency is a complaint",
+      "requestedCutoff": true,
+      "currentClassification": "Unimplemented feature gap",
+      "currentVerification": "No new implementation acceptance",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "E-S5",
+      "feature": "Resuming a finished job's engine session",
+      "referenceBehavior": "A follow-up continues the same engine session",
+      "historicalDisposition": "Skip — the server is disposed after each run; a follow-up starts a new run with the previous result, the job's `note.md` and `WORK.md` instead",
+      "requestedCutoff": true,
+      "currentClassification": "Unimplemented feature gap",
+      "currentVerification": "No new implementation acceptance",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "E-S6",
+      "feature": "Clicky roster UI with portraits and a starter cast",
+      "referenceBehavior": "Roster of named agents with portraits and a starter cast",
+      "historicalDisposition": "Skip — not in spec §E; the classic Work panel keeps creating companions, and the starter cast belongs with H (onboarding)",
+      "requestedCutoff": true,
+      "currentClassification": "Unimplemented feature gap",
+      "currentVerification": "No new implementation acceptance",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "E-S7",
+      "feature": "Chrome-extension wait states (held for Chrome, needs the extension)",
+      "referenceBehavior": "A job waits while Chrome or its extension is unavailable",
+      "historicalDisposition": "Skip — belongs to G (browser)",
+      "requestedCutoff": true,
+      "currentClassification": "Unimplemented feature gap",
+      "currentVerification": "No new implementation acceptance",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "E-S8",
+      "feature": "A how-to list/edit UI",
+      "referenceBehavior": "Lets the user see and edit learned how-tos",
+      "historicalDisposition": "Skip — not in the spec; how-tos are capped at 60 and age out, add a Settings list if users ask",
+      "requestedCutoff": true,
+      "currentClassification": "Unimplemented feature gap",
+      "currentVerification": "No new implementation acceptance",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "E-S9",
+      "feature": "Editing routines by voice (update/pause/resume/delete/status)",
+      "referenceBehavior": "The routines tool can change and inspect routines",
+      "historicalDisposition": "Skip — the Settings Routines list already offers Run now, Pause/Resume and Delete; creation is by voice (plan task E11)",
+      "requestedCutoff": true,
+      "currentClassification": "Unimplemented feature gap",
+      "currentVerification": "No new implementation acceptance",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "E-S10",
+      "feature": "Earcons for launch/done/needs-you",
+      "referenceBehavior": "Short sounds for job events",
+      "historicalDisposition": "Skip — we have no sound set of our own (same reason as C's skip)",
+      "requestedCutoff": true,
+      "currentClassification": "Unimplemented feature gap",
+      "currentVerification": "No new implementation acceptance",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "P1",
+      "feature": "Morning brief",
+      "referenceBehavior": "Morning paper card once a day with the day's plan",
+      "historicalDisposition": "Built — off by default; one \"Good morning\" card per day (07:00–12:00, after real input in the last 30 s) built locally from calendar, jobs and routines; **Plan my day** sends it to chat; native check pending. Evidence: `MorningBriefTests`, `ProactiveCoordinatorTests` (brief cases); settings plumbing `SettingsPatchTests` (proactive cases), `ShellSettingsBuilderTests`, vitest `proactivePage.test.tsx` (commits 0df80a9..6f50071)",
+      "requestedCutoff": true,
+      "currentClassification": "Implementation exists; native acceptance remains scoped/pending",
+      "currentVerification": "Global baseline: Release build, Core/Input and frontend unit suites; not row-specific end-to-end proof",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "P2",
+      "feature": "Suggestion cards",
+      "referenceBehavior": "Daily suggestion cards from server-side generation",
+      "historicalDisposition": "Built — off by default; once a day (09:00–20:00, retries 5/15/60/180 min) the user's own model provider proposes up to three suggestions, shown one at a time; **Do it** sends the shown message to chat, **Don't suggest** is remembered; native check pending. Evidence: `SuggestionPromptTests`, `SuggestionScheduleTests`, `ProactiveCoordinatorTests` (suggestion cases), `ProactiveStoreTests`",
+      "requestedCutoff": true,
+      "currentClassification": "Implementation exists; native acceptance remains scoped/pending",
+      "currentVerification": "Global baseline: Release build, Core/Input and frontend unit suites; not row-specific end-to-end proof",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "P3",
+      "feature": "Connect nudges",
+      "referenceBehavior": "Integration nudges (10 s dwell, ≤3 per 24 h, 48 h snooze, 18 s card)",
+      "historicalDisposition": "Built — off by default; 20 popular apps recognised by app and window title on this PC, \"Connect Slack?\" style card with Connect (opens Integrations), Not now (just closes the card; the 48 h snooze applies once a nudge has been shown) and Never ask (stops nudges for that app for good); ≤3 per rolling 24 h, 48 h snooze; native check pending. Evidence: `NudgeCatalogTests`, `NudgeTrackerTests`, `ProactiveCoordinatorTests` (nudge case)",
+      "requestedCutoff": true,
+      "currentClassification": "Implementation exists; native acceptance remains scoped/pending",
+      "currentVerification": "Global baseline: Release build, Core/Input and frontend unit suites; not row-specific end-to-end proof",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "P4",
+      "feature": "Meeting countdown",
+      "referenceBehavior": "Meeting countdown from 75 s before start",
+      "historicalDisposition": "Built — off by default; read-only events from the user's calendar connector, card from 75 s before start until 2 min after, text in 15 s steps, **Join** opens the meeting link; native check pending. Evidence: `MeetingCountdownTests`, `CalendarEventsTests`, `McpCalendarSourceTests`, `ProactiveCoordinatorTests` (countdown cases), `ProactiveHostInputsTests`",
+      "requestedCutoff": true,
+      "currentClassification": "Implementation exists; native acceptance remains scoped/pending",
+      "currentVerification": "Global baseline: Release build, Core/Input and frontend unit suites; not row-specific end-to-end proof",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "P-S1",
+      "feature": "Server-side suggestion generation, job polling, receipts and server notifications",
+      "referenceBehavior": "Suggestions generated on the HeyClicky server and polled",
+      "historicalDisposition": "Skip — no HeyClicky backend; suggestions come from the user's own model provider, once a day, from local data Settings names",
+      "requestedCutoff": true,
+      "currentClassification": "Not implemented as reference; alternative/local behavior or retired reference needs separate decision",
+      "currentVerification": "No new implementation acceptance",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "P-S2",
+      "feature": "Three- and five-times-a-day cadences",
+      "referenceBehavior": "More frequent suggestion slots",
+      "historicalDisposition": "Skip — one daily slot (09:00–20:00) covers the feature; add cadences if asked",
+      "requestedCutoff": true,
+      "currentClassification": "Unimplemented feature gap",
+      "currentVerification": "No new implementation acceptance",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "P-S3",
+      "feature": "Approve-with-adjustment, founding a new Clicky, auto-creating a routine from a card",
+      "referenceBehavior": "Richer card outcomes",
+      "historicalDisposition": "Skip — **Do it** sends the suggested message to chat, where the user can ask for a job or routine",
+      "requestedCutoff": true,
+      "currentClassification": "Unimplemented feature gap",
+      "currentVerification": "No new implementation acceptance",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "P-S4",
+      "feature": "Separate morning-suggestions invitation card and its dismissal-rest rules",
+      "referenceBehavior": "Invitation card with rest rules",
+      "historicalDisposition": "Skip — paused in 1.1.1; the brief and suggestion cards cover it",
+      "requestedCutoff": true,
+      "currentClassification": "Not implemented as reference; alternative/local behavior or retired reference needs separate decision",
+      "currentVerification": "No new implementation acceptance",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "P-S5",
+      "feature": "Morning paper research job and random greeting lines/kaomoji",
+      "referenceBehavior": "Research job plus randomised greetings",
+      "historicalDisposition": "Skip — the brief is built locally from calendar, jobs and routines; one greeting in our own words",
+      "requestedCutoff": true,
+      "currentClassification": "Unimplemented feature gap",
+      "currentVerification": "No new implementation acceptance",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "P-S6",
+      "feature": "Long-tail nudge catalog (~70 apps), catalog refresh, Spotify 7.5 s dwell, post-connect verification",
+      "referenceBehavior": "Large refreshable catalog",
+      "historicalDisposition": "Skip — 20 popular apps; F owns connecting and verification",
+      "requestedCutoff": true,
+      "currentClassification": "Unimplemented feature gap",
+      "currentVerification": "No new implementation acceptance",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "P-S7",
+      "feature": "Directions action and spoken countdown or brief",
+      "referenceBehavior": "Directions button, speech",
+      "historicalDisposition": "Skip — cards only, Join/Open only; avoids speaking at the wrong moment",
+      "requestedCutoff": true,
+      "currentClassification": "Unimplemented feature gap",
+      "currentVerification": "No new implementation acceptance",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "P-S8",
+      "feature": "Do Not Disturb via undocumented WNF quiet-hours state",
+      "referenceBehavior": "Reads Windows quiet hours",
+      "historicalDisposition": "Skip — `IQuietSignal` seam; E's `QuietState` replaces the simple adapter at merge",
+      "requestedCutoff": true,
+      "currentClassification": "Unimplemented feature gap",
+      "currentVerification": "No new implementation acceptance",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "P-S9",
+      "feature": "Onboarding and sign-in suppression reasons",
+      "referenceBehavior": "Suppresses cards during onboarding/sign-in",
+      "historicalDisposition": "Skip — onboarding (H) is not built; suggestions skip the day when no provider is configured",
+      "requestedCutoff": true,
+      "currentClassification": "Unimplemented feature gap",
+      "currentVerification": "No new implementation acceptance",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "F1",
+      "feature": "Integrations page",
+      "referenceBehavior": "Search, Connected / Available sections, logos, status chips (Connected, Partial, Reconnect required, Unavailable, Error), Connect/Configure/Disconnect/Reconnect",
+      "historicalDisposition": "Built — Integrations page with search, Connected and Available sections, status chips (Connected, Checking, Needs sign-in, Reconnect required, Key rejected, Error), Connect/Reconnect/Remove, and a \"what leaves this PC\" notice; statuses come from a real `initialize` + `tools/list` when the page opens; native look check pending. Evidence: `ConnectorStatusRulesTests`, `ConnectorCatalogTests`, `ShellContractTests`, `ShellSettingsBuilderTests`, vitest `integrations.test.tsx`, `contract.test.ts`; SecretStore.Smoke `--connectors` (commits a35e466..b304459)",
+      "requestedCutoff": true,
+      "currentClassification": "Implementation exists; native acceptance remains scoped/pending",
+      "currentVerification": "Global baseline: Release build, Core/Input and frontend unit suites; not row-specific end-to-end proof",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "F2",
+      "feature": "Multi-account",
+      "referenceBehavior": "Several labelled accounts per app (Work/Personal/Other), \"add another account\", expired → Reconnect; per-task account choice rules",
+      "historicalDisposition": "Built — up to 5 labelled accounts per app (Work, Personal, Other…), \"Add another account\", own sign-in, Reconnect and Remove per row, a renamable label, and the account label shown to the agent; native check pending. Evidence: `ConnectorRegistryTests`, `ConnectorFieldsTests`, `ConnectorRequestTests`, `ShellSettingsBuilderTests`, vitest `integrations.test.tsx`",
+      "requestedCutoff": true,
+      "currentClassification": "Implementation exists; native acceptance remains scoped/pending",
+      "currentVerification": "Global baseline: Release build, Core/Input and frontend unit suites; not row-specific end-to-end proof",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "F3",
+      "feature": "Managed catalog",
+      "referenceBehavior": "Server catalog via Composio",
+      "historicalDisposition": "Built — a built-in list of public MCP servers (sign-in, token and no-account apps) plus the user's own Composio MCP address and key; never HeyClicky's backend (see F-S1); native check pending. Evidence: `ConnectorCatalogTests`, `ConnectorRequestTests`, vitest `integrations.test.tsx`",
+      "requestedCutoff": true,
+      "currentClassification": "Implementation exists; native acceptance remains scoped/pending",
+      "currentVerification": "Global baseline: Release build, Core/Input and frontend unit suites; not row-specific end-to-end proof",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "F4",
+      "feature": "Custom MCP",
+      "referenceBehavior": "Remote URL or local command; auth Sign in with browser / API key / None; advanced client ID, headers, env (encrypted); OAuth discovery + dynamic registration + PKCE + resource + loopback callback + refresh; verify via initialize + tools/list; 9 sign-in states",
+      "historicalDisposition": "Built — custom remote URL or local command over stdio; browser sign-in (discovery, dynamic client registration, PKCE S256, `resource`, loopback callback, refresh with \"Reconnect required\"), API key or none; extra headers and environment variables kept encrypted; checked by `initialize` + `tools/list`; native check against a real account pending. Evidence: `RemoteMcpConnectorTests`, `StdioMcpConnectorTests`, `ConnectorVerifierTests`, `McpOAuthTests`, `McpTokenSourceTests`, `ConnectorFieldsTests`; SecretStore.Smoke `--connectors` ran sign-in, verify, forced refresh, refused refresh, a real secret-store round-trip and a powershell.exe stdio server on loopback (all PASS)",
+      "requestedCutoff": true,
+      "currentClassification": "Implementation exists; native acceptance remains scoped/pending",
+      "currentVerification": "Global baseline: Release build, Core/Input and frontend unit suites; not row-specific end-to-end proof",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "F5",
+      "feature": "Obsidian",
+      "referenceBehavior": "Local vault folder as a skill, no account",
+      "historicalDisposition": "Built — a local vault folder (must hold `.obsidian`) as an in-process connector with list, search, read and write tools through the same access rules; escapes, hidden folders and junctions refused; native check pending. Evidence: `ObsidianVaultConnectorTests`, `ConnectorRegistryTests`; SecretStore.Smoke `--connectors` (vault list, search, read, five refused escapes, one valid write)",
+      "requestedCutoff": true,
+      "currentClassification": "Implementation exists; native acceptance remains scoped/pending",
+      "currentVerification": "Global baseline: Release build, Core/Input and frontend unit suites; not row-specific end-to-end proof",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "F-S1",
+      "feature": "HeyClicky's managed catalog through its backend and Composio broker (`/agent/integrations…`, Composio session)",
+      "referenceBehavior": "Server catalog via Composio",
+      "historicalDisposition": "Skip — never call HeyClicky's backend. Users bring their own Composio MCP URL and key, or connect a public server directly (F3)",
+      "requestedCutoff": true,
+      "currentClassification": "Excluded: unsafe/proprietary/commercial or explicit user/native platform boundary",
+      "currentVerification": "No new implementation acceptance",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "F-S2",
+      "feature": "Account name, avatar and \"Organization\" flag on account rows",
+      "referenceBehavior": "Shows who is signed in",
+      "historicalDisposition": "Skip — generic MCP has no identity call. Rows show the label, host and \"Added\" date instead",
+      "requestedCutoff": true,
+      "currentClassification": "Unimplemented feature gap",
+      "currentVerification": "No new implementation acceptance",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "F-S3",
+      "feature": "Editing a saved custom connector",
+      "referenceBehavior": "Edit in place",
+      "historicalDisposition": "Skip — secrets are write-only by design: remove and add again. Labels can be renamed",
+      "requestedCutoff": true,
+      "currentClassification": "Unimplemented feature gap",
+      "currentVerification": "No new implementation acceptance",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "F-S4",
+      "feature": "Runtime-side sign-in (Codex `mcpServer/oauth/login`)",
+      "referenceBehavior": "The runtime signs in to the server",
+      "historicalDisposition": "Skip — OpenClicky proxies every connector itself, so app-side OAuth is the only path",
+      "requestedCutoff": true,
+      "currentClassification": "Excluded: unsafe/proprietary/commercial or explicit user/native platform boundary",
+      "currentVerification": "No new implementation acceptance",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "F-S5",
+      "feature": "One-line capability description derived from tool names",
+      "referenceBehavior": "Short summary under each app",
+      "historicalDisposition": "Skip — agents call `connector_tools` for the real list; add it only if the tool description gets too long",
+      "requestedCutoff": true,
+      "currentClassification": "Unimplemented feature gap",
+      "currentVerification": "No new implementation acceptance",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "F-S6",
+      "feature": "Logo images per app",
+      "referenceBehavior": "Logos on every row",
+      "historicalDisposition": "Skip — no logos are bundled or fetched; rows use the name, with no third-party art",
+      "requestedCutoff": true,
+      "currentClassification": "Unimplemented feature gap",
+      "currentVerification": "No new implementation acceptance",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "F-S7",
+      "feature": "Integration nudges",
+      "referenceBehavior": "Suggests connecting an app during a task",
+      "historicalDisposition": "Skip here — belongs to sub-project P (spec §P)",
+      "requestedCutoff": true,
+      "currentClassification": "Unimplemented feature gap",
+      "currentVerification": "No new implementation acceptance",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "G1",
+      "feature": "Browser card",
+      "referenceBehavior": "Chrome/Brave/Edge/Arc/Vivaldi detection, profile picker, Install for me / I'll install it, Connected/Working, Disconnect",
+      "historicalDisposition": "Built — Settings → Integrations → Browser lists detected Chrome (stable/Beta/Dev/Canary), Chromium, Edge, Brave and Vivaldi with their profiles; Connect registers the native host per browser (HKCU only, on the click), opens the profile's extensions page, shows the extension folder and copies its path; Connected / Working / Disconnect states and a profile switch when several profiles connect; native check pending. Evidence: `BrowserCatalogTests`, `BrowserConnectionStoreTests`, `BrowserNativeHostRegistrarTests`, `BrowserSetupArgsTests`, `BrowserGateTests`, vitest `browserCard.test.tsx` (commits e7727f4..cd76b02)",
+      "requestedCutoff": true,
+      "currentClassification": "Implementation exists; native acceptance remains scoped/pending",
+      "currentVerification": "Global baseline: Release build, Core/Input and frontend unit suites; not row-specific end-to-end proof",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "G2",
+      "feature": "Browser agent",
+      "referenceBehavior": "MV3 extension using the debugging protocol: 24 operations (tabs, open, close, snapshot, extract, click, fill, type, press, scroll, wait_for, back, screenshot, click_at, hover_at, drag_at, javascript, upload, download, dialog, keep, batch …); page diffs; stable element refs; refuses password typing",
+      "historicalDisposition": "Built — one `openclicky_browser` tool with the 24 operations over `chrome.debugger`; accessibility snapshots with stable refs (retired on navigation, never reused) and page diffs; password fields refused for `fill`, `type`, batch and `javascript`; `javascript` runs in an isolated world with cookies, storage and password values blocked; Confirm-each default, Preview read-only, Auto always asks for `javascript` and `upload`, decline ends the task's browser work; full-duplex native-host relay to a pipe-authenticated bridge server (up to 4 profiles, one selected); native check pending. Evidence: vitest `snapshot.test.mjs`, `page.test.mjs`, `inpage.test.mjs`, `core.test.mjs` (extension, 61 checks); `BrowserBridgeServerTests`, `BrowserOpsTests`, `BrowserUploadPolicyTests`, `ChromeBridgeSessionTests`, `BrowserNativeHostExeSmokeTests` (built exe → `ready{app:false}` → `ready{app:true}`); real-Chrome harness `apps/chrome-extension/test/cdp-smoke.mjs` (headless Chrome 155, throwaway profile, loopback CDP) — PASS: fixture server binds 127.0.0.1, DevTools endpoint is on 127.0.0.1, `netstat` shows the DevTools port listening only on 127.0.0.1 and owned by our Chrome, no non-loopback local address accepts a connection, navigate and settle, frame loading events fire, snapshot lists controls with refs, refs identical on a second snapshot, click returns a diff with the new line, fill and read-back (text, select, contenteditable), password fill and type refused with the exact refusal and the field stays empty, password text absent from snapshot and extract, covered click fails then succeeds with dismiss, extract has the table CSV and no field values, javascript returns the title and blocks `document.cookie`, `frames[0]` and `window[0]` cookie reads, storage and password reads, the alert blocks a click until `answerDialog`, screenshot is CSS-pixel sized (checked at device scale 2) and enables `click_at`, navigation retires refs, Enter before a snapshot is refused in a new epoch, back (commits e7727f4..cd76b02)",
+      "requestedCutoff": true,
+      "currentClassification": "Implementation exists; native acceptance remains scoped/pending",
+      "currentVerification": "Global baseline: Release build, Core/Input and frontend unit suites; not row-specific end-to-end proof",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "G3",
+      "feature": "Tab groups",
+      "referenceBehavior": "One coloured group per Clicky in a shared work window; user tabs claimed only when changed and handed back; unkept tabs close at turn end",
+      "historicalDisposition": "Built — one coloured tab group per job (title and colour from the job) in a shared work window; reading a user tab leaves it in place, acting on it claims it and gives it back to its group and position at a tidy end; another job's tab is refused; Stop hands everything over and closes nothing; unkept tabs close when the job ends and the tab the user is viewing stays; native check pending. Evidence: vitest `tabs.test.mjs` (21 checks: `read leaves a user tab in place`, `claimed tab returns to its group and index`, `other job's tab is refused`, `hand over closes nothing`, `tidy end keeps the tab the user is viewing`), `core.test.mjs`; `ChromeBridgeSessionTests` (per-job browser sessions) (commits e7727f4..cd76b02)",
+      "requestedCutoff": true,
+      "currentClassification": "Implementation exists; native acceptance remains scoped/pending",
+      "currentVerification": "Global baseline: Release build, Core/Input and frontend unit suites; not row-specific end-to-end proof",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "G-S1",
+      "feature": "\"Install for me\" (driving the install with SendInput, typing into chrome:// pages)",
+      "referenceBehavior": "Installs the extension on the user's behalf",
+      "historicalDisposition": "Skip — binding rule: the user installs any extension themselves; install help explains the steps, opens the extensions page and the folder, and copies the path",
+      "requestedCutoff": true,
+      "currentClassification": "Excluded: unsafe/proprietary/commercial or explicit user/native platform boundary",
+      "currentVerification": "No new implementation acceptance",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "G-S2",
+      "feature": "Chrome Web Store listing and its install path",
+      "referenceBehavior": "Installs from the Store",
+      "historicalDisposition": "Skip — OpenClicky has no Store listing; the bundled unpacked extension is the only build",
+      "requestedCutoff": true,
+      "currentClassification": "Excluded: unsafe/proprietary/commercial or explicit user/native platform boundary",
+      "currentVerification": "No new implementation acceptance",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "G-S3",
+      "feature": "Arc browser",
+      "referenceBehavior": "Arc detection and install",
+      "historicalDisposition": "Skip — store-packaged, and its native-messaging registration is unverified on Windows; a known gap (Chrome, Chrome Beta/Dev/Canary, Chromium, Edge, Brave and Vivaldi are supported)",
+      "requestedCutoff": true,
+      "currentClassification": "Unimplemented feature gap",
+      "currentVerification": "No new implementation acceptance",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "G-S4",
+      "feature": "Presence overlay in the page (edge glow, gliding cursor, speech bubble)",
+      "referenceBehavior": "Draws a glow, cursor and bubble inside every page",
+      "historicalDisposition": "Skip — cosmetic and draws inside every page; the job's progress line shows in the extension popup instead",
+      "requestedCutoff": true,
+      "currentClassification": "Unimplemented feature gap",
+      "currentVerification": "No new implementation acceptance",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "G-S5",
+      "feature": "Welcome page on install",
+      "referenceBehavior": "Opens a welcome page after install",
+      "historicalDisposition": "Skip — the browser card already shows the steps and the live state; the popup shows status",
+      "requestedCutoff": true,
+      "currentClassification": "Unimplemented feature gap",
+      "currentVerification": "No new implementation acceptance",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "G-S6",
+      "feature": "Per-turn analytics (`BrowserTurnUsage`)",
+      "referenceBehavior": "Reports browser usage per turn",
+      "historicalDisposition": "Skip — OpenClicky has no telemetry",
+      "requestedCutoff": true,
+      "currentClassification": "Excluded: unsafe/proprietary/commercial or explicit user/native platform boundary",
+      "currentVerification": "No new implementation acceptance",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "G-S7",
+      "feature": "\"Ask once\" setup offer and held jobs while Chrome is missing",
+      "referenceBehavior": "Offers setup and holds jobs until a browser connects",
+      "historicalDisposition": "Skip — agents only get the browser tool when the bridge is connected; without it they work without a browser and say so; revisit with E's \"your turn\" steps",
+      "requestedCutoff": true,
+      "currentClassification": "Unimplemented feature gap",
+      "currentVerification": "No new implementation acceptance",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "G-S8",
+      "feature": "Over-budget snapshots putting on-screen elements first",
+      "referenceBehavior": "Orders snapshot lines by what is visible",
+      "historicalDisposition": "Skip — snapshots are cut at the 12,000-character budget with a note to use `query` or `interactive` (a `ponytail:` comment marks the ceiling)",
+      "requestedCutoff": false,
+      "currentClassification": "Unimplemented feature gap",
+      "currentVerification": "No new implementation acceptance",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    },
+    {
+      "id": "G-S9",
+      "feature": "Exact-origin allow-list (old `bridge-config.json`)",
+      "referenceBehavior": "Limits the agent to listed sites",
+      "historicalDisposition": "Skip — replaced by the access modes plus a title/URL deny list (Ruling R1); the deny list is a convenience, not a security boundary",
+      "requestedCutoff": false,
+      "currentClassification": "Not implemented as reference; alternative/local behavior or retired reference needs separate decision",
+      "currentVerification": "No new implementation acceptance",
+      "status": "Pending integration/acceptance",
+      "evidence": [
+        "STATUS.md",
+        "docs/heyclicky-parity/feature-ledger.md",
+        "docs/verification/2026-10-28-baseline.json"
+      ]
+    }
+  ]
+}
