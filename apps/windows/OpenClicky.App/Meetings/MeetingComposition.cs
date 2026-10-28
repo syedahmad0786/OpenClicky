@@ -8,6 +8,8 @@ internal sealed partial class MeetingComposition
 {
  readonly MeetingStore store;
  readonly Func<MeetingSources> catalog;
+ readonly Action? refreshSources;
+ internal void RefreshSources(){refreshSources?.Invoke();Notify();}
  readonly Func<RecordingRequest, Task<RecordingSession>> videoStart;
  readonly IAudioSourceFactory audioFactory;
  readonly RecordedAudioTranscriber? transcriber;
@@ -19,12 +21,13 @@ internal sealed partial class MeetingComposition
  string? selected;
  public event Action? Changed;
  internal MeetingComposition(MeetingStore store, string ownedMediaRoot, Func<MeetingSources> catalog,
-  Func<RecordingRequest, Task<RecordingSession>> videoStart, IAudioSourceFactory audioFactory, RecordedAudioTranscriber? transcriber)
- { this.store=store; root=Path.GetFullPath(ownedMediaRoot); this.catalog=catalog; this.videoStart=videoStart; this.audioFactory=audioFactory; this.transcriber=transcriber; Directory.CreateDirectory(root); }
+  Func<RecordingRequest, Task<RecordingSession>> videoStart, IAudioSourceFactory audioFactory, RecordedAudioTranscriber? transcriber, Action? refreshSources=null)
+ { this.refreshSources=refreshSources; this.store=store; root=Path.GetFullPath(ownedMediaRoot); this.catalog=catalog; this.videoStart=videoStart; this.audioFactory=audioFactory; this.transcriber=transcriber; Directory.CreateDirectory(root); }
  internal bool CanStop => capture is "starting" or "recording" or "stopping" or "unknown";
  void Notify() => Changed?.Invoke();
- string Folder(string id) => Path.Combine(root,id);
- internal string? MediaPath(string id) { if(store.Get(id)==null) return null; var p=Path.Combine(Folder(id),"playback.wav"); if(File.Exists(p)) return p; p=Path.Combine(Folder(id),"video.mp4"); return File.Exists(p)?p:null; }
+ string Folder(string id) { if(id.Length!=32||!id.All(char.IsAsciiHexDigit))throw new ArgumentException(); return Path.Combine(root,id); }
+ internal string? MediaPath(string id,string? artifact=null) {if(store.Get(id)==null)return null;var folder=Folder(id);foreach(var name in artifact==null?new[]{"final.mp4","video.mp4","playback.wav"}:new[]{artifact}){if(name!=Path.GetFileName(name)||!(name is "final.mp4" or "video.mp4" or "playback.wav" || name.StartsWith("audio-")&&name.EndsWith(".wav")))throw new ArgumentException();var p=Path.Combine(folder,name);if(File.Exists(p))return MeetingMediaFinalizer.Owned(root,p);}return null;}
+ internal object[] MediaArtifacts(string id){var folder=Folder(id);return !Directory.Exists(folder)?Array.Empty<object>():Directory.GetFiles(folder).Where(p=>Path.GetExtension(p) is ".mp4" or ".wav").Where(p=>!p.Contains(".partial.")).Select(p=>(object)new{name=Path.GetFileName(p),url=MeetingWindowContracts.Origin+"/media/"+id+"/"+Path.GetFileName(p)}).ToArray();}
  internal void Select(string id) { if(store.Get(id)==null) throw new InvalidOperationException(); selected=id; Notify(); }
  internal async Task StartAsync(MeetingStart request)
  {
@@ -66,19 +69,20 @@ internal sealed partial class MeetingComposition
    if(!exited||ar?.ConfirmedStopped==false) { capture="unknown"; error="Recording status unknown. Capture may still be running."; Notify(); return; }
    capture="stopped"; active=store.Save(active!.Complete());
    if(vr?.MediaPath is {} vp) File.Move(vp,Path.Combine(Folder(active.Id),"video.mp4"),true);
-   if(ar!=null) MeetingAudioFiles.Mix(ar.Tracks,Path.Combine(Folder(active.Id),"playback.wav"));
+   if(ar!=null) File.WriteAllText(Path.Combine(Folder(active.Id),"capture-timing.json"),JsonSerializer.Serialize(ar));
    Notify();
-   if(consent!.ProcessAfterStop) BeginProcessing(active.Id);
-   else if(!consent.RetainMedia) DeleteMedia(active.Id);
+   if(ar?.Tracks.Any(t=>!t.ConfirmedStopped||t.Error!=null||t.LocalTrackPath==null)==true){error="A selected audio track failed; retained sources are incomplete.";processing="failed";if(consent?.RetainMedia==false)DeleteMedia(active.Id);Notify();return;}
+   BeginFinalization(active.Id,consent!.ProcessAfterStop);
   } catch { if(capture!="stopped") capture="unknown"; error="Stop or media processing failed; inspect capture status."; Notify(); throw; }
   finally { lifecycle.Release(); }
  }
- internal void BeginProcessing(string id)
- {
-  if(CanStop || !processingTask.IsCompleted) throw new InvalidOperationException("Capture or processing active.");
-  if(transcriber==null) throw new InvalidOperationException("Local transcription is not configured.");
-  var record=store.Get(id)??throw new InvalidOperationException(); var media=MediaPath(id)??throw new InvalidOperationException("No retained media.");
-  processingCancel=new(); processing="queued"; processingTask=Task.Run(()=>ProcessAsync(record,media,processingCancel.Token)); Notify();
+ internal void BeginProcessing(string id)=>BeginFinalization(id,true);
+ void BeginFinalization(string id,bool transcribe){
+ if(CanStop||!processingTask.IsCompleted)throw new InvalidOperationException("Capture or processing active.");var record=store.Get(id)??throw new InvalidOperationException();var folder=Folder(id);processingCancel=new();var token=processingCancel.Token;processing="queued";message="Finalizing local media; timing is approximate.";
+ processingTask=Task.Run(async()=>{try{var tracks=Directory.GetFiles(folder,"audio-*.wav");var vp=Path.Combine(folder,"video.mp4");var result=await new MeetingMediaFinalizer().FinalizeAsync(folder,tracks,File.Exists(vp)?vp:null,token);
+ if(result.Error!=null){error=result.Error;processing="failed";return;}
+ if(transcribe&&result.Audio!=null&&transcriber!=null)await ProcessAsync(record,result.Audio,token);else{processing="not-requested";message=result.Audio==null?"Screen-only recording: no audio to transcribe.":transcribe?"Local transcription is not configured.":"Media finalized locally.";}
+ }catch(OperationCanceledException){processing="cancelled";}catch{processing="failed";message="Finalization failed; original media retained.";}finally{if(active?.Id==id&&consent?.RetainMedia==false)DeleteMedia(id);Notify();}});Notify();
  }
  async Task ProcessAsync(MeetingSession record,string media,CancellationToken token)
  {

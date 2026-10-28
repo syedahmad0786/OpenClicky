@@ -1,0 +1,8 @@
+using System.IO;
+namespace OpenClicky.App.Meetings;
+internal static class MeetingMediaRange {
+ internal static (long Start,long Length,int Status) Parse(string? range,long length){if(string.IsNullOrEmpty(range))return(0,length,200);if(!range.StartsWith("bytes=")||range.Contains(','))throw new ArgumentException();var pair=range[6..].Split('-');if(pair.Length!=2)throw new ArgumentException();long start,end;if(pair[0]==""){if(!long.TryParse(pair[1],out var suffix)||suffix<=0)throw new ArgumentException();start=Math.Max(0,length-suffix);end=length-1;}else{if(!long.TryParse(pair[0],out start)||start<0||start>=length)throw new ArgumentException();end=pair[1]==""?length-1:long.TryParse(pair[1],out var n)?Math.Min(n,length-1):throw new ArgumentException();}if(end<start)throw new ArgumentException();return(start,end-start+1,206);}
+ internal sealed class Slice : Stream {
+ readonly Stream source;long remaining;internal Slice(Stream source,long start,long length){this.source=source;source.Position=start;remaining=length;}
+ public override bool CanRead=>true;public override bool CanSeek=>false;public override bool CanWrite=>false;public override long Length=>remaining;public override long Position{get=>0;set=>throw new NotSupportedException();}public override int Read(byte[] b,int o,int n){var read=source.Read(b,o,(int)Math.Min(n,remaining));remaining-=read;return read;}public override void Flush(){}public override long Seek(long x,SeekOrigin y)=>throw new NotSupportedException();public override void SetLength(long x)=>throw new NotSupportedException();public override void Write(byte[] b,int o,int n)=>throw new NotSupportedException();protected override void Dispose(bool disposing){if(disposing)source.Dispose();base.Dispose(disposing);}}
+}
