@@ -29,6 +29,22 @@ public sealed class OnboardingFlow
         _busy = false;
     }
 
+    /// <summary>Restore position only, never demo results or consent.</summary>
+    public bool Resume(OnboardingStep step)
+    {
+        if (Active || !Enum.IsDefined(step)) return false;
+        Start();
+        return GoTo(step);
+    }
+
+    public bool GoTo(OnboardingStep step)
+    {
+        if (!Active || _busy || !Enum.IsDefined(step)) return false;
+        _index = Array.IndexOf(Enum.GetValues<OnboardingStep>(), step);
+        StepDone = false;
+        return true;
+    }
+
     public bool Next() => Move(1);
 
     public bool Back() => Move(-1);
