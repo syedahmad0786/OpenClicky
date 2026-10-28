@@ -1,0 +1,74 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  OpenClicky.Recording -> D:\OpenClicky\.codex-build\aside-recording-engine-20261028\apps\windows\OpenClicky.Recording\bin\Debug\net8.0\OpenClicky.Recording.dll
+  OpenClicky.Recording.Tests -> D:\OpenClicky\.codex-build\aside-recording-engine-20261028\tests\OpenClicky.Recording.Tests\bin\Debug\net8.0\OpenClicky.Recording.Tests.dll
+Test run for D:\OpenClicky\.codex-build\aside-recording-engine-20261028\tests\OpenClicky.Recording.Tests\bin\Debug\net8.0\OpenClicky.Recording.Tests.dll (.NETCoreApp,Version=v8.0)
+A total of 1 test files matched the specified pattern.
+D:\OpenClicky\.codex-build\aside-recording-engine-20261028\tests\OpenClicky.Recording.Tests\bin\Debug\net8.0\OpenClicky.Recording.Tests.dll
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 8.0.14)
+[xUnit.net 00:00:00.14]   Discovering: OpenClicky.Recording.Tests
+[xUnit.net 00:00:00.18]   Discovered:  OpenClicky.Recording.Tests
+[xUnit.net 00:00:00.18]   Starting:    OpenClicky.Recording.Tests
+  Passed SyntheticTests.IndependentGuardRejectsHardwareEvenIfProductionValidationRegresses [5 ms]
+  Passed RecorderTests.FakeLauncherIsTheOnlyLifecycleBoundary [16 ms]
+  Passed TerminationRegressionTests.CompletedDisposeCannotDeadlockCancellationWaitingForGate [14 ms]
+  Passed FaultTests.CancellationAfterPublicationDoesNotUndoTerminalCommit [18 ms]
+  Passed FaultTests.UnsafeExecutableRejected(path: "C:\\bad:stream") [< 1 ms]
+  Passed FaultTests.UnsafeExecutableRejected(path: "\\\\server\\share\\ffmpeg.exe") [< 1 ms]
+  Passed FaultTests.UnsafeExecutableRejected(path: "relative") [< 1 ms]
+  Passed FaultTests.FaultsAreBoundedAndReported(stdin: False, kill: False, stderr: True) [64 ms]
+[xUnit.net 00:00:00.32]       Assert.Equal() Failure: Strings differ
+[xUnit.net 00:00:00.32]                  ↓ (pos 0)
+[xUnit.net 00:00:00.32]       Expected: "TerminationFailed"
+[xUnit.net 00:00:00.32]       Actual:   "Cancelled"
+[xUnit.net 00:00:00.32]                  ↑ (pos 0)
+[xUnit.net 00:00:00.32]       Stack Trace:
+[xUnit.net 00:00:00.32]         D:\OpenClicky\.codex-build\aside-recording-engine-20261028\tests\OpenClicky.Recording.Tests\TerminationRegressionTests.cs(51,0): at TerminationRegressionTests.FailedKillMustNotReportCancellationOrDisposeLiveProcess()
+[xUnit.net 00:00:00.32]     TerminationRegressionTests.FailedKillMustNotReportCancellationOrDisposeLiveProcess [FAIL]
+[xUnit.net 00:00:00.32]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:00.44]     FaultTests.FaultsAreBoundedAndReported(stdin: False, kill: True, stderr: False) [FAIL]
+[xUnit.net 00:00:00.44]       Assert.Equal() Failure: Strings differ
+[xUnit.net 00:00:00.44]                  ↓ (pos 0)
+[xUnit.net 00:00:00.44]       Expected: "TerminationFailed"
+[xUnit.net 00:00:00.44]       Actual:   "Cancelled"
+[xUnit.net 00:00:00.44]                  ↑ (pos 0)
+[xUnit.net 00:00:00.44]       Stack Trace:
+[xUnit.net 00:00:00.44]         D:\OpenClicky\.codex-build\aside-recording-engine-20261028\tests\OpenClicky.Recording.Tests\FaultTests.cs(40,0): at FaultTests.FaultsAreBoundedAndReported(Boolean stdin, Boolean kill, Boolean stderr)
+[xUnit.net 00:00:00.44]         D:\OpenClicky\.codex-build\aside-recording-engine-20261028\tests\OpenClicky.Recording.Tests\FaultTests.cs(40,0): at FaultTests.FaultsAreBoundedAndReported(Boolean stdin, Boolean kill, Boolean stderr)
+[xUnit.net 00:00:00.44]         --- End of stack trace from previous location ---
+  Failed TerminationRegressionTests.FailedKillMustNotReportCancellationOrDisposeLiveProcess [67 ms]
+  Error Message:
+   Assert.Equal() Failure: Strings differ
+           ↓ (pos 0)
+Expected: "TerminationFailed"
+Actual:   "Cancelled"
+           ↑ (pos 0)
+  Stack Trace:
+     at TerminationRegressionTests.FailedKillMustNotReportCancellationOrDisposeLiveProcess() in D:\OpenClicky\.codex-build\aside-recording-engine-20261028\tests\OpenClicky.Recording.Tests\TerminationRegressionTests.cs:line 51
+--- End of stack trace from previous location ---
+  Failed FaultTests.FaultsAreBoundedAndReported(stdin: False, kill: True, stderr: False) [141 ms]
+  Error Message:
+   Assert.Equal() Failure: Strings differ
+           ↓ (pos 0)
+Expected: "TerminationFailed"
+Actual:   "Cancelled"
+           ↑ (pos 0)
+  Stack Trace:
+     at FaultTests.FaultsAreBoundedAndReported(Boolean stdin, Boolean kill, Boolean stderr) in D:\OpenClicky\.codex-build\aside-recording-engine-20261028\tests\OpenClicky.Recording.Tests\FaultTests.cs:line 40
+   at FaultTests.FaultsAreBoundedAndReported(Boolean stdin, Boolean kill, Boolean stderr) in D:\OpenClicky\.codex-build\aside-recording-engine-20261028\tests\OpenClicky.Recording.Tests\FaultTests.cs:line 40
+--- End of stack trace from previous location ---
+  Passed FaultTests.FaultsAreBoundedAndReported(stdin: True, kill: False, stderr: False) [75 ms]
+  Passed FaultTests.FilesystemFaultsNeverPublish(rename: True, delete: False) [5 ms]
+  Passed FaultTests.FilesystemFaultsNeverPublish(rename: False, delete: True) [2 ms]
+  Passed FaultTests.CancellationBeforeCommitWinsAgainstStop [69 ms]
+  Passed FaultTests.ArgumentGrammarAndNoDefaultSources [2 ms]
+  Passed FaultTests.FailureExitAndOversizeRemovePartial [5 ms]
+  Passed FaultTests.CancelAndConcurrentDisposeRemoveAllFiles [2 ms]
+[xUnit.net 00:00:00.62]   Finished:    OpenClicky.Recording.Tests
+  Passed FaultTests.PrecancelAndValidationNeverReachLauncher [2 ms]
+
+Total tests: 18
+Test Run Failed.
+     Passed: 16
+     Failed: 2
+ Total time: 0.9986 Seconds

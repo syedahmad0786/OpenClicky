@@ -1,0 +1,308 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  OpenClicky.Recording -> D:\OpenClicky\.codex-build\aside-recording-engine-20261028\apps\windows\OpenClicky.Recording\bin\Debug\net8.0\OpenClicky.Recording.dll
+  OpenClicky.Recording.Tests -> D:\OpenClicky\.codex-build\aside-recording-engine-20261028\tests\OpenClicky.Recording.Tests\bin\Debug\net8.0\OpenClicky.Recording.Tests.dll
+Test run for D:\OpenClicky\.codex-build\aside-recording-engine-20261028\tests\OpenClicky.Recording.Tests\bin\Debug\net8.0\OpenClicky.Recording.Tests.dll (.NETCoreApp,Version=v8.0)
+A total of 1 test files matched the specified pattern.
+D:\OpenClicky\.codex-build\aside-recording-engine-20261028\tests\OpenClicky.Recording.Tests\bin\Debug\net8.0\OpenClicky.Recording.Tests.dll
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 8.0.14)
+[xUnit.net 00:00:00.06]   Discovering: OpenClicky.Recording.Tests
+[xUnit.net 00:00:00.09]   Discovered:  OpenClicky.Recording.Tests
+[xUnit.net 00:00:00.10]   Starting:    OpenClicky.Recording.Tests
+  Passed FaultTests.CancellationAfterPublicationDoesNotUndoTerminalCommit [23 ms]
+  Passed RecorderTests.FakeLauncherIsTheOnlyLifecycleBoundary [20 ms]
+  Passed FaultTests.UnsafeExecutableRejected(path: "C:\\bad:stream") [1 ms]
+  Passed FaultTests.UnsafeExecutableRejected(path: "\\\\server\\share\\ffmpeg.exe") [< 1 ms]
+  Passed FaultTests.UnsafeExecutableRejected(path: "relative") [< 1 ms]
+  Passed FaultTests.FaultsAreBoundedAndReported(stdin: False, kill: False, stderr: True) [68 ms]
+  Passed TerminationRegressionTests.RetainedOwnershipSupportsRetryOrLateExit(lateExit: False) [143 ms]
+  Passed FaultTests.FaultsAreBoundedAndReported(stdin: False, kill: True, stderr: False) [133 ms]
+  Passed TerminationRegressionTests.RetainedOwnershipSupportsRetryOrLateExit(lateExit: True) [103 ms]
+  Passed TerminationRegressionTests.CompletedDisposeCannotDeadlockCancellationWaitingForGate [13 ms]
+  Passed FaultTests.FaultsAreBoundedAndReported(stdin: True, kill: False, stderr: False) [77 ms]
+  Passed FaultTests.FilesystemFaultsNeverPublish(rename: True, delete: False) [4 ms]
+  Passed FaultTests.FilesystemFaultsNeverPublish(rename: False, delete: True) [2 ms]
+  Passed FaultTests.CancellationBeforeCommitWinsAgainstStop [67 ms]
+  Passed FaultTests.ArgumentGrammarAndNoDefaultSources [1 ms]
+SYNTHETIC RECEIPT stop=True file=C:\Users\ahmad\.aside\runtime\tmp\recording-review.partial.mp4\77add080ec0449c1b6ab981ae9b44d4d\672c1948e22a4c57a19e70e4d701b10e.mp4 bytes=47867 sources=lavfi:testsrc+lavfi:sine probe={
+    "streams": [
+        {
+            "index": 0,
+            "codec_name": "h264",
+            "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+            "profile": "Constrained Baseline",
+            "codec_type": "video",
+            "codec_tag_string": "avc1",
+            "codec_tag": "0x31637661",
+            "mime_codec_string": "avc1.42c00c",
+            "width": 320,
+            "height": 240,
+            "coded_width": 320,
+            "coded_height": 240,
+            "has_b_frames": 0,
+            "sample_aspect_ratio": "1:1",
+            "display_aspect_ratio": "4:3",
+            "pix_fmt": "yuv420p",
+            "level": 12,
+            "chroma_location": "left",
+            "field_order": "progressive",
+            "is_avc": "true",
+            "nal_length_size": "4",
+            "id": "0x1",
+            "r_frame_rate": "15/1",
+            "avg_frame_rate": "59520/4009",
+            "time_base": "1/15360",
+            "start_pts": 0,
+            "start_time": "0.000000",
+            "duration_ts": 32072,
+            "duration": "2.088021",
+            "bit_rate": "109259",
+            "bits_per_raw_sample": "8",
+            "extradata_size": 37,
+            "disposition": {
+                "default": 1,
+                "dub": 0,
+                "original": 0,
+                "comment": 0,
+                "lyrics": 0,
+                "karaoke": 0,
+                "forced": 0,
+                "hearing_impaired": 0,
+                "visual_impaired": 0,
+                "clean_effects": 0,
+                "attached_pic": 0,
+                "timed_thumbnails": 0,
+                "non_diegetic": 0,
+                "captions": 0,
+                "descriptions": 0,
+                "metadata": 0,
+                "dependent": 0,
+                "still_image": 0,
+                "multilayer": 0
+            },
+            "tags": {
+                "language": "und",
+                "handler_name": "VideoHandler",
+                "encoder": "Lavc62.28.100 libx264"
+            }
+        },
+        {
+            "index": 1,
+            "codec_name": "aac",
+            "codec_long_name": "AAC (Advanced Audio Coding)",
+            "profile": "LC",
+            "codec_type": "audio",
+            "codec_tag_string": "mp4a",
+            "codec_tag": "0x6134706d",
+            "mime_codec_string": "mp4a.40.2",
+            "sample_fmt": "fltp",
+            "sample_rate": "48000",
+            "channels": 1,
+            "channel_layout": "mono",
+            "bits_per_sample": 0,
+            "initial_padding": 0,
+            "id": "0x2",
+            "r_frame_rate": "0/0",
+            "avg_frame_rate": "0/0",
+            "time_base": "1/48000",
+            "start_pts": 0,
+            "start_time": "0.000000",
+            "duration_ts": 94208,
+            "duration": "1.962667",
+            "bit_rate": "69958",
+            "extradata_size": 5,
+            "disposition": {
+                "default": 1,
+                "dub": 0,
+                "original": 0,
+                "comment": 0,
+                "lyrics": 0,
+                "karaoke": 0,
+                "forced": 0,
+                "hearing_impaired": 0,
+                "visual_impaired": 0,
+                "clean_effects": 0,
+                "attached_pic": 0,
+                "timed_thumbnails": 0,
+                "non_diegetic": 0,
+                "captions": 0,
+                "descriptions": 0,
+                "metadata": 0,
+                "dependent": 0,
+                "still_image": 0,
+                "multilayer": 0
+            },
+            "tags": {
+                "language": "und",
+                "handler_name": "SoundHandler"
+            }
+        }
+    ],
+    "format": {
+        "filename": "C:\\Users\\ahmad\\.aside\\runtime\\tmp\\recording-review.partial.mp4\\77add080ec0449c1b6ab981ae9b44d4d\\672c1948e22a4c57a19e70e4d701b10e.mp4",
+        "nb_streams": 2,
+        "nb_programs": 0,
+        "nb_stream_groups": 0,
+        "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+        "format_long_name": "QuickTime / MOV",
+        "start_time": "0.000000",
+        "duration": "2.088021",
+        "size": "47867",
+        "bit_rate": "183396",
+        "probe_score": 100,
+        "tags": {
+            "major_brand": "isom",
+            "minor_version": "512",
+            "compatible_brands": "isomiso6iso2avc1mp41",
+            "encoder": "Lavf62.12.100"
+        }
+    }
+}
+  Passed FaultTests.FailureExitAndOversizeRemovePartial [6 ms]
+  Passed FaultTests.CancelAndConcurrentDisposeRemoveAllFiles [3 ms]
+  Passed FaultTests.PrecancelAndValidationNeverReachLauncher [3 ms]
+  Passed TerminationRegressionTests.HungKillIsNotDuplicatedOrDisposedAndRetryIsBounded [202 ms]
+  Passed TerminationRegressionTests.FailedKillMustNotReportCancellationOrDisposeLiveProcess [75 ms]
+  Passed SyntheticTests.IndependentlyAllowlistedEncodeAndStopDecode(stop: True) [1 s]
+SYNTHETIC RECEIPT stop=False file=C:\Users\ahmad\.aside\runtime\tmp\recording-review.partial.mp4\b3607834e30942ca8be6a5b63f393564\49224ed3b54d4e91a571cacd88f06896.mp4 bytes=28011 sources=lavfi:testsrc+lavfi:sine probe={
+    "streams": [
+        {
+            "index": 0,
+            "codec_name": "h264",
+            "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+            "profile": "Constrained Baseline",
+            "codec_type": "video",
+            "codec_tag_string": "avc1",
+            "codec_tag": "0x31637661",
+            "mime_codec_string": "avc1.42c00c",
+            "width": 320,
+            "height": 240,
+            "coded_width": 320,
+            "coded_height": 240,
+            "has_b_frames": 0,
+            "sample_aspect_ratio": "1:1",
+            "display_aspect_ratio": "4:3",
+            "pix_fmt": "yuv420p",
+            "level": 12,
+            "chroma_location": "left",
+            "field_order": "progressive",
+            "is_avc": "true",
+            "nal_length_size": "4",
+            "id": "0x1",
+            "r_frame_rate": "15/1",
+            "avg_frame_rate": "28800/1961",
+            "time_base": "1/15360",
+            "start_pts": 0,
+            "start_time": "0.000000",
+            "duration_ts": 15688,
+            "duration": "1.021354",
+            "bit_rate": "132694",
+            "bits_per_raw_sample": "8",
+            "extradata_size": 37,
+            "disposition": {
+                "default": 1,
+                "dub": 0,
+                "original": 0,
+                "comment": 0,
+                "lyrics": 0,
+                "karaoke": 0,
+                "forced": 0,
+                "hearing_impaired": 0,
+                "visual_impaired": 0,
+                "clean_effects": 0,
+                "attached_pic": 0,
+                "timed_thumbnails": 0,
+                "non_diegetic": 0,
+                "captions": 0,
+                "descriptions": 0,
+                "metadata": 0,
+                "dependent": 0,
+                "still_image": 0,
+                "multilayer": 0
+            },
+            "tags": {
+                "language": "und",
+                "handler_name": "VideoHandler",
+                "encoder": "Lavc62.28.100 libx264"
+            }
+        },
+        {
+            "index": 1,
+            "codec_name": "aac",
+            "codec_long_name": "AAC (Advanced Audio Coding)",
+            "profile": "LC",
+            "codec_type": "audio",
+            "codec_tag_string": "mp4a",
+            "codec_tag": "0x6134706d",
+            "mime_codec_string": "mp4a.40.2",
+            "sample_fmt": "fltp",
+            "sample_rate": "48000",
+            "channels": 1,
+            "channel_layout": "mono",
+            "bits_per_sample": 0,
+            "initial_padding": 0,
+            "id": "0x2",
+            "r_frame_rate": "0/0",
+            "avg_frame_rate": "0/0",
+            "time_base": "1/48000",
+            "start_pts": 0,
+            "start_time": "0.000000",
+            "duration_ts": 49024,
+            "duration": "1.021333",
+            "bit_rate": "70457",
+            "extradata_size": 5,
+            "disposition": {
+                "default": 1,
+                "dub": 0,
+                "original": 0,
+                "comment": 0,
+                "lyrics": 0,
+                "karaoke": 0,
+                "forced": 0,
+                "hearing_impaired": 0,
+                "visual_impaired": 0,
+                "clean_effects": 0,
+                "attached_pic": 0,
+                "timed_thumbnails": 0,
+                "non_diegetic": 0,
+                "captions": 0,
+                "descriptions": 0,
+                "metadata": 0,
+                "dependent": 0,
+                "still_image": 0,
+                "multilayer": 0
+            },
+            "tags": {
+                "language": "und",
+                "handler_name": "SoundHandler"
+            }
+        }
+    ],
+    "format": {
+        "filename": "C:\\Users\\ahmad\\.aside\\runtime\\tmp\\recording-review.partial.mp4\\b3607834e30942ca8be6a5b63f393564\\49224ed3b54d4e91a571cacd88f06896.mp4",
+        "nb_streams": 2,
+        "nb_programs": 0,
+        "nb_stream_groups": 0,
+        "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+        "format_long_name": "QuickTime / MOV",
+        "start_time": "0.000000",
+        "duration": "1.021354",
+        "size": "28011",
+        "bit_rate": "219402",
+        "probe_score": 100,
+        "tags": {
+            "major_brand": "isom",
+            "minor_version": "512",
+            "compatible_brands": "isomiso6iso2avc1mp41",
+            "encoder": "Lavf62.12.100"
+        }
+    }
+}
+[xUnit.net 00:00:02.70]   Finished:    OpenClicky.Recording.Tests
+  Passed SyntheticTests.IndependentlyAllowlistedEncodeAndStopDecode(stop: False) [753 ms]
+  Passed SyntheticTests.IndependentGuardRejectsHardwareEvenIfProductionValidationRegresses [< 1 ms]
+
+Test Run Successful.
+Total tests: 23
+     Passed: 23
+ Total time: 3.1179 Seconds
