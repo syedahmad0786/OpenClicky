@@ -107,7 +107,7 @@ public static class ShellSettingsBuilder
             runtime.Routines,
             new SettingsAccess(AccessMode(s.AgentAccess), s.AgentDenyListExtra ?? "", s.PersistConversationHistory),
             new SettingsAdvanced(s.UseLocalProxy, s.LocalProxyBaseUrl, s.ForceGdiCapture),
-            new SettingsProactive(proactive.MorningBrief, proactive.Suggestions, proactive.IntegrationNudges, proactive.MeetingCountdown, proactive.CalendarConnector))
+            new SettingsProactive(proactive.MorningBrief, proactive.Suggestions, proactive.IntegrationNudges, proactive.MeetingCountdown, proactive.CalendarConnector) { SuggestionCadence = proactive.SuggestionCadence is 3 or 5 ? proactive.SuggestionCadence : 1 })
         {
             Notes = runtime.Notes, Clipboard = runtime.Clipboard, Tasks = runtime.Tasks, Memory = runtime.Memory,
         };
@@ -214,7 +214,7 @@ public static class ShellSettingsBuilder
             new SettingsAdvanced(advanced.UseLocalProxy, SettingsCatalog.LoopbackUrl(advanced.ProxyUrl, stripUserInfo: true) ?? SettingsCatalog.DefaultProxyUrl,
                 advanced.ForceGdiCapture),
             new SettingsProactive(proactive.MorningBrief, proactive.Suggestions, proactive.IntegrationNudges, proactive.MeetingCountdown,
-                CutOrNull(proactive.CalendarConnector, 80)))
+                CutOrNull(proactive.CalendarConnector, 80)) { SuggestionCadence = proactive.SuggestionCadence is 3 or 5 ? proactive.SuggestionCadence : 1 })
         {
             Notes = ClampNotes(v.Notes), Clipboard = ClampClipboard(v.Clipboard), Tasks = ClampTasks(v.Tasks), Memory = ClampMemory(v.Memory),
         };

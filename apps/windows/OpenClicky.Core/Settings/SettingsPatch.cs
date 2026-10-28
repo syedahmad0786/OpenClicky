@@ -181,6 +181,11 @@ public static class SettingsPatch
                 s.XaiModel = grok!;
                 return PatchResult.Applied;
 
+            case "proactive.suggestionCadence":
+                if (value.ValueKind != JsonValueKind.Number || !value.TryGetInt32(out var cadence) || cadence is not (1 or 3 or 5)) return Reject("Choose 1, 3 or 5 suggestions daily.", out error);
+                Proactive(s).SuggestionCadence = cadence;
+                return PatchResult.Applied;
+
             case "proactive.calendarConnector":
                 var connector = value.ValueKind == JsonValueKind.String ? ShellIntentParser.ReadString(value) : null;
                 if (connector is null || (connector.Length > 0 && !ConnectorKey.IsMatch(connector))) return Reject("Pick one of your connectors.", out error);

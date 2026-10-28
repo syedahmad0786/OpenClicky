@@ -28,7 +28,7 @@ export const settingsActions = [
   "signIn", "signOut", "refreshModels", "manageUsage", "secret.edit", "secret.remove", "testMic", "downloadWhisper", "downloadWhisperMultilingual", "downloadWhisperAccurate", "playTestSound",
   "previewVoice", "clearHistory", "exportMemory", "openNotes", "openClipboard", "openTasks", "chooseAgentFolder",
   "resetAgentFolder", "openPrivacySetting", "routine.run", "routine.pause", "routine.resume", "routine.delete",
-  "connector.add", "connector.test", "connector.remove", "connector.signIn", "connector.label", "chrome.setup", "recordHotkey", "resetHotkeys", "openLogs",
+  "dictation.tools", "connector.edit", "connector.add", "connector.test", "connector.remove", "connector.signIn", "connector.label", "chrome.setup", "recordHotkey", "resetHotkeys", "openLogs",
   // Extras pages: ids and texts travel in arg (the host allows note, memory and clipboard text args up to 24,000 characters).
   "note.save", "note.delete", "note.export",
   "clipboard.collect", "clipboard.add", "clipboard.edit", "clipboard.copy", "clipboard.copyAll", "clipboard.copyNext",
@@ -218,6 +218,7 @@ const settingsViewSchema = z.object({
   proactive: z.object({
     morningBrief: z.boolean(), suggestions: z.boolean(), integrationNudges: z.boolean(), meetingCountdown: z.boolean(),
     calendarConnector: text(80).nullable(),
+    suggestionCadence: z.union([z.literal(1), z.literal(3), z.literal(5)]).optional(),
   }).strict(),
   notes: notesSchema,
   clipboard: clipboardSchema,

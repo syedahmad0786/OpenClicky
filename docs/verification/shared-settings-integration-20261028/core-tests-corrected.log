@@ -1,0 +1,7 @@
+  OpenClicky.Core -> D:\OpenClicky\.codex-build\aside-shared-settings-integration-20261028\apps\windows\OpenClicky.Core\bin\Debug\net8.0\OpenClicky.Core.dll
+  OpenClicky.Providers -> D:\OpenClicky\.codex-build\aside-shared-settings-integration-20261028\apps\windows\OpenClicky.Providers\bin\Debug\net8.0\OpenClicky.Providers.dll
+  OpenClicky.Core.Tests -> D:\OpenClicky\.codex-build\aside-shared-settings-integration-20261028\tests\OpenClicky.Core.Tests\bin\Debug\net8.0\OpenClicky.Core.Tests.dll
+Test run for D:\OpenClicky\.codex-build\aside-shared-settings-integration-20261028\tests\OpenClicky.Core.Tests\bin\Debug\net8.0\OpenClicky.Core.Tests.dll (.NETCoreApp,Version=v8.0)
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:   121, Skipped:     0, Total:   121, Duration: 857 ms - OpenClicky.Core.Tests.dll (net8.0)

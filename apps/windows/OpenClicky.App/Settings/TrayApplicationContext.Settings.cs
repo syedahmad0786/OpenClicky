@@ -152,7 +152,8 @@ internal sealed partial class TrayApplicationContext
                 else Log("settings: unknown privacy area");
                 break;
             case "routine.run" or "routine.pause" or "routine.resume" or "routine.delete": RoutineAction(action, arg); break;
-            case "connector.add" or "connector.signIn" or "connector.label" or "connector.test" or "connector.remove": ConnectorAction(action, arg); break;
+            case "dictation.tools": ShowDictationTools(); break;
+            case "connector.edit" or "connector.add" or "connector.signIn" or "connector.label" or "connector.test" or "connector.remove": ConnectorAction(action, arg); break;
             case "chrome.setup": RunBrowserSetup(arg); break;
             case "recordHotkey": RecordHotkey(arg); break;
             case "resetHotkeys":
