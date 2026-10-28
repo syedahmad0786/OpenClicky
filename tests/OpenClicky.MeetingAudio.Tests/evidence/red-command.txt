@@ -1,0 +1,1 @@
+dotnet test tests/OpenClicky.MeetingAudio.Tests/OpenClicky.MeetingAudio.Tests.csproj --nologo
