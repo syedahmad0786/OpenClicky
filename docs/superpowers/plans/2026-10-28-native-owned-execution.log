@@ -1,0 +1,66 @@
+  OpenClicky.Recording -> D:\OpenClicky\.codex-build\aside-g-native-acceptance-20261028\apps\windows\OpenClicky.Recording\bin\Release\net8.0\OpenClicky.Recording.dll
+  OpenClicky.Core -> D:\OpenClicky\.codex-build\aside-g-native-acceptance-20261028\apps\windows\OpenClicky.Core\bin\Release\net8.0\OpenClicky.Core.dll
+  OpenClicky.MeetingAudio -> D:\OpenClicky\.codex-build\aside-g-native-acceptance-20261028\apps\windows\OpenClicky.MeetingAudio\bin\Release\net8.0-windows\OpenClicky.MeetingAudio.dll
+  OpenClicky.Capture -> D:\OpenClicky\.codex-build\aside-g-native-acceptance-20261028\apps\windows\OpenClicky.Capture\bin\Release\net8.0-windows10.0.19041.0\OpenClicky.Capture.dll
+  OpenClicky.Providers -> D:\OpenClicky\.codex-build\aside-g-native-acceptance-20261028\apps\windows\OpenClicky.Providers\bin\Release\net8.0\OpenClicky.Providers.dll
+  OpenClicky.Input -> D:\OpenClicky\.codex-build\aside-g-native-acceptance-20261028\apps\windows\OpenClicky.Input\bin\Release\net8.0-windows\OpenClicky.Input.dll
+  OpenClicky.Agent -> D:\OpenClicky\.codex-build\aside-g-native-acceptance-20261028\apps\windows\OpenClicky.Agent\bin\Release\net8.0-windows\OpenClicky.Agent.dll
+  OpenClicky.Overlay -> D:\OpenClicky\.codex-build\aside-g-native-acceptance-20261028\apps\windows\OpenClicky.Overlay\bin\Release\net8.0-windows\OpenClicky.Overlay.dll
+  OpenClicky.App -> D:\OpenClicky\.codex-build\aside-g-native-acceptance-20261028\apps\windows\OpenClicky.App\bin\Release\net8.0-windows10.0.19041.0\OpenClicky.App.dll
+  OpenClicky.App.SecretStore.Smoke -> D:\OpenClicky\.codex-build\aside-g-native-acceptance-20261028\apps\windows\OpenClicky.App.SecretStore.Smoke\bin\Release\net8.0-windows10.0.19041.0\OpenClicky.App.SecretStore.Smoke.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:09.69
+PASS owned-browser hidden isolated fixture
+--owned-browser-check EXIT=0
+PASS denied mutation performs no native action
+PASS allowed fixture open
+PASS native snapshot discovers fixture refs
+PASS allowed fill
+PASS fill focuses actual fixture field
+PASS stale snapshot token rejected
+PASS allowed click
+PASS DOM result verifies click and fill
+PASS cross-job tab rejected
+PASS cross-job reference token rejected
+PASS immutable access snapshot and hidden intercepted pages
+PASS explicit close
+PASS job end cleanup removes owned tabs
+PASS owned-browser native bridge journey complete
+PASS isolated fixture profile removed
+--owned-browser-e2e-check EXIT=0
+PASS MeetingWorkspace fake capture -> real SQLite -> local WAV transcript -> extracts -> export -> source-delete; bridge origin/nonce/size; no UI/device/account calls
+--meeting-workspace-check EXIT=0
+PASS hidden native construction only; WebView initialization/navigation not exercised
+--meeting-construction-check EXIT=0
+  Determining projects to restore...
+  Restored D:\OpenClicky\.codex-build\aside-g-native-acceptance-20261028\tests\OpenClicky.Core.Tests\OpenClicky.Core.Tests.csproj (in 382 ms).
+  2 of 3 projects are up-to-date for restore.
+  OpenClicky.Core -> D:\OpenClicky\.codex-build\aside-g-native-acceptance-20261028\apps\windows\OpenClicky.Core\bin\Release\net8.0\OpenClicky.Core.dll
+  OpenClicky.Providers -> D:\OpenClicky\.codex-build\aside-g-native-acceptance-20261028\apps\windows\OpenClicky.Providers\bin\Release\net8.0\OpenClicky.Providers.dll
+  OpenClicky.Core.Tests -> D:\OpenClicky\.codex-build\aside-g-native-acceptance-20261028\tests\OpenClicky.Core.Tests\bin\Release\net8.0\OpenClicky.Core.Tests.dll
+Test run for D:\OpenClicky\.codex-build\aside-g-native-acceptance-20261028\tests\OpenClicky.Core.Tests\bin\Release\net8.0\OpenClicky.Core.Tests.dll (.NETCoreApp,Version=v8.0)
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:    73, Skipped:     0, Total:    73, Duration: 2 s - OpenClicky.Core.Tests.dll (net8.0)
+CORE_TEST_EXIT=0
+PASS denied mutation performs no native action
+PASS allowed fixture open
+PASS native snapshot discovers fixture refs
+PASS allowed fill
+PASS fill focuses actual fixture field
+PASS stale snapshot token rejected
+PASS allowed click
+PASS DOM result verifies click and fill
+PASS cross-job tab rejected
+PASS cross-job reference token rejected
+PASS immutable access snapshot and hidden intercepted pages
+PASS explicit close
+PASS job end cleanup removes owned tabs
+PASS owned-browser native bridge journey complete
+PASS isolated fixture profile removed
+REPEAT_E2E_EXIT=0
+QUIESCENCE smoke/fixture browser processes=0
