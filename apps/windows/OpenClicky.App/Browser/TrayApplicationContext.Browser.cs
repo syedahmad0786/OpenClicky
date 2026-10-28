@@ -117,7 +117,7 @@ internal sealed partial class TrayApplicationContext
         var bridge = _browserBridge;
         var route = work is not null && _browserRoutes.TryGetValue(work, out var frozen) ? frozen : new BrowserJobRoute();
         var identity = new BrowserTaskIdentity(runId, work?.Job.Id ?? "task-" + runId, work?.Job.Title ?? "OpenClicky task", work?.Job.Colour ?? "blue");
-        return OwnedJobSession.CreateAsync(route, bridge is not null && BrowserGate.OffersSession(bridge.IsConnected, BrowserRegistered()) ? bridge : null,
+        Task<OwnedJobSession> Create() => OwnedJobSession.CreateAsync(route, bridge is not null && BrowserGate.OffersSession(bridge.IsConnected, BrowserRegistered()) ? bridge : null,
             t => CreateOwnedJobHostAsync(route.WorkspaceId!, t), selected =>
             {
                 var registration = _browserStops.Register(runId, stop);
@@ -131,6 +131,7 @@ internal sealed partial class TrayApplicationContext
                 }
                 catch { registration.Dispose(); throw; }
             }, identity, token);
+        return route.IsOwned ? _ownedBrowserSessions.TrackAsync(Create) : Create();
     }
 
     /// <summary>Settings → Integrations, where the browser card lives (the classic "Set up Chrome tabs" button).</summary>

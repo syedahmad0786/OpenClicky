@@ -8,11 +8,11 @@ public class OwnedJobSessionTests
 {
     private sealed class Host : IOwnedBrowserAutomationHost
     {
-        public List<string> Workspaces = []; public HashSet<Guid> Tabs = []; public int CloseFailures;
+        public List<string> Workspaces = []; public HashSet<Guid> Tabs = []; public int CloseFailures; public int CloseCalls; public TaskCompletionSource? CloseRelease;
         public Task<Guid> OpenAsync(string w, CancellationToken t) { t.ThrowIfCancellationRequested(); Workspaces.Add(w); var id = Guid.NewGuid(); Tabs.Add(id); return Task.FromResult(id); }
         public Task<BrowserReply> NavigateAsync(string w, Guid id, string url, CancellationToken t) => Task.FromResult(new BrowserReply(true,"fixture"));
         public Task<BrowserReply> ApplyAsync(string w, Guid id, OwnedPageOperation op, JsonElement args, CancellationToken t) => Task.FromResult(new BrowserReply(true,"fixture"));
-        public Task CloseAsync(string w, Guid id) { if (CloseFailures-- > 0) throw new IOException("fixture close retry"); Tabs.Remove(id); return Task.CompletedTask; }
+        public async Task CloseAsync(string w, Guid id) { CloseCalls++; if (CloseRelease is not null) await CloseRelease.Task; if (CloseFailures-- > 0) throw new IOException("fixture close retry"); Tabs.Remove(id); }
     }
     private sealed class Broker(bool allow) : IChromeActionBroker
     { public int Asked; public Task<bool> ApproveAsync(ActionRequest r, CancellationToken t) { Asked++; return Task.FromResult(allow); } }
@@ -83,4 +83,65 @@ public class OwnedJobSessionTests
         Assert.Contains("queued with { Ask = ask }",source);
         Assert.Contains("CaptureBrowserRoute(run, queued?.BrowserRoute);",source);
         Assert.DoesNotContain("CaptureBrowserRoute(run);",source);
+    }    private static Task<OwnedJobSession> CreateOwned(Host host) => OwnedJobSession.CreateAsync(new("frozen"),null,
+        _=>Task.FromResult<IOwnedBrowserAutomationHost>(host),b=>new ChromeBridgeSession(b,new Broker(true),AgentAccessMode.ConfirmEach,Identity,[],null),Identity,default);
+    private static Task<DesktopToolResult> Open(OwnedJobSession session) => session.Session!.CallAsync("browser",JsonSerializer.SerializeToElement(new {op="open",url="https://fixture.invalid",rationale="fixture"}),default);
+    [Fact] public async Task ShutdownAndFinalizerShareOneInFlightCleanup()
+    {
+        var active=new OwnedJobSession.ActiveSet(); var host=new Host(); var session=await active.TrackAsync(()=>CreateOwned(host));
+        await Open(session); host.CloseRelease=new(TaskCreationOptions.RunContinuationsAsynchronously);
+        var finalizer=session.EndAsync(true); var other=session.EndAsync(false);
+        Assert.Same(finalizer,other);
+        var shutdown=active.DrainAsync(TimeSpan.FromSeconds(3));
+        Assert.False(shutdown.IsCompleted); Assert.Equal(1,host.CloseCalls);
+        host.CloseRelease.SetResult(); await finalizer; Assert.True(await shutdown); Assert.Empty(host.Tabs);
+        await session.DisposeAsync(); Assert.Equal(1,host.CloseCalls);
+    }
+    [Fact] public async Task TimedOutDrainRetainsSessionAndBlocksNewSetupUntilCleanupConfirmed()
+    {
+        var active=new OwnedJobSession.ActiveSet(); var host=new Host(); var session=await active.TrackAsync(()=>CreateOwned(host));
+        await Open(session); host.CloseRelease=new(TaskCreationOptions.RunContinuationsAsynchronously);
+        Assert.False(await active.DrainAsync(TimeSpan.FromMilliseconds(20)));
+        Assert.Equal(1,active.Count); Assert.Single(host.Tabs);
+        var created=false;
+        await Assert.ThrowsAsync<InvalidOperationException>(()=>active.TrackAsync(()=>{created=true;return CreateOwned(new Host());}));
+        Assert.False(created);
+        host.CloseRelease.SetResult(); Assert.True(await active.DrainAsync(TimeSpan.FromSeconds(3))); Assert.Empty(host.Tabs);
+    }
+    [Fact] public async Task DrainIncludesSetupThatWasAlreadyInFlight()
+    {
+        var active=new OwnedJobSession.ActiveSet(); var setup=new TaskCompletionSource<OwnedJobSession>(TaskCreationOptions.RunContinuationsAsynchronously);
+        var creating=active.TrackAsync(()=>setup.Task); var shutdown=active.DrainAsync(TimeSpan.FromSeconds(3));
+        Assert.False(shutdown.IsCompleted);
+        var host=new Host(); var session=await CreateOwned(host); await Open(session);
+        setup.SetResult(session); await creating; Assert.True(await shutdown); Assert.Empty(host.Tabs);
+    }
+    [Fact] public async Task FailedCleanupStaysTrackedAndExplicitDrainRetries()
+    {
+        var active=new OwnedJobSession.ActiveSet(); var host=new Host(); var session=await active.TrackAsync(()=>CreateOwned(host)); await Open(session);
+        host.CloseFailures=2; // session end attempt plus adapter-finally attempt
+        Assert.False(await active.DrainAsync(TimeSpan.FromSeconds(3))); Assert.Equal(1,active.Count); Assert.Single(host.Tabs);
+        Assert.True(await active.DrainAsync(TimeSpan.FromSeconds(3))); Assert.Empty(host.Tabs);
+    }
+    [Fact] public async Task CancelledSetupCanDrainButUnknownSetupCleanupCannot()
+    {
+        var active=new OwnedJobSession.ActiveSet(); var setup=new TaskCompletionSource<OwnedJobSession>(TaskCreationOptions.RunContinuationsAsynchronously);
+        var creating=active.TrackAsync(()=>setup.Task); var shutdown=active.DrainAsync(TimeSpan.FromSeconds(3));
+        setup.SetCanceled(); await Assert.ThrowsAnyAsync<OperationCanceledException>(()=>creating); Assert.True(await shutdown);
+        var unknown=new OwnedJobSession.ActiveSet();
+        await Assert.ThrowsAsync<OwnedJobSession.CleanupUnknownException>(()=>unknown.TrackAsync(()=>throw new OwnedJobSession.CleanupUnknownException(new Exception("setup"),new IOException("cleanup"))));
+        Assert.False(await unknown.DrainAsync(TimeSpan.FromSeconds(3))); Assert.Equal(1,unknown.Count);
+    }
+    [Fact] public void ParentShutdownDrainsBeforeWindowAndStoreDisposal()
+    {
+        var root=new DirectoryInfo(AppContext.BaseDirectory);
+        while(root is not null && !File.Exists(Path.Combine(root.FullName,"OpenClicky.sln")))root=root.Parent;
+        var source=File.ReadAllText(Path.Combine(root!.FullName,"apps/windows/OpenClicky.App/Unified/TrayApplicationContext.Unified.cs"));
+        Assert.True(source.IndexOf("_ownedBrowserSessions.BlockNewSessions();",StringComparison.Ordinal)<source.IndexOf("CancelAllRuns();",StringComparison.Ordinal));
+        Assert.True(source.IndexOf("CancelAllRuns();",StringComparison.Ordinal)<source.IndexOf("_ownedBrowserSessions.DrainAsync",StringComparison.Ordinal));
+        Assert.True(source.IndexOf("_ownedBrowserSessions.DrainAsync",StringComparison.Ordinal)<source.IndexOf("_unifiedWorkspace?.Dispose();",StringComparison.Ordinal));
+        Assert.Contains("window and store retained.",source);
+        var browser=File.ReadAllText(Path.Combine(root.FullName,"apps/windows/OpenClicky.App/Browser/TrayApplicationContext.OwnedBrowser.cs"));
+        Assert.DoesNotContain("done.Task.WaitAsync(token)",browser);
+        Assert.Contains("return done.Task;",browser);
     }}
