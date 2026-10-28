@@ -1,58 +1,130 @@
 namespace OpenClicky.Core.Meetings;
+
 public enum MeetingState { Draft, Recording, Completed }
+public enum MeetingOrigin { Local, Imported }
 public sealed record MeetingConsent(DateTimeOffset GrantedAt, string Sources);
 public sealed record TranscriptSegment(string Id, TimeSpan Start, TimeSpan End, string Text);
 public sealed record MeetingNote(string Id, string SessionId, string SegmentId, string Text, bool IsAction);
-/// <summary>Immutable snapshot; notes are extracts, not verified commitments.</summary>
+
+/// <summary>Immutable validated snapshot. Revision zero means not yet persisted.</summary>
 public sealed class MeetingSession
 {
- public string Id { get; }
- public string Title { get; }
- public DateTimeOffset CreatedAt { get; }
- public DateTimeOffset? ExpiresAt { get; }
- public MeetingState State { get; }
- public MeetingConsent? Consent { get; }
- public IReadOnlyList<TranscriptSegment> Segments { get; }
- public IReadOnlyList<MeetingNote> Notes { get; }
- public MeetingSession(string id, string title, DateTimeOffset createdAt, DateTimeOffset? expiresAt = null,
- MeetingState state = MeetingState.Draft, MeetingConsent? consent = null,
- IEnumerable<TranscriptSegment>? segments = null, IEnumerable<MeetingNote>? notes = null)
- {
- ValidateId(id); ValidateText(title,500);
- if (!Enum.IsDefined(state) || expiresAt <= createdAt) throw new ArgumentException("Invalid state or retention time.");
- if (state == MeetingState.Recording && consent is null) throw new ArgumentException("Recording requires explicit consent.");
- if (consent is not null) { ValidateText(consent.Sources,2000); if(consent.GrantedAt < createdAt) throw new ArgumentException("Consent predates session."); }
- var ss = (segments ?? []).Take(10001).ToArray(); var ns = (notes ?? []).Take(10001).ToArray();
- if(ss.Length>10000 || ns.Length>10000) throw new ArgumentException("Snapshot exceeds bounds.");
- var byId = new Dictionary<string,TranscriptSegment>(StringComparer.Ordinal);
- foreach(var s in ss) {
- if(s is null) throw new ArgumentException("Null segment."); ValidateId(s.Id); ValidateText(s.Text,16000);
- if(s.Start<TimeSpan.Zero || s.End<=s.Start || s.End>TimeSpan.FromDays(7) || !byId.TryAdd(s.Id,s)) throw new ArgumentException("Invalid or duplicate segment.");
- }
- var ids = new HashSet<string>(StringComparer.Ordinal);
- foreach(var n in ns) {
- if(n is null) throw new ArgumentException("Null note."); ValidateId(n.Id);
- if(!ids.Add(n.Id) || n.SessionId!=id || !byId.TryGetValue(n.SegmentId,out var s) || n.Text!=s.Text || n.IsAction!=IsActionText(n.Text)) throw new ArgumentException("Notes require same-session verbatim source and literal action marker.");
- }
- Id=id; Title=title; CreatedAt=createdAt; ExpiresAt=expiresAt; State=state; Consent=consent;
- Segments=Array.AsReadOnly(ss); Notes=Array.AsReadOnly(ns);
- }
- internal static void ValidateId(string id) {
- if(string.IsNullOrEmpty(id) || id.Length>100 || id.Any(c=>!(char.IsAsciiLetterOrDigit(c)||c=='-'||c=='_'))) throw new ArgumentException("Invalid identifier.");
- }
- internal static void ValidateText(string text,int max) {
- if(string.IsNullOrWhiteSpace(text)||text.Length>max||text.Contains('\0')) throw new ArgumentException("Invalid or oversized text.");
- }
- private static bool IsActionText(string text)=>text.TrimStart().StartsWith("ACTION:",StringComparison.OrdinalIgnoreCase);
- public MeetingSession StartRecording(MeetingConsent consent) {
- ArgumentNullException.ThrowIfNull(consent);
- if(State!=MeetingState.Draft) throw new InvalidOperationException("Only drafts can start recording.");
- return new(Id,Title,CreatedAt,ExpiresAt,MeetingState.Recording,consent,Segments,Notes);
- }
- public MeetingSession ExtractNotes()=>new(Id,Title,CreatedAt,ExpiresAt,State,Consent,Segments,
- Segments.Select((s,i)=>new MeetingNote("extract-"+i,Id,s.Id,s.Text,IsActionText(s.Text))));
- public MeetingSession DeleteSource(string segmentId) {
- ValidateId(segmentId);
- return new(Id,Title,CreatedAt,ExpiresAt,State,Consent,Segments.Where(s=>s.Id!=segmentId),Notes.Where(n=>n.SegmentId!=segmentId));
- }
+    public const int MaxAggregateTextCharacters = 256_000;
+    public const int MaxItems = 10_000;
+    public string Id { get; }
+    public string Title { get; }
+    public DateTimeOffset CreatedAt { get; }
+    public DateTimeOffset? ExpiresAt { get; }
+    public MeetingState State { get; }
+    public MeetingOrigin Origin { get; }
+    public long Revision { get; }
+    public MeetingConsent? Consent { get; }
+    public IReadOnlyList<TranscriptSegment> Segments { get; }
+    public IReadOnlyList<MeetingNote> Notes { get; }
+
+    public MeetingSession(string id, string title, DateTimeOffset createdAt, DateTimeOffset? expiresAt = null,
+        MeetingState state = MeetingState.Draft, MeetingConsent? consent = null,
+        IEnumerable<TranscriptSegment>? segments = null, IEnumerable<MeetingNote>? notes = null,
+        long revision = 0, MeetingOrigin origin = MeetingOrigin.Local)
+    {
+        ValidateId(id);
+        ValidateText(title, 500);
+        if (!Enum.IsDefined(state) || !Enum.IsDefined(origin) || expiresAt <= createdAt || revision < 0)
+            throw new ArgumentException("Invalid lifecycle, retention or revision.");
+        if (origin == MeetingOrigin.Imported && (state != MeetingState.Completed || consent is not null))
+            throw new ArgumentException("Imported records must be completed and cannot attest local recording consent.");
+        if (origin == MeetingOrigin.Local && ((state != MeetingState.Draft && consent is null) || (state == MeetingState.Draft && consent is not null)))
+            throw new ArgumentException("Local recording/completion requires consent; drafts cannot attest recording consent.");
+        if (consent is not null)
+        {
+            ValidateText(consent.Sources, 2000);
+            if (consent.GrantedAt < createdAt) throw new ArgumentException("Consent predates session.");
+        }
+
+        var total = title.Length + (consent?.Sources.Length ?? 0);
+        var sources = new List<TranscriptSegment>();
+        var byId = new Dictionary<string, TranscriptSegment>(StringComparer.Ordinal);
+        foreach (var segment in segments ?? [])
+        {
+            if (segment is null) throw new ArgumentException("Null segment.");
+            ValidateId(segment.Id);
+            ValidateText(segment.Text, 16_000);
+            if (sources.Count >= MaxItems || segment.Start < TimeSpan.Zero || segment.End <= segment.Start ||
+                segment.End > TimeSpan.FromDays(7) || !byId.TryAdd(segment.Id, segment))
+                throw new ArgumentException("Invalid or duplicate segment.");
+            AddText(ref total, segment.Text.Length);
+            sources.Add(segment);
+        }
+        var extracts = new List<MeetingNote>();
+        var ids = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var note in notes ?? [])
+        {
+            if (note is null) throw new ArgumentException("Null note.");
+            ValidateId(note.Id);
+            if (extracts.Count >= MaxItems || !ids.Add(note.Id) || note.SessionId != id ||
+                note.SegmentId is null || !byId.TryGetValue(note.SegmentId, out var source) ||
+                note.Text != source.Text || note.IsAction != IsActionText(note.Text))
+                throw new ArgumentException("Notes require same-session verbatim sources and literal action markers.");
+            AddText(ref total, note.Text.Length);
+            extracts.Add(note);
+        }
+        Id = id;
+        Title = title;
+        CreatedAt = createdAt;
+        ExpiresAt = expiresAt;
+        State = state;
+        Consent = consent;
+        Origin = origin;
+        Revision = revision;
+        Segments = sources.AsReadOnly();
+        Notes = extracts.AsReadOnly();
+    }
+
+    private static void AddText(ref int total, int count)
+    {
+        total += count;
+        if (total > MaxAggregateTextCharacters) throw new ArgumentException("Aggregate text budget exceeded.");
+    }
+
+    internal static void ValidateId(string id)
+    {
+        if (string.IsNullOrEmpty(id) || id.Length > 100 || id.Any(c => !(char.IsAsciiLetterOrDigit(c) || c is '-' or '_')))
+            throw new ArgumentException("Invalid identifier.");
+    }
+
+    internal static void ValidateText(string text, int max)
+    {
+        if (string.IsNullOrWhiteSpace(text) || text.Length > max || text.Any(c => char.IsControl(c) && c is not '\n' and not '\r' and not '\t'))
+            throw new ArgumentException("Invalid or oversized text.");
+    }
+
+    private static bool IsActionText(string text) => text.TrimStart().StartsWith("ACTION:", StringComparison.OrdinalIgnoreCase);
+    internal MeetingSession WithRevision(long revision) => Copy(revision: revision);
+    private MeetingSession Copy(MeetingState? state = null, MeetingConsent? consent = null,
+        IEnumerable<TranscriptSegment>? segments = null, IEnumerable<MeetingNote>? notes = null, long? revision = null) =>
+        new(Id, Title, CreatedAt, ExpiresAt, state ?? State, consent ?? Consent,
+            segments ?? Segments, notes ?? Notes, revision ?? Revision, Origin);
+
+    public MeetingSession StartRecording(MeetingConsent consent)
+    {
+        ArgumentNullException.ThrowIfNull(consent);
+        if (State != MeetingState.Draft || Origin != MeetingOrigin.Local)
+            throw new InvalidOperationException("Only local drafts can start recording.");
+        return Copy(state: MeetingState.Recording, consent: consent);
+    }
+
+    public MeetingSession Complete()
+    {
+        if (State != MeetingState.Recording) throw new InvalidOperationException("Only recording sessions can complete.");
+        return Copy(state: MeetingState.Completed);
+    }
+
+    public MeetingSession ExtractNotes() => Copy(notes: Segments.Select((s, i) =>
+        new MeetingNote("extract-" + i, Id, s.Id, s.Text, IsActionText(s.Text))));
+
+    public MeetingSession DeleteSource(string segmentId)
+    {
+        ValidateId(segmentId);
+        return Copy(segments: Segments.Where(s => s.Id != segmentId), notes: Notes.Where(n => n.SegmentId != segmentId));
+    }
 }

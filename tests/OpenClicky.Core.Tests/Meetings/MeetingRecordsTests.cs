@@ -43,7 +43,7 @@ public sealed class MeetingRecordsTests : IDisposable
  var store=Store(); store.Save(Session(Seg()));
  using var c = new Microsoft.Data.Sqlite.SqliteConnection($"Data Source={Path.Combine(root,"fixture.db")};Pooling=False"); c.Open();
  using var cmd=c.CreateCommand(); cmd.CommandText="CREATE TRIGGER reject_meeting_update BEFORE UPDATE ON meeting_records BEGIN SELECT RAISE(ABORT, 'fixture failure'); END;"; cmd.ExecuteNonQuery();
- Assert.Throws<Microsoft.Data.Sqlite.SqliteException>(()=>store.Save(Session(Seg("replacement")))); Assert.Equal("seg",store.Get("session")!.Segments[0].Id); }
+ Assert.Throws<Microsoft.Data.Sqlite.SqliteException>(()=>store.Save(new MeetingSession("session", "Fixture", At, segments: new[]{Seg("replacement")}, revision: store.Get("session")!.Revision))); Assert.Equal("seg",store.Get("session")!.Segments[0].Id); }
  [Fact] public void ExportEscapesAndLinksSources() {
  var s=Session(Seg(text:"<script>x</script> [link](javascript:x)\n# title")).ExtractNotes();
  var md=MeetingExport.Markdown(s,At); Assert.Contains("Extractive",md); Assert.Contains("#segment-seg",md);

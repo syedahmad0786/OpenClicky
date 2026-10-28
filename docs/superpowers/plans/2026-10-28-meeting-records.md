@@ -1,29 +1,23 @@
-# Meeting Records Implementation Plan
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development. Assigned implementer runs TDD; parent reviews and integrates.
+# Meeting records revised public contract
 
-**Goal:** Durable validated local meeting records, source-linked extractive notes/actions and export.
-**Architecture:** Immutable validated snapshots in dedicated SQLite rows, using LocalSqliteStore.Open unchanged. Atomic parameterized upsert and literal bounded search.
-**Tech Stack:** .NET 8, Microsoft.Data.Sqlite 8.0.31, xUnit.
+Review fixes, 28 October 2026. Supersedes the initial unrestricted upsert API.
 
-## Constraints
-Owned Meetings source/tests and this plan/report only. No cloud/model, hardware, UI, secrets or user data. No implicit memory promotion. Exports return strings, caller selects destination. Deletion is logical database deletion, not secure erasure or deletion of external exports.
+## Exact integration changes
+Namespace OpenClicky.Core.Meetings. Existing constructor arguments remain in order; MeetingSession appends `long revision = 0, MeetingOrigin origin = MeetingOrigin.Local`. New read-only `long Revision`, `MeetingOrigin Origin`; enum MeetingOrigin { Local, Imported }. `MeetingSession Complete()` transitions Recording to Completed. Existing StartRecording, ExtractNotes and snapshot DeleteSource preserve revision and origin.
 
-## Exact public API (OpenClicky.Core.Meetings)
-- enum MeetingState { Draft, Recording, Completed }
-- sealed record MeetingConsent(DateTimeOffset GrantedAt, string Sources)
-- sealed record TranscriptSegment(string Id, TimeSpan Start, TimeSpan End, string Text)
-- sealed record MeetingNote(string Id, string SessionId, string SegmentId, string Text, bool IsAction)
-- sealed class MeetingSession(string id, string title, DateTimeOffset createdAt, DateTimeOffset? expiresAt = null, MeetingState state = Draft, MeetingConsent? consent = null, IEnumerable<TranscriptSegment>? segments = null, IEnumerable<MeetingNote>? notes = null): read-only Id, Title, CreatedAt, ExpiresAt, State, Consent, IReadOnlyList<TranscriptSegment> Segments, IReadOnlyList<MeetingNote> Notes; MeetingSession StartRecording(MeetingConsent consent); MeetingSession ExtractNotes(); MeetingSession DeleteSource(string segmentId).
-- sealed class MeetingStore(string databasePath): void Save(MeetingSession session); MeetingSession? Get(string id); IReadOnlyList<MeetingSession> Search(string query, int limit = 50); bool Delete(string id); int PurgeExpired(DateTimeOffset now).
-- static class MeetingExport: string Json(MeetingSession session, DateTimeOffset exportedAt); string Markdown(MeetingSession session, DateTimeOffset exportedAt).
+`MeetingSession MeetingStore.Create(MeetingSession session)` requires Revision 0 and an ID never used/deleted; returns revision 1.
+`MeetingSession MeetingStore.Update(MeetingSession session)` requires matching positive persisted revision; returns revision + 1.
+`MeetingSession MeetingStore.Save(MeetingSession session)` dispatches Create at revision 0, otherwise Update. **Caller must retain the returned snapshot**. Inputs are never mutated. Stale or deleted writes throw InvalidOperationException; no retry using revision zero.
+`MeetingSession MeetingStore.DeleteSource(string id, string segmentId, long expectedRevision)` reads, checks revision, removes segment plus linked notes, increments revision and commits in one SQLite transaction. Missing segment is a revision-incrementing no-op; missing record/stale revision throws InvalidOperationException. Prefer this over read/modify/save for source deletion.
+Existing Get/Search/Delete/PurgeExpired signatures unchanged. Delete reserves even an absent ID; returns whether a row existed. Delete and PurgeExpired transactionally retain ID-only tombstones forever. A fresh genuinely new session needs a new ID. Tombstones contain no title/transcript. Record revisions prevent stale source resurrection after DeleteSource; tombstones prevent stale recreation after record deletion/purge. This is optimistic application consistency, not a defense against direct database tampering.
 
-Validation: IDs ASCII alphanumeric/-/_, 1..100; title 1..500; sources 1..2000; text 1..16000; <=10000 segments/notes; nonnegative ranges, end > start, <=7 days; unique IDs; same-session existing-source references with verbatim text. Expiry > creation. Recording requires consent >= creation. Actions only verbatim segments beginning ACTION:; no inferred owners, dates, speakers or decisions.
+## Lifecycle
+Local Draft has no consent. Local Recording/Completed require caller-attested consent. Persisted transitions allow unchanged state, Draft -> Recording, Recording -> Completed; never backwards or Draft -> Completed. CreatedAt, Origin and established Consent are immutable across updates. Imported records must be Completed with null Consent: imported data never fabricates local recording consent. New imports use `state: MeetingState.Completed, origin: MeetingOrigin.Imported`. Local completed snapshots may be created with explicit consent, but that is attestation, not proof capture ran. Existing rows gain revision 1 via transactional schema migration. Historical invalid lifecycle/over-budget rows fail closed during decode, not silently reclassified.
 
-### Task: validated records and persistence
-Create apps/windows/OpenClicky.Core/Meetings/MeetingSession.cs, MeetingStore.cs, MeetingExport.cs and tests/OpenClicky.Core.Tests/Meetings/MeetingRecordsTests.cs.
-- [x] Add tests using `Assert.Throws<ArgumentException>(() => new MeetingSession("s", "t", at, state: MeetingState.Recording))`, duplicate/invalid segments, reference integrity, input bounds, immutable copies, deterministic extraction, durable reopen/search, transactional failure, retention and escaping.
-- [x] Run `dotnet test tests/OpenClicky.Core.Tests -c Release --filter FullyQualifiedName~Meetings`; preserve full logs/exits in ignored .codex-build/meeting-evidence. Bootstrap missing types are not behavioral red; add throwing API skeleton and rerun before implementation.
-- [x] Implement constructor validation/defensive copies, deterministic notes, cascade source removal, transactional SQLite storage and timestamped JSON/Markdown with escaped text and explicit source anchors.
-- [x] Run focused then full `dotnet test tests/OpenClicky.Core.Tests -c Release`, retain logs/exits, inspect diff and owned paths.
-- [x] Commit owned files only and provide API/evidence/limitations report for parent review.
+## Budgets and export
+`MeetingSession.MaxAggregateTextCharacters = 256000`: title + consent source description + every segment/note text, counted incrementally before adding items. Existing per-field 16000 text, 500 title, 2000 consent, 100 ID, 10000 item caps remain. Notes count their duplicated text. Control characters except tab/CR/LF rejected. Invalid input throws ArgumentException.
+`MeetingStore.MaxSerializedBytes = 2000000`: bounded UTF-8 serialization stream rejects before commit, preserves prior row. `MaxSearchBytes = 4000000`: total encoded payload materialized per Search, in addition to 1..100 result count; returns ID-ordered prefix when byte budget reached. No continuation token yet; callers must not call a partial prefix a complete catalog. SQL search still scans matching title/transcript content; CPU/database size is not capped. Get checks stored byte length before managed text materialization.
+`MeetingExport.MaxExportBytes = 4000000`: JSON uses bounded UTF-8 stream; Markdown counts UTF-8 lines before appending. Both return strings only. Markdown escapes original syntax and encodes HTML special characters without processing generated entities; preserves Unicode surrogate pairs, normalizes CR/LF to visible line breaks. JSON retains original source text. Generated IDs/anchors are validated ASCII. No inferred speakers/decisions/owners/due dates.
 
+## Scope
+No UI, capture, provider/account, personal data or hardware activity. No secure deletion of WAL/backups/exports, encryption guarantee, automatic retention scheduling, global database/tombstone quota or query-time quota. Parent owns caller wiring, migrations policy for historical rejected records, independent review and release.
