@@ -14,6 +14,7 @@ using System.IO;
 using System.Net.Http;
 using System.Reflection;
 
+if (args.Contains("--recorded-transcription-check")) return await RecordedTranscriptionCheck.RunAsync();
 if (args.Length == 3 && args[0] == "--openwork-live-gate") return OpenWorkGateCheck.Run(Path.GetFullPath(args[1]), Path.GetFullPath(args[2]));
 if (args.Length is 1 or 2 && args[0] == "--chatgpt-latency")
     return await ChatGptLatencyCheck.RunAsync(args.Length == 2 ? Path.GetFullPath(args[1]) : null);
