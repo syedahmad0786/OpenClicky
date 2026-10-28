@@ -280,6 +280,7 @@ internal sealed partial class TrayApplicationContext : ApplicationContext
 
         _tray.ContextMenuStrip = BuildTrayMenu();
         InitializeUnifiedWorkspace();
+        SetDictationVocabularyReady();
         _home.SetToolsMenu(BuildClassicToolsMenu());
         _tray.DoubleClick += (_, _) => ShowHome();
         WireShellEvents();

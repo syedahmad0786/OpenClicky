@@ -9,7 +9,7 @@ using OpenClicky.Recording;
 namespace OpenClicky.App;
 
 /// <summary>One process-owned composition. Runtime is borrowed; windows never own capture.</summary>
-internal sealed class UnifiedWorkspaceServices : IDisposable
+internal sealed partial class UnifiedWorkspaceServices : IDisposable
 {
     internal readonly OwnedBrowserStore BrowserStore;
     internal readonly MeetingStore MeetingStore;
@@ -37,7 +37,7 @@ internal sealed class UnifiedWorkspaceServices : IDisposable
         CapabilityMessage = (encoder == null ? "Screen recording unavailable: trusted ffmpeg missing. " : "") +
             (model == null ? "Local transcription unavailable: verified local model required. " : "Local model integrity is verified before inference. ") + "Refresh recording sources explicitly before consent.";
         Meetings = new(MeetingStore, Path.Combine(Root, "media"), () => sources,
-            videoStart ?? (encoder == null ? _ => Task.FromException<RecordingSession>(new InvalidOperationException("Trusted ffmpeg unavailable.")) : new FfmpegRecorder(encoder, Path.Combine(Root, "encoder-output")).StartAsyncForUnified), factory, transcription);
+            videoStart ?? (encoder == null ? _ => Task.FromException<RecordingSession>(new InvalidOperationException("Trusted ffmpeg unavailable.")) : new FfmpegRecorder(encoder, Path.Combine(Root, "encoder-output")).StartAsyncForUnified), factory, transcription, RefreshSources);
     }
     internal static string? ResolveEncoder()
     {

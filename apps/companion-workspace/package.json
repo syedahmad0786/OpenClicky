@@ -8,10 +8,10 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build && pnpm build:server",
+    "build": "tsc -b && vite build && tsx server/build.ts",
     "build:server": "tsx server/build.ts",
     "start": "tsx server/index.ts",
-    "test": "pnpm build:server && vitest run"
+    "test": "tsx server/build.ts && vitest run"
   },
   "dependencies": {
     "@ag-ui/client": "1.0.2",

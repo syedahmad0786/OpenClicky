@@ -1,0 +1,54 @@
+{
+  "observedAt": "2026-10-28T05:08:40.478Z",
+  "workers": [
+    {
+      "id": "bEDtjCujOhP6CdAZ",
+      "scope": "shared settings and archive tools",
+      "model": "gpt-6-astra",
+      "reasoning": "xhigh",
+      "fastMode": true
+    },
+    {
+      "id": "nxrpVMrndwJMxaqB",
+      "scope": "safe multiline dictation",
+      "model": "gpt-6-astra",
+      "reasoning": "xhigh",
+      "fastMode": true
+    },
+    {
+      "id": "ylHwrCY2jmFHrFWS",
+      "scope": "routine voice/tool ingress",
+      "model": "gpt-6-astra",
+      "reasoning": "xhigh",
+      "fastMode": true
+    },
+    {
+      "id": "2z6fxCiJiY8ZcGCs",
+      "scope": "native launch and tray lifecycle",
+      "model": "gpt-6-astra",
+      "reasoning": "xhigh",
+      "fastMode": true
+    },
+    {
+      "id": "nfsvJKaGqCM9udf5",
+      "scope": "shared media finalization",
+      "model": "gpt-6-astra",
+      "reasoning": "xhigh",
+      "fastMode": true
+    },
+    {
+      "id": "cLLVmfuKUjkAX7AO",
+      "scope": "native browser execution and smoke dispatch",
+      "model": "gpt-6-astra",
+      "reasoning": "xhigh",
+      "fastMode": true
+    }
+  ],
+  "parentOwns": [
+    "solution build entries",
+    "merge feature commits",
+    "combined verification",
+    "preview server and visual checks",
+    "final artifact/status reconciliation"
+  ]
+}
