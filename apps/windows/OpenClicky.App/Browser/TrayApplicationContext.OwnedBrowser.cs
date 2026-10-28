@@ -3,6 +3,7 @@ using OpenClicky.Core.Browser;
 namespace OpenClicky.App;
 internal sealed partial class TrayApplicationContext
 {
+    private readonly OwnedJobSession.ActiveSet _ownedBrowserSessions = new();
     private readonly ConditionalWeakTable<JobRun, BrowserJobRoute> _browserRoutes = new();
     private static BrowserJobRoute ReadBrowserRoute() => new(BrowserConnectionStore.Load(BrowserConnectionStore.DefaultPath).OwnedWorkspaceId);
     private void CaptureBrowserRoute(JobRun run, BrowserJobRoute? frozen = null) => _browserRoutes.Add(run, frozen ?? ReadBrowserRoute());
@@ -16,7 +17,9 @@ internal sealed partial class TrayApplicationContext
                 done.TrySetResult(await _unifiedWorkspace.CreateJobBrowserHostAsync(workspace, token));
             } catch (Exception ex) { done.TrySetException(ex); }
         }, null);
-        return done.Task.WaitAsync(token);
+        // Do not abandon native initialization on token cancellation: shutdown must observe
+        // completion of the UI callback before releasing its window/store. The drain is bounded.
+        return done.Task;
     }
     private void ShowBrowserRouteSetup()
     {
