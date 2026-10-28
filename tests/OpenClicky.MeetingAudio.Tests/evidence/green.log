@@ -1,0 +1,7 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  OpenClicky.MeetingAudio.Tests -> D:\OpenClicky\.codex-build\aside-m2-audio-source-20261028\tests\OpenClicky.MeetingAudio.Tests\bin\Debug\net8.0-windows\OpenClicky.MeetingAudio.Tests.dll
+Test run for D:\OpenClicky\.codex-build\aside-m2-audio-source-20261028\tests\OpenClicky.MeetingAudio.Tests\bin\Debug\net8.0-windows\OpenClicky.MeetingAudio.Tests.dll (.NETCoreApp,Version=v8.0)
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:    22, Skipped:     0, Total:    22, Duration: 390 ms - OpenClicky.MeetingAudio.Tests.dll (net8.0)

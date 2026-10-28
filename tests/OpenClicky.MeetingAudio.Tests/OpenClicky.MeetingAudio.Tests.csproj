@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup><TargetFramework>net8.0-windows</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><IsPackable>false</IsPackable></PropertyGroup>
+<!-- Deliberately NO project reference: native factory is not compiled into the test assembly. -->
+<ItemGroup><Compile Include="../../apps/windows/OpenClicky.MeetingAudio/Contracts.cs" Link="Core/Contracts.cs" /><Compile Include="../../apps/windows/OpenClicky.MeetingAudio/CaptureGroup.cs" Link="Core/CaptureGroup.cs" /></ItemGroup>
+<ItemGroup><PackageReference Include="NAudio" Version="[2.2.1]"/><PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1"/><PackageReference Include="xunit" Version="2.9.3"/><PackageReference Include="xunit.runner.visualstudio" Version="2.8.2"><PrivateAssets>all</PrivateAssets></PackageReference></ItemGroup>
+</Project>
