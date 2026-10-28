@@ -1,0 +1,7 @@
+  OpenClicky.Core -> D:\OpenClicky\.codex-build\aside-owned-browser-20261028\apps\windows\OpenClicky.Core\bin\Release\net8.0\OpenClicky.Core.dll
+  OpenClicky.Providers -> D:\OpenClicky\.codex-build\aside-owned-browser-20261028\apps\windows\OpenClicky.Providers\bin\Release\net8.0\OpenClicky.Providers.dll
+  OpenClicky.Core.Tests -> D:\OpenClicky\.codex-build\aside-owned-browser-20261028\tests\OpenClicky.Core.Tests\bin\Release\net8.0\OpenClicky.Core.Tests.dll
+Test run for D:\OpenClicky\.codex-build\aside-owned-browser-20261028\tests\OpenClicky.Core.Tests\bin\Release\net8.0\OpenClicky.Core.Tests.dll (.NETCoreApp,Version=v8.0)
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:  2389, Skipped:     0, Total:  2389, Duration: 22 s - OpenClicky.Core.Tests.dll (net8.0)
