@@ -1,0 +1,666 @@
+{
+  "updatedAt": "2026-10-28T04:30:24.640Z",
+  "model": {
+    "parent": "openai-codex/gpt-6-astra",
+    "newWorkers": "openai-codex/gpt-6-astra",
+    "thinkingLevel": "xhigh",
+    "fastMode": true,
+    "ultraBrowse": "No separate supported control exposed"
+  },
+  "rules": [
+    "One implementation owner per feature and worktree",
+    "Reuse existing capabilities; inspect source before creating a second implementation",
+    "Feature test/review then group integration then whole-product acceptance",
+    "Single capture pipeline and local meeting store; voice dictation remains existing runtime reused for recorded audio",
+    "Do not duplicate existing desktop/browser job coordinators",
+    "Physical desktop input serialized; coding worktrees can run in parallel"
+  ],
+  "groups": {
+    "A": [
+      {
+        "id": "A1",
+        "name": "Notch",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "A2",
+        "name": "Home tab",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "A3",
+        "name": "Chat tab",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "A4",
+        "name": "Document tab",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "A5",
+        "name": "Notch cards",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "A6",
+        "name": "Agents dock",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "A7",
+        "name": "Visual system",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "A8",
+        "name": "Tray menu",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "A9",
+        "name": "General behaviour",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "A10",
+        "name": "Updates",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "A11",
+        "name": "Onboarding",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "A11-S1",
+        "name": "Onboarding extras",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "A11-S2",
+        "name": "Onboarding sign-in, speaker check, interview, email draft, paywall",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "A11-S3",
+        "name": "Tour navigation",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "A12",
+        "name": "Accounts/plans/paywall/referral/telemetry",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      }
+    ],
+    "B": [
+      {
+        "id": "B1",
+        "name": "Hotkeys",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "B2",
+        "name": "Text mode",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "B3",
+        "name": "Speech-to-text",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "B4",
+        "name": "Voice out",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "B5",
+        "name": "Captions",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "B6",
+        "name": "Devices",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "B7",
+        "name": "Brain turn",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "B8",
+        "name": "Talk tools",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "B9",
+        "name": "Memory",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      }
+    ],
+    "C": [
+      {
+        "id": "C1",
+        "name": "Companion cursor",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "C2",
+        "name": "Pointing",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "C3",
+        "name": "Drawing engine",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "C4",
+        "name": "3D figures",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "C5",
+        "name": "Screen highlight",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "C6",
+        "name": "Walkthroughs",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "C7",
+        "name": "Saved drawings",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "C8",
+        "name": "Drive (computer use)",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      }
+    ],
+    "D": [
+      {
+        "id": "D1",
+        "name": "Hold/hands-free dictation",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "D2",
+        "name": "Context + cleanup",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "D3",
+        "name": "Insertion",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "D4",
+        "name": "Dictionary",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "D5",
+        "name": "Languages",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "D-S1",
+        "name": "Paste-based insertion (clipboard snapshot/restore) and blind paste for apps without UIA",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "D-S2",
+        "name": "Terminal-specific insertion",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "D-S3",
+        "name": "Streaming (cloud) STT, warm sockets, batch upload",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "D-S4",
+        "name": "14-day local transcript archive",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "D-S5",
+        "name": "Word limits / paywall",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "D-S6",
+        "name": "Seeding the account name and per-session context keyterms into the vocabulary",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      }
+    ],
+    "E": [
+      {
+        "id": "E1",
+        "name": "Clickys (companions)",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "E2",
+        "name": "Jobs",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "E3",
+        "name": "Structured result",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "E4",
+        "name": "Live progress",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "E5",
+        "name": "Follow-up / steer / interrupt / prewarm",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "E6",
+        "name": "User step watcher",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "E7",
+        "name": "Learned how-tos",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "E8",
+        "name": "Routines",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "E9",
+        "name": "Agent settings",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "E10",
+        "name": "Proactive",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "E11",
+        "name": "Agent engine",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "E-S1",
+        "name": "Rich answer cards (numbers with was/of/better, ranked lists, drafts, ask rows, \"quiet\")",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "E-S2",
+        "name": "Computer-use request block (\"one step on your PC\")",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "E-S3",
+        "name": "Extra-usage approval (\"needs more agent messages\")",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "E-S4",
+        "name": "Engine prewarm (`/prewarm`) and server pooling",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "E-S5",
+        "name": "Resuming a finished job's engine session",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "E-S6",
+        "name": "Clicky roster UI with portraits and a starter cast",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "E-S7",
+        "name": "Chrome-extension wait states (held for Chrome, needs the extension)",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "E-S8",
+        "name": "A how-to list/edit UI",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "E-S9",
+        "name": "Editing routines by voice (update/pause/resume/delete/status)",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "E-S10",
+        "name": "Earcons for launch/done/needs-you",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      }
+    ],
+    "P": [
+      {
+        "id": "P1",
+        "name": "Morning brief",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "P2",
+        "name": "Suggestion cards",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "P3",
+        "name": "Connect nudges",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "P4",
+        "name": "Meeting countdown",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "P-S1",
+        "name": "Server-side suggestion generation, job polling, receipts and server notifications",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "P-S2",
+        "name": "Three- and five-times-a-day cadences",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "P-S3",
+        "name": "Approve-with-adjustment, founding a new Clicky, auto-creating a routine from a card",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "P-S4",
+        "name": "Separate morning-suggestions invitation card and its dismissal-rest rules",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "P-S5",
+        "name": "Morning paper research job and random greeting lines/kaomoji",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "P-S6",
+        "name": "Long-tail nudge catalog (~70 apps), catalog refresh, Spotify 7.5 s dwell, post-connect verification",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "P-S7",
+        "name": "Directions action and spoken countdown or brief",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "P-S8",
+        "name": "Do Not Disturb via undocumented WNF quiet-hours state",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "P-S9",
+        "name": "Onboarding and sign-in suppression reasons",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      }
+    ],
+    "F": [
+      {
+        "id": "F1",
+        "name": "Integrations page",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "F2",
+        "name": "Multi-account",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "F3",
+        "name": "Managed catalog",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "F4",
+        "name": "Custom MCP",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "F5",
+        "name": "Obsidian",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "F-S1",
+        "name": "HeyClicky's managed catalog through its backend and Composio broker (`/agent/integrations…`, Composio session)",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "F-S2",
+        "name": "Account name, avatar and \"Organization\" flag on account rows",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "F-S3",
+        "name": "Editing a saved custom connector",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "F-S4",
+        "name": "Runtime-side sign-in (Codex `mcpServer/oauth/login`)",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "F-S5",
+        "name": "One-line capability description derived from tool names",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "F-S6",
+        "name": "Logo images per app",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "F-S7",
+        "name": "Integration nudges",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      }
+    ],
+    "G": [
+      {
+        "id": "G1",
+        "name": "Browser card",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "G2",
+        "name": "Browser agent",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "G3",
+        "name": "Tab groups",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "G-S1",
+        "name": "\"Install for me\" (driving the install with SendInput, typing into chrome:// pages)",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "G-S2",
+        "name": "Chrome Web Store listing and its install path",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "G-S3",
+        "name": "Arc browser",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "G-S4",
+        "name": "Presence overlay in the page (edge glow, gliding cursor, speech bubble)",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "G-S5",
+        "name": "Welcome page on install",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "G-S6",
+        "name": "Per-turn analytics (`BrowserTurnUsage`)",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      },
+      {
+        "id": "G-S7",
+        "name": "\"Ask once\" setup offer and held jobs while Chrome is missing",
+        "status": "Pending integration/acceptance",
+        "owner": "Existing implementation verification or queued gap owner; do not rebuild blindly"
+      }
+    ]
+  },
+  "newCapabilities": [
+    {
+      "id": "M1",
+      "name": "Unified local meeting store",
+      "owner": "meeting-records",
+      "commit": "b65a156",
+      "state": "component review clear; parent integration pending"
+    },
+    {
+      "id": "M2",
+      "name": "Single local recording engine",
+      "owner": "recording-engine",
+      "state": "two lifecycle fixes in progress"
+    },
+    {
+      "id": "M3",
+      "name": "Recorded-file transcription via existing Whisper",
+      "owner": "recorded-transcription",
+      "commit": "5974eab",
+      "state": "review clear for trusted local files; integration pending"
+    },
+    {
+      "id": "F6",
+      "name": "Circleback read adapter",
+      "owner": "circleback-read",
+      "commit": "a0d5128",
+      "state": "module review clear; full-suite C5 failure investigated separately"
+    },
+    {
+      "id": "G4",
+      "name": "Owned browser workspace/profile foundation",
+      "owner": "owned-browser",
+      "commit": "a173ebb",
+      "state": "component review clear; native host pending"
+    }
+  ]
+}
