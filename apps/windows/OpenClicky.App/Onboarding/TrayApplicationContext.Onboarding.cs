@@ -15,6 +15,9 @@ internal sealed partial class TrayApplicationContext
     private const string ScreenSettingsUri = "ms-settings:privacy-graphicscaptureprogrammatic";
 
     private readonly OnboardingFlow _onboarding = new();
+    private readonly OnboardingProgressStore _tourProgress = new(Path.Combine(
+        Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "OpenClicky", "tour-progress.json"));
+    private TourNavigationWindow? _tourNavigation;
     /// <summary>The talk client used while <see cref="_demoTalk"/> is set; null means the canned pointing demo client.</summary>
     private ITalkClient? _demoTalkClient;
     private bool _onboardingWired;
@@ -29,7 +32,7 @@ internal sealed partial class TrayApplicationContext
     private void MaybeStartOnboarding()
     {
         if (_settings.FirstRunCompleted || _shell is not { IsActive: true }) return;
-        StartTour();
+        StartTour(resume: true);
     }
 
     void IShellHost.OnboardingAction(string action) => OnUi(() =>
@@ -37,7 +40,7 @@ internal sealed partial class TrayApplicationContext
         if (action != "start" && !_onboarding.Active) return; // a stale card
         switch (action)
         {
-            case "start": if (!_onboarding.Active) StartTour(); break;
+            case "start": if (!_onboarding.Active && _tourDemo is null) StartTour(); break;
             case "next": MoveTour(_onboarding.Next); break;
             case "back": MoveTour(_onboarding.Back); break;
             case "recheck": SettingsProbe.Refresh(); break;
@@ -50,11 +53,11 @@ internal sealed partial class TrayApplicationContext
         }
     });
 
-    private void StartTour()
+    private void StartTour(bool resume = false)
     {
         WireOnboarding();
         _tourDrew = false;
-        _onboarding.Start();
+        if (!resume || _tourProgress.Load() is not { } saved || !_onboarding.Resume(saved)) _onboarding.Start();
         PushTour();
     }
 
@@ -65,6 +68,7 @@ internal sealed partial class TrayApplicationContext
         else if (_tourDemo == "draw") _talk.CancelCurrentTurn();
         if (_tourDrew) _talk.ClearDrawing();
         StopMicTest();
+        SaveTourPosition(clear: openHome);
         _onboarding.End();
         CloseTourSandbox();
         _settings.FirstRunCompleted = true;
@@ -73,7 +77,38 @@ internal sealed partial class TrayApplicationContext
         if (openHome) _shell?.OpenNotch(NotchTab.Home);
     }
 
-    private void PushTour() => _shell?.SetOnboarding(_onboarding.View);
+    private void SaveTourPosition(bool clear = false)
+    {
+        try
+        {
+            if (clear) _tourProgress.Clear();
+            else if (_onboarding.Active) _tourProgress.Save(_onboarding.Step);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        { _shell?.AddToast("Tour progress could not be saved. Your settings are unchanged."); }
+    }
+
+    private void PushTour()
+    {
+        if (_onboarding.Active) SaveTourPosition();
+        _shell?.SetOnboarding(_onboarding.View);
+        _tourNavigation?.RefreshState();
+    }
+
+    /// <summary>Parent-owned tray/Settings launch seam. Null callbacks disable links; never starts capture.</summary>
+    private void ShowTourNavigation(Action? openOwnedBrowser = null, Action? openLocalMeetings = null)
+    {
+        if (_tourNavigation is { IsDisposed: false }) { _tourNavigation.Activate(); return; }
+        _tourNavigation = new TourNavigationWindow(_onboarding,
+            () => _tourProgress.Load().HasValue,
+            () => { if (!_onboarding.Active && _tourDemo is null) StartTour(resume: true); },
+            () => { if (_tourDemo is null && !_onboarding.Busy) { if (_onboarding.Active) EndTour(false); StartTour(); } },
+            () => MoveTour(_onboarding.Back), () => MoveTour(_onboarding.Next),
+            step => MoveTour(() => _onboarding.GoTo(step)),
+            () => { if (_onboarding.Active) EndTour(false); }, openOwnedBrowser, openLocalMeetings);
+        _tourNavigation.FormClosed += (_, _) => _tourNavigation = null;
+        _tourNavigation.Show();
+    }
 
     private void MoveTour(Func<bool> move)
     {
