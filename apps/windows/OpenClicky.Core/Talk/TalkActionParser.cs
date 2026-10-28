@@ -2,7 +2,7 @@ using System.Text;
 
 namespace OpenClicky.Core;
 
-public enum TalkActionKind { Open, Copy, Type, Model }
+public enum TalkActionKind { Open, Copy, Type, Model, Routine }
 
 public sealed record TalkAction(TalkActionKind Kind, string Value);
 
@@ -21,7 +21,7 @@ public static class TalkActionParser
     public const int MaxUrlLength = 1700;
 
     private static readonly (string Prefix, TalkActionKind Kind)[] Tags =
-        [("[OPEN:", TalkActionKind.Open), ("[COPY:", TalkActionKind.Copy), ("[TYPE:", TalkActionKind.Type), ("[MODEL:", TalkActionKind.Model)];
+        [("[OPEN:", TalkActionKind.Open), ("[COPY:", TalkActionKind.Copy), ("[TYPE:", TalkActionKind.Type), ("[MODEL:", TalkActionKind.Model), ("[ROUTINE:", TalkActionKind.Routine)];
 
     /// <summary>A model id as providers list them: lowercase letters, digits, '.', '-', '_' or '/', at most 80 characters.</summary>
     public static bool IsModelId(string value) =>
@@ -87,6 +87,7 @@ public static class TalkActionParser
     private static TalkAction? Validate(TalkActionKind kind, string value)
     {
         if (value.Length == 0) return null;
+        if (kind == TalkActionKind.Routine) return Work.RoutineToolIngress.IsValid(value) ? new(kind, value) : null;
         if (kind == TalkActionKind.Model) return IsModelId(value) ? new(kind, value) : null;
         // A TYPE of only control characters would type nothing but spaces.
         if (kind == TalkActionKind.Type && string.IsNullOrWhiteSpace(TalkActionText.SanitizeForTyping(value))) return null;

@@ -48,6 +48,11 @@ internal sealed partial class TrayApplicationContext
         {
             try
             {
+                if (action.Kind == TalkActionKind.Routine)
+                {
+                    TalkActionNotice(RoutineToolIngress.Dispatch(action.Value, RoutineStatus, OfferRoutineChange, DateTimeOffset.UtcNow, TimeZoneInfo.Local));
+                    continue;
+                }
                 if (action.Kind == TalkActionKind.Model) { SwitchTalkModel(action.Value); continue; }
                 // Checked per action, on the UI thread: a foreground run that is not paused may be typing too.
                 var taskRunning = ForegroundMayAct;
@@ -79,6 +84,7 @@ internal sealed partial class TrayApplicationContext
                 {
                     TalkActionKind.Open => "I couldn't open that page. ",
                     TalkActionKind.Copy => "I couldn't copy that. ",
+                    TalkActionKind.Routine => "I couldn't process that routine request. ",
                     _ => "I couldn't type that. ",
                 } + ex.Message);
             }

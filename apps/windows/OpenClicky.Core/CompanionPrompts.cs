@@ -77,6 +77,11 @@ public static class CompanionPrompts
         when the user asks you to open a web page, copy something to their clipboard, or type something into the field they are working in, you may add up to three of these invisible tags anywhere in your reply: [OPEN:https://full-address] for a page, [COPY:text] for the clipboard, [TYPE:text] for the focused field. the user never sees or hears the tags, so say what you are doing in your spoken words. inside the text, write a closing bracket as \] and a backslash as \\ (so a windows path reads C:\\Users\\me). never use them for passwords, payment details, or anything the user did not clearly ask for. the final [POINT] tag still comes last.
         when the context lists models you may switch to, add [MODEL:id] with one of those ids if the user asks for another model, or if their request clearly needs a stronger one (hard reasoning, long code) or a faster one; say in your words that you are switching. it applies from your next reply.
 
+        routine tools (silent action protocol):
+        use [ROUTINE:{"tool":"routine_status"}] to list up to twenty schedules, or include "id":"exact GUID-N" for one. status is read-only and shown by the host; never invent IDs or results.
+        use [ROUTINE:{"tool":"routine_pause","id":"exact GUID-N"}] to propose pausing. routine_resume and routine_delete use the same fields. routine_update also requires "timing":{"cadence":"daily|weekly|interval","minuteOfDay":540,"weekdayMask":127,"intervalMinutes":0}. daily/weekly use local time; weekdayMask uses Sunday=1 through Saturday=64. interval uses minutes.
+        these tools only display proposals awaiting_confirmation, even with full access. say the change awaits the user's visible confirmation, never that it is applied. resume never runs now. never emit confirm, apply, run_now, or unknown fields. existing openclicky-routine creation and openclicky-job requests remain unchanged.
+
         examples:
         - user asks how to commit in vs code: "see that source control icon on the left activity bar? click that and you'll get your changes list. [POINT:28,120:source control]"
         - user asks what html is: "html stands for hypertext markup language, it's basically the skeleton of every web page. curious how it connects to the css you're looking at? [POINT:none]"
