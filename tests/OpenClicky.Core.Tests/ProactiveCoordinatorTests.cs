@@ -108,6 +108,50 @@ public class ProactiveCoordinatorTests
         public string? SuggestionCard() => Sink.Cards.Keys.SingleOrDefault(k => k.StartsWith(ProactiveCards.SuggestionPrefix, StringComparison.Ordinal));
     }
 
+    [Theory]
+    [InlineData(3)]
+    [InlineData(5)]
+    public void QuietHoursDeferLatestSlotWithoutCatchupBurst(int cadence)
+    {
+        var h = new Harness(new() { Suggestions = true, SuggestionCadence = cadence });
+        h.Quiet.Reason = "Quiet hours";
+        h.Run(At(26, 9, 0), At(26, 16, 59));
+        Assert.Empty(h.Source.Calls);
+        Assert.Null(h.State.Suggestions.Day);
+        Assert.Equal("Quiet hours", h.C.SuppressionReason);
+        h.Quiet.Reason = null;
+        h.Tick(At(26, 17, 0));
+        h.Tick(At(26, 17, 0, 2.5));
+        h.Restart();
+        h.Run(At(26, 17, 1), At(26, 20, 1));
+        Assert.Single(h.Source.Calls);
+        Assert.Null(h.C.SuppressionReason);
+    }
+
+    [Fact]
+    public void NoProviderConsumesEntireDayWithFiveSlots()
+    {
+        var h = new Harness(new() { Suggestions = true, SuggestionCadence = 5 });
+        h.Source.Reply = () => Task.FromResult<string?>(null);
+        h.Run(At(26, 9, 0), At(26, 19, 59));
+        Assert.Single(h.Source.Calls);
+        Assert.Null(h.State.Suggestions.CompletedThroughMinute);
+    }
+
+    [Fact]
+    public void CompletionBelongsToStartingSlotNotLaterQuietResume()
+    {
+        var h = new Harness(new() { Suggestions = true, SuggestionCadence = 5 });
+        h.Tick(At(26, 10, 59, 59));
+        h.Quiet.Reason = "Quiet hours";
+        h.Tick(At(26, 11, 0));
+        h.Quiet.Reason = null;
+        h.Tick(At(26, 11, 1));
+        Assert.Equal(9 * 60, h.State.Suggestions.CompletedThroughMinute);
+        Assert.Equal(2, h.Source.Calls.Count);
+        h.Tick(At(26, 11, 1, 2.5));
+        Assert.Equal(11 * 60, h.State.Suggestions.CompletedThroughMinute);
+    }
     [Fact]
     public void AllOffShowsNothingAndCallsNothing()
     {

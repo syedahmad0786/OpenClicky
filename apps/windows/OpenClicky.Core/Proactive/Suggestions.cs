@@ -11,6 +11,8 @@ public sealed record Suggestion(string Id, string Title, string Description, str
 public sealed class SuggestionState
 {
     public string? Day { get; set; }
+    // Null with Day set means the entire day is consumed (legacy state or no provider).
+    public int? CompletedThroughMinute { get; set; }
     public int Failures { get; set; }
     public DateTimeOffset? NextAttempt { get; set; }
     public List<Suggestion> Pending { get; set; } = [];
@@ -104,19 +106,31 @@ public static class SuggestionSchedule
     public static readonly TimeSpan Lifetime = TimeSpan.FromHours(24), Timeout = TimeSpan.FromSeconds(60);
     private static readonly int[] BackoffMinutes = [5, 15, 60, 180];
 
-    /// <summary>Between 09:00 and 20:00 local, not yet run today, and past any failure back-off.</summary>
-    public static bool IsDue(SuggestionState s, DateTimeOffset localNow) =>
-        localNow.Hour >= FirstHour && localNow.Hour < LastHour && s.Day != MorningBrief.DayKey(localNow)
-        && (s.NextAttempt is null || s.NextAttempt <= localNow);
+    /// <summary>Latest local wall-clock slot only: no catch-up burst. An offset change cannot repeat a consumed slot.</summary>
+    public static bool IsDue(SuggestionState s, DateTimeOffset localNow, int cadence = 1)
+    {
+        if (localNow.Hour < FirstHour || localNow.Hour >= LastHour || s.NextAttempt > localNow) return false;
+        var day = MorningBrief.DayKey(localNow);
+        // A backwards date/time change must not replay older work.
+        if (string.CompareOrdinal(s.Day, day) > 0) return false;
+        return s.Day != day || (s.CompletedThroughMinute is { } minute && SlotMinute(localNow, cadence) > minute);
+    }
 
-    public static void Succeeded(SuggestionState s, DateTimeOffset localNow, IReadOnlyList<Suggestion> fresh)
+    private static int SlotMinute(DateTimeOffset now, int cadence) => cadence switch
+    {
+        3 => now.Hour >= 17 ? 17 * 60 : now.Hour >= 13 ? 13 * 60 : 9 * 60,
+        5 => Math.Min(17, 9 + Math.Max(0, (now.Hour - 9) / 2) * 2) * 60,
+        _ => 9 * 60
+    };
+
+    public static void Succeeded(SuggestionState s, DateTimeOffset localNow, IReadOnlyList<Suggestion> fresh, int cadence = 1)
     {
         s.Day = MorningBrief.DayKey(localNow);
+        s.CompletedThroughMinute = cadence is 3 or 5 ? SlotMinute(localNow, cadence) : null;
         s.Failures = 0;
         s.NextAttempt = null;
         s.Pending = [.. fresh];
     }
-
     /// <summary>Retry after 5, 15, 60, then every 180 minutes; a new day starts again at 5.</summary>
     public static void Failed(SuggestionState s, DateTimeOffset localNow)
     {

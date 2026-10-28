@@ -10,6 +10,8 @@ public sealed class ProactiveSettings
 {
     public bool MorningBrief { get; set; }
     public bool Suggestions { get; set; }
+    /// <summary>Daily generation slots: 1 (default), 3 or 5. Unknown values behave as 1.</summary>
+    public int SuggestionCadence { get; set; } = 1;
     public bool IntegrationNudges { get; set; }
     public bool MeetingCountdown { get; set; }
     public string? CalendarConnector { get; set; }
