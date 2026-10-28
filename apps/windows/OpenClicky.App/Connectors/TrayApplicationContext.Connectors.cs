@@ -32,6 +32,7 @@ internal sealed partial class TrayApplicationContext
         switch (action)
         {
             case "connector.add": AddConnector(arg); break;
+            case "connector.edit": ShowConnectorEditor(arg); break;
             case "connector.signIn": _ = SignInConnectorAsync(arg, firstSignIn: false); break;
             case "connector.label": LabelConnector(arg); break;
             case "connector.test": _ = VerifyConnectorAsync(arg, announce: true); break;
@@ -49,6 +50,8 @@ internal sealed partial class TrayApplicationContext
             {
                 App = string.IsNullOrEmpty(c.App) ? null : c.App,
                 Label = c.Label,
+                Revision = c.Revision,
+                CapabilityDescription = check?.CapabilityDescription,
                 Kind = c.Kind == ConnectorKind.Local ? ConnectorViewKind.Local : ConnectorViewKind.Remote,
                 Auth = c.Auth switch { ConnectorAuth.Browser => ConnectorViewAuth.Browser, ConnectorAuth.ApiKey => ConnectorViewAuth.ApiKey, _ => ConnectorViewAuth.None },
                 Since = c.CreatedAt.ToString("O", CultureInfo.InvariantCulture),
@@ -188,7 +191,7 @@ internal sealed partial class TrayApplicationContext
     {
         if (SignInBusy()) return;
         if (_connectors.List().FirstOrDefault(c => c.Key == key) is not { Auth: ConnectorAuth.Browser } info
-            || _connectors.Secret(info.Key) is not { } secret)
+            || _connectors.Secret(info) is not { } secret)
         {
             _shell?.AddToast("That connector no longer exists.");
             RequestShellPush();
@@ -283,7 +286,19 @@ internal sealed partial class TrayApplicationContext
             check = await Task.Run(async () =>
             {
                 using var connector = OpenConnector(info);
-                if (connector is not null) return await ConnectorVerifier.CheckAsync(connector, info.Auth, ConnectorCheckTimeout, _lifetime.Token).ConfigureAwait(false);
+                if (connector is not null)
+                {
+                    var result = await ConnectorVerifier.CheckAsync(connector, info.Auth, ConnectorCheckTimeout, _lifetime.Token).ConfigureAwait(false);
+                    if (result.Status == ConnectorStatus.Connected)
+                    {
+                        // Existing transports cache the verified list. Bound this read for any alternative implementation.
+                        using var limit = CancellationTokenSource.CreateLinkedTokenSource(_lifetime.Token);
+                        limit.CancelAfter(ConnectorCheckTimeout);
+                        var tools = await connector.ListToolsAsync(limit.Token).WaitAsync(limit.Token).ConfigureAwait(false);
+                        result = result with { CapabilityDescription = ConnectorCapabilities.Describe(tools.Select(t => t.Name)) };
+                    }
+                    return result;
+                }
                 return new ConnectorCheck(ConnectorStatus.NeedsSignIn, null,
                     info.Auth == ConnectorAuth.Browser ? "Sign in to use it." : "It needs its address and key again.");
             });
@@ -372,7 +387,7 @@ internal sealed partial class TrayApplicationContext
     /// <summary>Builds one registry connector (thread-safe; touches no UI state). Null when it has no secret or needs sign-in.</summary>
     private McpConnector? OpenConnector(ConnectorInfo info)
     {
-        if (_connectors.Secret(info.Key) is not { } secret) return null;
+        if (_connectors.Secret(info) is not { } secret) return null;
         if (info.Kind == ConnectorKind.Local) return new StdioMcpConnector(info.Key, info.DisplayName, secret) { Label = info.Label };
         if (info.Auth != ConnectorAuth.Browser) return new RemoteMcpConnector(info.Key, info.DisplayName, secret) { Label = info.Label };
         if (!info.SignedIn || secret.OAuth is not { } tokens) return null;
@@ -410,3 +425,7 @@ internal sealed partial class TrayApplicationContext
         if (_connectorRefresh.IsValueCreated) _connectorRefresh.Value.Dispose();
     }
 }
+
+
+
+

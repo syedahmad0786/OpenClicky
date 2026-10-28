@@ -18,6 +18,7 @@ public sealed record ConnectorInfo(string Key, string DisplayName, string Host, 
     public string? Label { get; init; }
     public ConnectorAuth Auth { get; init; } = ConnectorAuth.None;
     public bool SignedIn { get; init; }
+    public long Revision { get; init; }
 }
 
 /// <summary>
@@ -44,11 +45,11 @@ public sealed record McpOAuthTokens(
 public sealed record NewConnector(
     string DisplayName, ConnectorKind Kind, string Host, string? App, string? Label, ConnectorAuth Auth, ConnectorSecret Secret);
 
-public sealed class ConnectorRegistry
+public sealed partial class ConnectorRegistry
 {
     public const int MaxConnectors = 20;
     public const int MaxAccountsPerApp = 5;
-    private const string Columns = "key,display_name,host,created_at_utc,kind,app,label,auth,signed_in";
+    private const string Columns = "key,display_name,host,created_at_utc,kind,app,label,auth,signed_in,revision";
     private readonly string _databasePath;
     private readonly ISecretStore _secrets;
     private readonly object _sync = new();
@@ -116,7 +117,7 @@ public sealed class ConnectorRegistry
                 Kind = spec.Kind, App = spec.App, Label = label, Auth = spec.Auth,
             };
             using var insert = connection.CreateCommand();
-            insert.CommandText = "INSERT INTO connectors(" + Columns + ") VALUES($key,$name,$host,$at,$kind,$app,$label,$auth,0)";
+            insert.CommandText = "INSERT INTO connectors(" + Columns + ") VALUES($key,$name,$host,$at,$kind,$app,$label,$auth,0,0)";
             insert.Parameters.AddWithValue("$key", key);
             insert.Parameters.AddWithValue("$name", displayName);
             insert.Parameters.AddWithValue("$host", info.Host);
@@ -152,7 +153,7 @@ public sealed class ConnectorRegistry
 
     /// <summary>True when <paramref name="rows"/> still hold this very row: same key and same creation time (keys are reused after a remove).</summary>
     public static bool IsCurrent(IEnumerable<ConnectorInfo> rows, ConnectorInfo row) =>
-        rows.Any(r => r.Key == row.Key && r.CreatedAt == row.CreatedAt);
+        rows.Any(r => r.Key == row.Key && r.CreatedAt == row.CreatedAt && r.Revision == row.Revision);
 
     /// <summary>Renames the account label; null or blank clears it.</summary>
     public void SetLabel(string key, string? label)
@@ -215,6 +216,7 @@ public sealed class ConnectorRegistry
                 Label = reader.IsDBNull(6) ? null : reader.GetString(6),
                 Auth = Enum.TryParse<ConnectorAuth>(reader.GetString(7), true, out var auth) ? auth : ConnectorAuth.None,
                 SignedIn = reader.GetInt64(8) != 0,
+                Revision = reader.GetInt64(9),
             });
         return list;
     }
@@ -233,7 +235,7 @@ public sealed class ConnectorRegistry
         foreach (var (name, definition) in new (string, string)[]
         {
             ("kind", "TEXT NOT NULL DEFAULT 'remote'"), ("app", "TEXT"), ("label", "TEXT"),
-            ("auth", "TEXT NOT NULL DEFAULT 'none'"), ("signed_in", "INTEGER NOT NULL DEFAULT 0"),
+            ("auth", "TEXT NOT NULL DEFAULT 'none'"), ("signed_in", "INTEGER NOT NULL DEFAULT 0"), ("revision", "INTEGER NOT NULL DEFAULT 0"),
         })
         {
             if (have.Contains(name)) continue;
@@ -243,3 +245,4 @@ public sealed class ConnectorRegistry
         return connection;
     }
 }
+
