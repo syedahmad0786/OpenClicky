@@ -13,7 +13,8 @@ public interface IProactiveCardSink
 /// <summary>One tick's view of the app. <see cref="Now"/> is local time with its offset.</summary>
 public sealed record ProactiveInputs(ProactiveSettings Settings, DateTimeOffset Now, bool ShellActive, bool Busy, DateTimeOffset? LastUserActivity,
     string? DisplayName, NudgeApp? ForegroundApp, IReadOnlyList<ConnectorRef> Connectors, int JobsNeedYou, int JobsFinished,
-    IReadOnlyList<RoutineSlot> RoutinesToday, IReadOnlyList<string> RecentJobTitles, IReadOnlyList<string> RoutineTitles);
+    IReadOnlyList<RoutineSlot> RoutinesToday, IReadOnlyList<string> RecentJobTitles, IReadOnlyList<string> RoutineTitles,
+    bool OnboardingActive = false, bool SignInActive = false);
 
 public enum ProactiveActionKind { None, SubmitText, OpenUrl, OpenIntegrations }
 
@@ -54,10 +55,21 @@ public sealed class ProactiveCoordinator(IProactiveCardSink sink, IQuietSignal q
     private CancellationTokenSource? _generationCts;
     private DateTimeOffset _generationAt;
     private string? _quietLogged;
+    private int _generationCadence;
+    public string? SuppressionReason { get; private set; }
 
     public void Tick(ProactiveInputs inputs)
     {
         var (settings, now) = (inputs.Settings, inputs.Now);
+
+        // Admission precedes state writes and provider/calendar reads. No implicit sign-in or onboarding inference.
+        SuppressionReason = inputs.OnboardingActive ? "Onboarding" : inputs.SignInActive ? "Signing in" : null;
+        if (SuppressionReason is not null)
+        {
+            _nudge = null;
+            Reconcile();
+            return;
+        }
 
         // 1. Prune; forget a nudge the shell has hidden by now.
         var before = state.Suggestions.Pending.Count + state.DismissedMeetings.Count;
@@ -84,6 +96,7 @@ public sealed class ProactiveCoordinator(IProactiveCardSink sink, IQuietSignal q
         {
             if (reason != _quietLogged) log("proactive_quiet=" + reason);
             _quietLogged = reason;
+            SuppressionReason = reason;
             _nudge = null;
             Reconcile();
             return;
@@ -253,7 +266,7 @@ public sealed class ProactiveCoordinator(IProactiveCardSink sink, IQuietSignal q
             if (g.IsCompletedSuccessfully)
             {
                 if (g.Result is null) log("proactive_suggestions_no_provider");
-                SuggestionSchedule.Succeeded(s, now, SuggestionPrompt.Parse(g.Result, now, () => Guid.NewGuid().ToString("N")));
+                SuggestionSchedule.Succeeded(s, _generationAt, SuggestionPrompt.Parse(g.Result, now, () => Guid.NewGuid().ToString("N")), g.Result is null ? 1 : _generationCadence);
             }
             else
             {
@@ -263,12 +276,13 @@ public sealed class ProactiveCoordinator(IProactiveCardSink sink, IQuietSignal q
             Save();
         }
 
-        if (_generation is null && SuggestionSchedule.IsDue(s, now))
+        if (_generation is null && SuggestionSchedule.IsDue(s, now, inputs.Settings.SuggestionCadence))
         {
             var message = SuggestionPrompt.BuildUserMessage(now, inputs.RecentJobTitles, inputs.RoutineTitles,
                 inputs.Connectors.Select(c => c.Name).ToList(), s.Declined);
             _generationCts = new CancellationTokenSource(SuggestionSchedule.Timeout);
             _generationAt = now;
+            _generationCadence = inputs.Settings.SuggestionCadence;
             try { _generation = suggestions.CompleteAsync(SuggestionPrompt.SystemPrompt, message, _generationCts.Token); }
             catch (Exception ex) when (ex is not OutOfMemoryException)
             {

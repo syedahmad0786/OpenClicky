@@ -16,6 +16,7 @@ internal sealed partial class TrayApplicationContext
     private static readonly TimeSpan ProactiveWorkRefresh = TimeSpan.FromSeconds(60);
     private readonly System.Windows.Forms.Timer _proactiveTimer = new() { Interval = 2_500 };
     private ProactiveCoordinator? _proactive;
+    private TimeProvider _proactiveClock = TimeProvider.System;
     private long _proactiveActivityTick; // Environment.TickCount64 of the last physical input; 0 = none yet
     private long _proactiveWorkTick; // 0 = never read
     private WorkSummary _proactiveWork = WorkSummary.Empty;
@@ -40,9 +41,11 @@ internal sealed partial class TrayApplicationContext
     private ProactiveInputs BuildProactiveInputs()
     {
         var settings = _settings.Proactive ?? new();
-        var now = DateTimeOffset.Now;
+        var now = _proactiveClock.GetLocalNow();
         var shellActive = _shell is { IsActive: true };
-        if (shellActive && settings.AnyOn) RefreshProactiveWork(now);
+        var onboarding = _onboarding.Active;
+        var signingIn = _accountBusy || _connectorSigningIn is not null;
+        if (shellActive && settings.AnyOn && !onboarding && !signingIn) RefreshProactiveWork(now);
         var activity = Volatile.Read(ref _proactiveActivityTick);
         DateTimeOffset? lastActivity = activity == 0 ? null : now - TimeSpan.FromMilliseconds(Environment.TickCount64 - activity);
         // As E's routines and announcements: a run in the foreground (a native task, or a job on the screen) counts as busy;
@@ -51,8 +54,8 @@ internal sealed partial class TrayApplicationContext
             || _submissionCts is not null || _talk.Walkthrough.View.Active;
         var work = _proactiveWork;
         return new(settings, now, shellActive, busy, lastActivity, _settings.DisplayName,
-            settings.IntegrationNudges ? ForegroundNudgeApp() : null, _proactiveConnectors, work.JobsNeedYou, work.JobsFinished,
-            work.RoutinesToday, work.RecentJobTitles, work.RoutineTitles);
+            settings.IntegrationNudges && !onboarding && !signingIn ? ForegroundNudgeApp() : null, _proactiveConnectors, work.JobsNeedYou, work.JobsFinished,
+            work.RoutinesToday, work.RecentJobTitles, work.RoutineTitles, onboarding, signingIn);
     }
 
     // SQLite reads at most once a minute; a failed read keeps the last good lists and waits for the next minute.
