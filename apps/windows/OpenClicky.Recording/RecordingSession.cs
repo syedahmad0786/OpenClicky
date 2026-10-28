@@ -1,43 +1,165 @@
 using System.Diagnostics;
 using System.Text;
+
 namespace OpenClicky.Recording;
-public sealed class RecordingSession:IAsyncDisposable
+
+/// <summary>
+/// Cancellation wins until the locked terminal/publication commit begins. After that commit,
+/// cancel/stop/dispose do not change the result or delete published media. Limits bound final
+/// artifacts, not transient disk use. Recovery is unsupported: orphan partials must never be
+/// auto-published or used to restart capture; caller may explicitly inspect/delete them offline.
+/// </summary>
+public sealed class RecordingSession : IAsyncDisposable
 {
- readonly Process _process;readonly string _partial;readonly RecordingRequest _request; readonly object _gate=new();readonly StringBuilder _diagnostic=new();readonly CancellationTokenRegistration _registration;
- int _cancel;int _limit;readonly Task _drain;
- public Task<RecordingResult> Completion{get;}
- internal RecordingSession(Process process,string partial,RecordingRequest request,CancellationToken token)
- {
-  _process=process;_partial=partial;_request=request;_drain=DrainAsync();
-  Completion=ObserveAsync();_registration=token.Register(()=>{Interlocked.Exchange(ref _cancel,1);Kill();});
- }
- async Task DrainAsync()
- {
-  var buffer=new char[1024];int count;while((count=await _process.StandardError.ReadAsync(buffer))>0)lock(_gate){var remaining=8192-_diagnostic.Length;if(remaining>0)_diagnostic.Append(buffer,0,Math.Min(count,remaining));}
- }
- void Kill(){try{if(!_process.HasExited)_process.Kill(true);}catch(InvalidOperationException){} }
- async Task<RecordingResult> ObserveAsync()
- {
-  var deadline=Stopwatch.StartNew();
-  while(!_process.HasExited)
-  {
-   if(deadline.Elapsed>_request.MaxDuration+TimeSpan.FromSeconds(10)){Interlocked.Exchange(ref _limit,1);Kill();}
-   try{if(File.Exists(_partial)&&new FileInfo(_partial).Length>_request.MaxBytes){Interlocked.Exchange(ref _limit,1);Kill();}}catch(IOException){}
-   await Task.WhenAny(_process.WaitForExitAsync(),Task.Delay(100));
-  }
-  await _process.WaitForExitAsync();await _drain;
-  var status=Volatile.Read(ref _cancel)!=0?RecordingStatus.Cancelled:Volatile.Read(ref _limit)!=0?RecordingStatus.LimitExceeded:_process.ExitCode==0?RecordingStatus.Completed:RecordingStatus.Failed;
-  string? media=null;
-  if(status==RecordingStatus.Completed&&File.Exists(_partial)&&new FileInfo(_partial).Length>0&&new FileInfo(_partial).Length<=_request.MaxBytes){media=_partial.Replace(".partial.mp4",".mp4",StringComparison.Ordinal);File.Move(_partial,media);}
-  else{if(status==RecordingStatus.Completed)status=RecordingStatus.Failed;File.Delete(_partial);}
-  string diagnostic;lock(_gate)diagnostic=_diagnostic.ToString();return new(status,_process.ExitCode,media,_request,diagnostic);
- }
- public async Task StopAsync()
- {
-  if(Completion.IsCompleted){await Completion;return;}
-  try{await _process.StandardInput.WriteLineAsync("q");await _process.StandardInput.FlushAsync();}catch(IOException){}catch(InvalidOperationException){}
-  if(await Task.WhenAny(Completion,Task.Delay(TimeSpan.FromSeconds(5)))!=Completion){Interlocked.Exchange(ref _limit,1);Kill();}await Completion;
- }
- public async Task CancelAsync(){Interlocked.Exchange(ref _cancel,1);Kill();await Completion;}
- public async ValueTask DisposeAsync(){if(!Completion.IsCompleted)await CancelAsync();_registration.Dispose();_process.Dispose();}
+    private readonly IEncoderProcess _process;
+    private readonly IRecordingFiles _files;
+    private readonly string _partial, _final;
+    private readonly RecordingRequest _request;
+    private readonly TimeSpan _timeout;
+    private readonly object _gate = new();
+    private readonly StringBuilder _diagnostic = new();
+    private readonly CancellationTokenRegistration _registration;
+    private readonly TaskCompletionSource _cancelSignal = new(TaskCreationOptions.RunContinuationsAsynchronously);
+    private bool _cancel, _terminal;
+    private Task? _stop, _dispose;
+    public Task<RecordingResult> Completion { get; }
+
+    internal RecordingSession(IEncoderProcess process, string partial, string final,
+        RecordingRequest request, CancellationToken token, IRecordingFiles files, TimeSpan timeout)
+    {
+        _process = process; _partial = partial; _final = final;
+        _request = request; _files = files; _timeout = timeout;
+        _registration = token.Register(RequestCancel);
+        Completion = ObserveAsync();
+    }
+
+    private void Note(string text)
+    {
+        lock (_gate)
+            if (_diagnostic.Length < 8192)
+                _diagnostic.Append(text.AsSpan(0, Math.Min(text.Length, 8192 - _diagnostic.Length)));
+    }
+
+    private void RequestCancel()
+    {
+        lock (_gate)
+        {
+            if (_terminal) return;
+            _cancel = true;
+            _cancelSignal.TrySetResult();
+        }
+    }
+
+    private async Task KillAsync()
+    {
+        try { await Task.Run(_process.Kill).WaitAsync(_timeout); }
+        catch (Exception ex) { Note(" Kill failed: " + ex.Message); }
+    }
+
+    private async Task<bool> Bounded(Task task, string operation)
+    {
+        try { await task.WaitAsync(_timeout); return true; }
+        catch (Exception ex)
+        {
+            Note(" " + operation + " failed: " + ex.Message);
+            // Observe faults of operations that may outlive their timeout.
+            _ = task.ContinueWith(t => _ = t.Exception, TaskContinuationOptions.OnlyOnFaulted);
+            return false;
+        }
+    }
+
+    private async Task<RecordingResult> ObserveAsync()
+    {
+        var status = RecordingStatus.Failed;
+        var exitCode = -1;
+        string? media = null;
+        Task? exit = null;
+        Task<string>? drain = null;
+        var reaped = false;
+        try
+        {
+            exit = _process.Exit; // Exactly one waiter for the entire session.
+            drain = _process.ReadErrorAsync();
+            var clock = Stopwatch.StartNew();
+            while (!exit.IsCompleted)
+            {
+                if (_cancelSignal.Task.IsCompleted) break;
+                if (clock.Elapsed > _request.MaxDuration + TimeSpan.FromSeconds(10)
+                    || _files.Length(_partial) > _request.MaxBytes)
+                {
+                    status = RecordingStatus.LimitExceeded;
+                    break;
+                }
+                await Task.WhenAny(exit, _cancelSignal.Task, Task.Delay(50));
+            }
+            if (!exit.IsCompleted) await KillAsync();
+            reaped = await Bounded(exit, "reap");
+            if (reaped) exitCode = _process.ExitCode;
+            if (await Bounded(drain, "stderr drain")) Note(await drain);
+            lock (_gate)
+            {
+                // This lock is the terminal/publication linearization point.
+                if (_cancel) status = RecordingStatus.Cancelled;
+                else if (status != RecordingStatus.LimitExceeded)
+                    status = reaped && exitCode == 0 ? RecordingStatus.Completed : RecordingStatus.Failed;
+                _terminal = true;
+                if (status == RecordingStatus.Completed)
+                {
+                    var length = _files.Length(_partial);
+                    if (length > _request.MaxBytes) status = RecordingStatus.LimitExceeded;
+                    else if (length <= 0) status = RecordingStatus.Failed;
+                    else { _files.Publish(_partial, _final); media = _final; }
+                }
+            }
+        }
+        catch (Exception ex) { status = RecordingStatus.Failed; Note(" Session failure: " + ex.Message); }
+        finally
+        {
+            lock (_gate) _terminal = true;
+            if (!reaped)
+            {
+                await KillAsync();
+                if (exit != null) await Bounded(exit, "cleanup reap");
+            }
+            if (media == null)
+            {
+                try { _files.Delete(_partial); }
+                catch (Exception ex) { Note(" Partial deletion failed; manual recovery required: " + ex.Message); }
+            }
+            try { _process.Dispose(); }
+            catch (Exception ex) { Note(" Process disposal failed: " + ex.Message); }
+        }
+        lock (_gate) return new(status, exitCode, media, _request, _diagnostic.ToString());
+    }
+
+    public Task StopAsync()
+    {
+        lock (_gate) return _stop ??= StopCoreAsync();
+    }
+
+    private async Task StopCoreAsync()
+    {
+        if (Completion.IsCompleted) { await Completion; return; }
+        Task stop;
+        try { stop = _process.StopAsync(); }
+        catch (Exception ex) { Note(" stdin failed: " + ex.Message); stop = Task.CompletedTask; }
+        if (!await Bounded(stop, "stdin")) { RequestCancel(); await KillAsync(); }
+        if (!await Bounded(Completion, "stop")) RequestCancel();
+        await Completion;
+    }
+
+    public async Task CancelAsync() { RequestCancel(); await Completion; }
+
+    public ValueTask DisposeAsync()
+    {
+        lock (_gate) return new(_dispose ??= DisposeCoreAsync());
+    }
+
+    private async Task DisposeCoreAsync()
+    {
+        await CancelAsync();
+        _registration.Dispose();
+    }
 }
+
+
