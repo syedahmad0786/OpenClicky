@@ -1,0 +1,7 @@
+  Determining projects to restore...
+  Restored D:\OpenClicky\.codex-build\aside-d-dictation-mvp-20261028\tests\OpenClicky.Core.Tests\OpenClicky.Core.Tests.csproj (in 334 ms).
+  Restored D:\OpenClicky\.codex-build\aside-d-dictation-mvp-20261028\apps\windows\OpenClicky.Core\OpenClicky.Core.csproj (in 334 ms).
+  Restored D:\OpenClicky\.codex-build\aside-d-dictation-mvp-20261028\apps\windows\OpenClicky.Providers\OpenClicky.Providers.csproj (in 334 ms).
+  OpenClicky.Core -> D:\OpenClicky\.codex-build\aside-d-dictation-mvp-20261028\apps\windows\OpenClicky.Core\bin\Release\net8.0\OpenClicky.Core.dll
+  OpenClicky.Providers -> D:\OpenClicky\.codex-build\aside-d-dictation-mvp-20261028\apps\windows\OpenClicky.Providers\bin\Release\net8.0\OpenClicky.Providers.dll
+D:\OpenClicky\.codex-build\aside-d-dictation-mvp-20261028\tests\OpenClicky.Core.Tests\DictationArchiveTests.cs(7,13): error CS0246: The type or namespace name 'DictationTranscriptArchive' could not be found (are you missing a using directive or an assembly reference?) [D:\OpenClicky\.codex-build\aside-d-dictation-mvp-20261028\tests\OpenClicky.Core.Tests\OpenClicky.Core.Tests.csproj]

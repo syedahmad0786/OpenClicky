@@ -46,6 +46,9 @@ internal sealed partial class TrayApplicationContext
         public bool ShellUi { get; } = shellUi;
         /// <summary>The last phrase delivered (inserted or copied): the seam for a phrase whose field context cannot be read.</summary>
         public volatile string? LastDelivered;
+        public DictationSessionVocabulary Vocabulary { get; init; } = DictationSessionVocabulary.Create([], null, []);
+        public DictationTranscriptArchive? Archive { get; init; }
+        public DictationArchiveSession? ArchiveSession { get; init; }
     }
 
     /// <summary>A dictate hold still inside its tap window: recording silently, nothing shown yet.</summary>
@@ -97,7 +100,14 @@ internal sealed partial class TrayApplicationContext
         _dictationTarget = target;
         _dictationActive = true;
         _dictationHandsFree = handsFree;
-        _dictationSession = new DictationRun(handsFree, _shell is { IsActive: true });
+        _dictationSession = new DictationRun(handsFree, _shell is { IsActive: true })
+        {
+            Vocabulary = DictationSessionVocabulary.Create(_settings.DictionaryWords ?? [], _nextDictationName, _nextDictationTerms),
+            Archive = _dictationArchive,
+            ArchiveSession = BeginArchiveSession()
+        };
+        _nextDictationName = null;
+        _nextDictationTerms = [];
         StopDictationWatch();
         _dictationClipboard = "";
         _dictationClipboardNoticed = _dictationClipboardUnconfirmed = false;
@@ -160,7 +170,7 @@ internal sealed partial class TrayApplicationContext
     {
         var run = _dictationSession;
         var target = _dictationTarget;
-        var echo = WhisperPrompt.IsEcho(text, WhisperPrompt.FromDictionary(_settings.DictionaryWords ?? []));
+        var echo = WhisperPrompt.IsEcho(text, CurrentDictationPrompt());
         Log($"dictation_result chars={text.Length} empty={string.IsNullOrWhiteSpace(text)} echo={echo}");
         if (string.IsNullOrWhiteSpace(text) || echo) return true;
         if (run is not { HandsFree: true })
@@ -193,7 +203,11 @@ internal sealed partial class TrayApplicationContext
         var delivery = await DictationFlow.DeliverAsync(text, field, tidy ? CreateDictationCleaner() : null,
             new(tidy, _settings.DictionaryWords ?? [], FallbackBefore: run?.LastDelivered),
             words => copied = CopyDictationToClipboard(run, words), token).ConfigureAwait(false);
-        if (run is not null && delivery.Kind != DictationDeliveryKind.Nothing) run.LastDelivered = delivery.Text;
+        if (run is not null && delivery.Kind != DictationDeliveryKind.Nothing)
+        {
+            run.LastDelivered = delivery.Text;
+            SaveArchivedDictation(run, delivery.Text, token);
+        }
         Log($"dictation_delivery kind={delivery.Kind} verified={delivery.Insert?.Verified} sent={delivery.Insert?.InputSent} keys_up={keysUp} field={field is not null} copied={copied}");
         OnUi(() => ShowDictationDelivery(run, target, delivery, copied));
     }
