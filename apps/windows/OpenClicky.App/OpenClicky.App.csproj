@@ -20,6 +20,8 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\OpenClicky.Core\OpenClicky.Core.csproj" />
+    <ProjectReference Include="..\OpenClicky.Recording\OpenClicky.Recording.csproj" />
+    <ProjectReference Include="..\OpenClicky.MeetingAudio\OpenClicky.MeetingAudio.csproj" />
     <ProjectReference Include="..\OpenClicky.Capture\OpenClicky.Capture.csproj" />
     <ProjectReference Include="..\OpenClicky.Input\OpenClicky.Input.csproj" />
     <ProjectReference Include="..\OpenClicky.Overlay\OpenClicky.Overlay.csproj" />
@@ -41,3 +43,4 @@
     <Compile Include="..\OpenClicky.Sandbox\SandboxForm.cs" Link="SandboxForm.cs" />
   </ItemGroup>
 </Project>
+
