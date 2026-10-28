@@ -412,6 +412,11 @@ internal sealed partial class TrayApplicationContext
 
     private void DiscardRoutineRequest(string? requestId)
     {
+        if (requestId is not null && _routineChanges.Remove(requestId))
+        {
+            _shell?.RemoveCard(RoutineRequests.CardId(requestId));
+            return;
+        }
         if (requestId is null || _routineRequests.RemoveAll(r => r.Id == requestId) == 0) return;
         _shell?.RemoveCard(RoutineRequests.CardId(requestId));
     }
@@ -420,6 +425,7 @@ internal sealed partial class TrayApplicationContext
     /// Not now drops the request. Returns false: the card goes either way. Request text is untrusted and never logged.</summary>
     private bool RoutineConfirmAction(string requestId, string actionId)
     {
+        if (_routineChanges.ContainsKey(requestId)) return ConfirmRoutineChange(requestId, actionId);
         var index = _routineRequests.FindIndex(r => r.Id == requestId);
         if (index < 0) { _shell?.AddToast("That schedule request is gone."); return false; }
         var (_, request, jobId) = _routineRequests[index];
