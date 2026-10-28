@@ -14,6 +14,9 @@ using System.IO;
 using System.Net.Http;
 using System.Reflection;
 
+if (args.Contains("--owned-browser-e2e-check")) return OwnedBrowserEndToEndCheck.Run();
+if (args.Contains("--meeting-workspace-check")) return await OpenClicky.App.SecretStore.Smoke.MeetingWorkspaceCheck.RunAsync();
+if (args.Contains("--meeting-construction-check")) return OwnedBrowserEndToEndCheck.RunMeetingConstruction();
 if (args.Contains("--owned-browser-check")) return OwnedBrowserWindowCheck.Run();
 if (args.Contains("--recorded-transcription-check")) return await RecordedTranscriptionCheck.RunAsync();
 if (args.Length == 3 && args[0] == "--openwork-live-gate") return OpenWorkGateCheck.Run(Path.GetFullPath(args[1]), Path.GetFullPath(args[2]));
