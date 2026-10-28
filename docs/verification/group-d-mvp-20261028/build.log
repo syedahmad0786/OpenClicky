@@ -1,0 +1,35 @@
+  Determining projects to restore...
+  Restored D:\OpenClicky\.codex-build\aside-d-dictation-mvp-20261028\apps\windows\OpenClicky.Sandbox\OpenClicky.Sandbox.csproj (in 328 ms).
+  Restored D:\OpenClicky\.codex-build\aside-d-dictation-mvp-20261028\apps\windows\OpenClicky.Agent\OpenClicky.Agent.csproj (in 376 ms).
+  Restored D:\OpenClicky\.codex-build\aside-d-dictation-mvp-20261028\apps\windows\OpenClicky.Overlay.Smoke\OpenClicky.Overlay.Smoke.csproj (in 376 ms).
+  Restored D:\OpenClicky\.codex-build\aside-d-dictation-mvp-20261028\apps\windows\OpenClicky.Overlay\OpenClicky.Overlay.csproj (in 376 ms).
+  Restored D:\OpenClicky\.codex-build\aside-d-dictation-mvp-20261028\apps\windows\OpenClicky.Capture\OpenClicky.Capture.csproj (in 390 ms).
+  Restored D:\OpenClicky\.codex-build\aside-d-dictation-mvp-20261028\apps\windows\OpenClicky.Capture.Smoke\OpenClicky.Capture.Smoke.csproj (in 437 ms).
+  Restored D:\OpenClicky\.codex-build\aside-d-dictation-mvp-20261028\apps\windows\OpenClicky.Agent.Smoke\OpenClicky.Agent.Smoke.csproj (in 437 ms).
+  Restored D:\OpenClicky\.codex-build\aside-d-dictation-mvp-20261028\apps\windows\OpenClicky.Input\OpenClicky.Input.csproj (in 442 ms).
+  Restored D:\OpenClicky\.codex-build\aside-d-dictation-mvp-20261028\tests\OpenClicky.Input.Tests\OpenClicky.Input.Tests.csproj (in 452 ms).
+  Restored D:\OpenClicky\.codex-build\aside-d-dictation-mvp-20261028\apps\windows\OpenClicky.Surface.Smoke\OpenClicky.Surface.Smoke.csproj (in 480 ms).
+  Restored D:\OpenClicky\.codex-build\aside-d-dictation-mvp-20261028\apps\windows\OpenClicky.App\OpenClicky.App.csproj (in 480 ms).
+  Restored D:\OpenClicky\.codex-build\aside-d-dictation-mvp-20261028\apps\windows\OpenClicky.App.SecretStore.Smoke\OpenClicky.App.SecretStore.Smoke.csproj (in 480 ms).
+  3 of 15 projects are up-to-date for restore.
+  OpenClicky.Core -> D:\OpenClicky\.codex-build\aside-d-dictation-mvp-20261028\apps\windows\OpenClicky.Core\bin\Release\net8.0\OpenClicky.Core.dll
+  OpenClicky.Sandbox -> D:\OpenClicky\.codex-build\aside-d-dictation-mvp-20261028\apps\windows\OpenClicky.Sandbox\bin\Release\net8.0-windows\OpenClicky.Sandbox.dll
+  OpenClicky.Capture -> D:\OpenClicky\.codex-build\aside-d-dictation-mvp-20261028\apps\windows\OpenClicky.Capture\bin\Release\net8.0-windows10.0.19041.0\OpenClicky.Capture.dll
+  OpenClicky.Providers -> D:\OpenClicky\.codex-build\aside-d-dictation-mvp-20261028\apps\windows\OpenClicky.Providers\bin\Release\net8.0\OpenClicky.Providers.dll
+  OpenClicky.Input -> D:\OpenClicky\.codex-build\aside-d-dictation-mvp-20261028\apps\windows\OpenClicky.Input\bin\Release\net8.0-windows\OpenClicky.Input.dll
+  OpenClicky.Agent -> D:\OpenClicky\.codex-build\aside-d-dictation-mvp-20261028\apps\windows\OpenClicky.Agent\bin\Release\net8.0-windows\OpenClicky.Agent.dll
+  OpenClicky.Overlay -> D:\OpenClicky\.codex-build\aside-d-dictation-mvp-20261028\apps\windows\OpenClicky.Overlay\bin\Release\net8.0-windows\OpenClicky.Overlay.dll
+  OpenClicky.Core.Tests -> D:\OpenClicky\.codex-build\aside-d-dictation-mvp-20261028\tests\OpenClicky.Core.Tests\bin\Release\net8.0\OpenClicky.Core.Tests.dll
+  OpenClicky.Capture.Smoke -> D:\OpenClicky\.codex-build\aside-d-dictation-mvp-20261028\apps\windows\OpenClicky.Capture.Smoke\bin\Release\net8.0-windows10.0.19041.0\OpenClicky.Capture.Smoke.dll
+  OpenClicky.Input.Tests -> D:\OpenClicky\.codex-build\aside-d-dictation-mvp-20261028\tests\OpenClicky.Input.Tests\bin\Release\net8.0-windows\OpenClicky.Input.Tests.dll
+  OpenClicky.Agent.Smoke -> D:\OpenClicky\.codex-build\aside-d-dictation-mvp-20261028\apps\windows\OpenClicky.Agent.Smoke\bin\Release\net8.0-windows\OpenClicky.Agent.Smoke.dll
+  OpenClicky.Overlay.Smoke -> D:\OpenClicky\.codex-build\aside-d-dictation-mvp-20261028\apps\windows\OpenClicky.Overlay.Smoke\bin\Release\net8.0-windows\OpenClicky.Overlay.Smoke.dll
+  OpenClicky.App -> D:\OpenClicky\.codex-build\aside-d-dictation-mvp-20261028\apps\windows\OpenClicky.App\bin\x64\Release\net8.0-windows10.0.19041.0\OpenClicky.App.dll
+  OpenClicky.Surface.Smoke -> D:\OpenClicky\.codex-build\aside-d-dictation-mvp-20261028\apps\windows\OpenClicky.Surface.Smoke\bin\Release\net8.0-windows10.0.19041.0\OpenClicky.Surface.Smoke.dll
+  OpenClicky.App.SecretStore.Smoke -> D:\OpenClicky\.codex-build\aside-d-dictation-mvp-20261028\apps\windows\OpenClicky.App.SecretStore.Smoke\bin\Release\net8.0-windows10.0.19041.0\OpenClicky.App.SecretStore.Smoke.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:11.20
