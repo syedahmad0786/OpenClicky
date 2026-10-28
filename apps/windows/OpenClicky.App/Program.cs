@@ -26,11 +26,19 @@ internal static class Program
         {
             using var isolatedMutex = new Mutex(true, @"Local\OpenClicky.UnifiedMvp", out var isolatedNew);
             if (!isolatedNew) { Environment.ExitCode = 2; return; }
+            var receipt = new UnifiedMvpLifetimeReceipt(); receipt.Record("starting");
             ApplicationConfiguration.Initialize();
             Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
-            Application.ThreadException += (_, e) => LogUnhandled("unified-ui", e.Exception);
-            try { using var isolated = new UnifiedMvpApplicationContext(); Application.Run(isolated); }
-            catch (Exception e) { LogUnhandled("unified-start", e); Environment.ExitCode = 1; }
+            Application.ThreadException += (_, e) => { LogUnhandled("unified-ui", e.Exception); receipt.Record("ui-exception"); };
+            AppDomain.CurrentDomain.UnhandledException += (_, _) => receipt.Record("unhandled-exception");
+            try
+            {
+                using var isolated = new UnifiedMvpApplicationContext(observeLifetime: receipt.Record);
+                receipt.Record("message-loop-starting"); Application.Run(isolated);
+                receipt.Record(isolated.ShutdownCompleted ? "exited" : "unconfirmed-loop-exit");
+                if (!isolated.ShutdownCompleted) Environment.ExitCode = 1;
+            }
+            catch (Exception e) { LogUnhandled("unified-start", e); receipt.Record("startup-or-loop-failed"); Environment.ExitCode = 1; }
             finally { isolatedMutex.ReleaseMutex(); }
             return;
         }

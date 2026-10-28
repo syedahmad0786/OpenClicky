@@ -11,7 +11,7 @@ internal sealed class OwnedBrowserChromeBridge : IDisposable
     private readonly string nonce = Convert.ToHexString(RandomNumberGenerator.GetBytes(32));
     private readonly Func<OwnedBrowserCommand, Task> dispatch;
     private readonly SemaphoreSlim ordering = new(1, 1);
-    private bool disposed;
+    private bool disposed, zoomResetQueued;
     internal OwnedBrowserChromeBridge(Func<OwnedBrowserCommand, Task> dispatch) => this.dispatch = dispatch;
     internal async Task InitializeAsync(string dist, string profile)
     {
@@ -25,6 +25,12 @@ internal sealed class OwnedBrowserChromeBridge : IDisposable
         core.Settings.AreDevToolsEnabled = false;
         core.Settings.AreDefaultContextMenusEnabled = false;
         core.Settings.AreDefaultScriptDialogsEnabled = false;
+        // This is application chrome with a fixed logical-height contract, not a web page.
+        // Untrusted content WebViews retain their independent zoom behavior.
+        core.Settings.IsZoomControlEnabled = false;
+        core.Settings.IsPinchZoomEnabled = false;
+        View.ZoomFactorChanged += ResetTrustedZoom;
+        View.ZoomFactor = 1;
         core.SetVirtualHostNameToFolderMapping(OwnedBrowserWindowContracts.Host, Path.GetFullPath(dist), CoreWebView2HostResourceAccessKind.DenyCors);
         core.NavigationStarting += (_, e) => e.Cancel = e.Uri != OwnedBrowserWindowContracts.Entry;
         core.FrameNavigationStarting += (_, e) => e.Cancel = true;
@@ -56,5 +62,21 @@ internal sealed class OwnedBrowserChromeBridge : IDisposable
     internal void Error(string? requestId, string code, string message) => Post(new { version = 1, kind = "error", requestId, code, message });
     private void Post(object value) { if (!disposed && View.CoreWebView2?.Source == OwnedBrowserWindowContracts.Entry) View.CoreWebView2.PostWebMessageAsJson(JsonSerializer.Serialize(value, OwnedBrowserWindowContracts.JsonOptions)); }
     internal Task FocusAddressAsync() => !disposed && View.CoreWebView2 != null ? View.CoreWebView2.ExecuteScriptAsync("document.querySelector('input[type=url],input[aria-label=\"Address\"],input')?.focus(); document.querySelector('input[type=url],input[aria-label=\"Address\"],input')?.select();") : Task.CompletedTask;
-    public void Dispose() { if (disposed) return; disposed = true; if (View.CoreWebView2 != null) View.CoreWebView2.WebMessageReceived -= Receive; View.Dispose(); }
+    private void ResetTrustedZoom(object? sender, EventArgs e)
+    {
+        if (disposed || View.IsDisposed || !View.IsHandleCreated || zoomResetQueued) return;
+        zoomResetQueued = true;
+        try
+        {
+            // Normalize user/navigation notifications after their renderer callback.
+            // Direct host assignments do not raise this event and must remain at one.
+            View.BeginInvoke(() =>
+            {
+                zoomResetQueued = false;
+                if (!disposed && !View.IsDisposed && Math.Abs(View.ZoomFactor - 1) > .0001) View.ZoomFactor = 1;
+            });
+        }
+        catch (InvalidOperationException) { zoomResetQueued = false; }
+    }
+    public void Dispose() { if (disposed) return; disposed = true; View.ZoomFactorChanged -= ResetTrustedZoom; if (View.CoreWebView2 != null) View.CoreWebView2.WebMessageReceived -= Receive; View.Dispose(); }
 }

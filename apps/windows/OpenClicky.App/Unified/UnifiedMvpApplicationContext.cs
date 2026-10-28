@@ -1,4 +1,5 @@
 using System.Text.Json;
+using OpenClicky.App.Meetings;
 namespace OpenClicky.App;
 
 internal sealed class UnifiedTrayStatus : IDisposable
@@ -39,10 +40,14 @@ internal sealed class UnifiedMvpApplicationContext : ApplicationContext
     private readonly OpenClicky.Core.Onboarding.OnboardingFlow flow = new();
     private readonly OpenClicky.Core.Onboarding.OnboardingProgressStore progress;
     private bool exiting;
-    internal UnifiedMvpApplicationContext()
+    private readonly Action<string>? observeLifetime;
+    internal bool ShutdownCompleted { get; private set; }
+    internal UnifiedMvpApplicationContext(string? profileRoot = null, string? frontendDirectory = null,
+        Action<string>? observeLifetime = null, Func<MeetingSources>? sourceEnumeration = null)
     {
-        var root = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "OpenClicky-Unified-MVP");
-        services = new(root, Path.Combine(AppContext.BaseDirectory, "companion-workspace"), runtime);
+        this.observeLifetime = observeLifetime;
+        var root = profileRoot ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "OpenClicky-Unified-MVP");
+        services = new(root, frontendDirectory ?? Path.Combine(AppContext.BaseDirectory, "companion-workspace"), runtime, sourceEnumeration);
         progress = new(Path.Combine(root, "tour-progress.json"));
         var menu = new ContextMenuStrip(); menu.Items.Add("Isolated local MVP profile", null, (_, _) => Report(root));
         menu.Items.Add("Quit", null, (_, _) => ExitThread());
@@ -51,7 +56,9 @@ internal sealed class UnifiedMvpApplicationContext : ApplicationContext
         // Called only by explicitly launched CLI, never the smoke path.
         services.ShowBrowser(); services.ShowMeetings();
         Report("Isolated local MVP. No credentials, hooks, routines or providers activated. " + services.CapabilityMessage);
+        TraceLifetime("context-created");
     }
+    private void TraceLifetime(string phase) { try { observeLifetime?.Invoke(phase); } catch { } }
     private void Report(string text) { tray.BalloonTipTitle = "OpenClicky isolated local MVP"; tray.BalloonTipText = text; tray.ShowBalloonTip(5000); }
     private void ShowTour()
     {
@@ -65,12 +72,16 @@ internal sealed class UnifiedMvpApplicationContext : ApplicationContext
     }
     protected override async void ExitThreadCore()
     {
-        if (exiting) return; exiting = true;
+        if (exiting) return; exiting = true; TraceLifetime("shutdown-requested");
         try
         {
-            if (!await services.ConfirmShutdownAsync()) { Report("Exit refused: capture termination unknown. Retry Stop."); exiting = false; return; }
-            tour?.Dispose(); status.Dispose(); services.Dispose(); runtime.Dispose(); tray.Visible = false; tray.Dispose(); base.ExitThreadCore();
+            if (!await services.ConfirmShutdownAsync()) { TraceLifetime("shutdown-refused"); Report("Exit refused: capture termination unknown. Retry Stop."); exiting = false; return; }
+            tour?.Dispose(); status.Dispose(); services.Dispose();
+            // Match the normal host: inference teardown must not block the UI thread.
+            await Task.Run(() => runtime.Dispose());
+            tray.Visible = false; tray.Dispose(); base.ExitThreadCore();
+            ShutdownCompleted = true; TraceLifetime("shutdown-confirmed");
         }
-        catch { exiting = false; Report("Exit refused: shutdown not confirmed. Retry Stop."); }
+        catch { exiting = false; TraceLifetime("shutdown-failed"); Report("Exit refused: shutdown not confirmed. Retry Stop."); }
     }
 }

@@ -9,6 +9,8 @@ internal sealed partial class OwnedBrowserWindow : Form
     private readonly OwnedBrowserStore store;
     private readonly OwnedBrowserChromeBridge chrome;
     private readonly Panel content = new() { Dock = DockStyle.Fill };
+    private readonly TableLayoutPanel layout = new() { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 2, Margin = Padding.Empty, Padding = Padding.Empty };
+    private bool chromeSizingQueued;
     private readonly Dictionary<Guid, OwnedBrowserTab> tabs = new();
     private readonly string dist, chromeProfile;
     private readonly Action<CoreWebView2>? fixture;
@@ -30,11 +32,31 @@ internal sealed partial class OwnedBrowserWindow : Form
         }
         chrome = new(DispatchAsync);
         Text = "OpenClicky browser"; ClientSize = new(1200, 800); MinimumSize = new(720, 500); AutoScaleMode = AutoScaleMode.Dpi;
-        var layout = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 2, Margin = Padding.Empty, Padding = Padding.Empty };
-        layout.RowStyles.Add(new(SizeType.Absolute, 120)); layout.RowStyles.Add(new(SizeType.Percent, 100));
+        layout.RowStyles.Add(new(SizeType.Absolute, OwnedBrowserChromeMetrics.DeviceHeight(DeviceDpi))); layout.RowStyles.Add(new(SizeType.Percent, 100));
         chrome.View.Margin = Padding.Empty; content.Margin = Padding.Empty;
         layout.Controls.Add(chrome.View, 0, 0); layout.Controls.Add(content, 0, 1); Controls.Add(layout);
-        Shown += async (_, _) => { try { await InitializeAsync(); } catch { Text = "Browser initialization failed: check frontend and WebView2 runtime."; } };
+        Shown += async (_, _) => { QueueChromeSizing(); try { await InitializeAsync(); } catch { Text = "Browser initialization failed: check frontend and WebView2 runtime."; } };
+    }
+    protected override void OnHandleCreated(EventArgs e) { base.OnHandleCreated(e); QueueChromeSizing(); }
+    protected override void OnDpiChanged(DpiChangedEventArgs e) { base.OnDpiChanged(e); QueueChromeSizing(); }
+    protected override void OnHandleDestroyed(EventArgs e) { chromeSizingQueued = false; base.OnHandleDestroyed(e); }
+    private void QueueChromeSizing()
+    {
+        if (ending || IsDisposed || !IsHandleCreated || layout.RowStyles.Count == 0 || chromeSizingQueued) return;
+        chromeSizingQueued = true;
+        try
+        {
+            // WinForms can scale absolute rows during a DPI transition. Apply the current
+            // absolute target after that pass, not a multiplier of the previous row size.
+            BeginInvoke(() =>
+            {
+                chromeSizingQueued = false;
+                if (ending || IsDisposed || !IsHandleCreated) return;
+                var height = OwnedBrowserChromeMetrics.DeviceHeight(DeviceDpi);
+                if (layout.RowStyles[0].Height != height) { layout.RowStyles[0].Height = height; layout.PerformLayout(); }
+            });
+        }
+        catch (InvalidOperationException) { chromeSizingQueued = false; }
     }
     internal Task InitializeAsync() => initialization ??= InitializeCoreAsync();
     private async Task InitializeCoreAsync()

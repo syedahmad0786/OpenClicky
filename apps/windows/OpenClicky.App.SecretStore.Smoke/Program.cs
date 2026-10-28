@@ -14,6 +14,8 @@ using System.IO;
 using System.Net.Http;
 using System.Reflection;
 
+if (args.Length == 3 && args[0] == "--unified-mvp-lifetime-check" && args[2] == "--desktop-idle-confirmed") return UnifiedMvpLifetimeCheck.Run(Path.GetFullPath(args[1]));
+if (args.Length == 2 && args[0] == "--owned-browser-layout-check") return OwnedBrowserChromeSizingCheck.Run(Path.GetFullPath(args[1]));
 if (args.Contains("--owned-browser-e2e-check")) return OwnedBrowserEndToEndCheck.Run();
 if (args.Contains("--meeting-workspace-check")) return await OpenClicky.App.SecretStore.Smoke.MeetingWorkspaceCheck.RunAsync();
 if (args.Contains("--meeting-construction-check")) return OwnedBrowserEndToEndCheck.RunMeetingConstruction();
