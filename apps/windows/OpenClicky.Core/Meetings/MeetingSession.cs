@@ -63,7 +63,7 @@ public sealed class MeetingSession
             ValidateId(note.Id);
             if (extracts.Count >= MaxItems || !ids.Add(note.Id) || note.SessionId != id ||
                 note.SegmentId is null || !byId.TryGetValue(note.SegmentId, out var source) ||
-                note.Text != source.Text || note.IsAction != IsActionText(note.Text))
+                note.Text != source.Text || (note.IsAction && !IsActionText(note.Text) && !LegacyActionText(note.Text)))
                 throw new ArgumentException("Notes require same-session verbatim sources and literal action markers.");
             AddText(ref total, note.Text.Length);
             extracts.Add(note);
@@ -98,7 +98,20 @@ public sealed class MeetingSession
             throw new ArgumentException("Invalid or oversized text.");
     }
 
-    private static bool IsActionText(string text) => text.TrimStart().StartsWith("ACTION:", StringComparison.OrdinalIgnoreCase);
+    // Persisted fallback extracts remain valid when recognition improves. Legacy true labels
+    // are readable too; ExtractNotes always applies the current conservative cue rule.
+    private static bool LegacyActionText(string text) => text.TrimStart().StartsWith("ACTION:", StringComparison.OrdinalIgnoreCase);
+    private static readonly System.Text.RegularExpressions.Regex ActionCue = new(
+        @"(?:^|[.!?\r\n])\s*Action(?:\s+item)?\s*[:,]\s*(?<body>[^.!?\r\n]+)",
+        System.Text.RegularExpressions.RegexOptions.IgnoreCase | System.Text.RegularExpressions.RegexOptions.CultureInvariant,
+        TimeSpan.FromMilliseconds(100));
+    private static readonly System.Text.RegularExpressions.Regex EmptyOrNegatedAction = new(
+        @"^(?:none\b|no\s+(?:action|task|follow[- ]?up)\b|not\s+(?:required|needed|applicable)\b|cancelled\b|canceled\b)",
+        System.Text.RegularExpressions.RegexOptions.IgnoreCase | System.Text.RegularExpressions.RegexOptions.CultureInvariant,
+        TimeSpan.FromMilliseconds(100));
+    private static bool IsActionText(string text) => ActionCue.Matches(text).Cast<System.Text.RegularExpressions.Match>()
+        .Any(match => !string.IsNullOrWhiteSpace(match.Groups["body"].Value)
+            && !EmptyOrNegatedAction.IsMatch(match.Groups["body"].Value.TrimStart()));
     internal MeetingSession WithRevision(long revision) => Copy(revision: revision);
     private MeetingSession Copy(MeetingState? state = null, MeetingConsent? consent = null,
         IEnumerable<TranscriptSegment>? segments = null, IEnumerable<MeetingNote>? notes = null, long? revision = null) =>
