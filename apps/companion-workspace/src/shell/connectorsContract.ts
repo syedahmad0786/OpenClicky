@@ -21,6 +21,8 @@ export const connectorSchema = z.object({
   label: text(30).nullable(),
   kind: z.enum(["remote", "local", "vault"]),
   auth: z.enum(["browser", "apiKey", "none"]),
+  capabilityDescription: text(240).nullable().optional(),
+  revision: z.number().int().nonnegative().optional(),
   since: z.string().datetime({ offset: true }).nullable(),
 }).strict();
 

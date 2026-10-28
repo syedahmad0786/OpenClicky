@@ -75,6 +75,8 @@ function ConnectorRow({ c, multiAccount, open, setOpen }: { c: Connector; multiA
             <span>{c.host}</span>
             {c.toolCount === null ? null : <span className="settings-line">{c.toolCount === 1 ? "1 tool" : `${c.toolCount} tools`}</span>}
             {c.since ? <span className="settings-line">{addedOn(c.since)}</span> : null}
+            {c.capabilityDescription ? <span className="settings-line">{c.capabilityDescription}</span> : null}
+            {c.label ? <span className="settings-line">User label: {c.label}</span> : null}
             {c.status === "signingIn" ? <span className="settings-line">Finish connecting in your browser.</span> : null}
           </>
         )}>
@@ -83,6 +85,7 @@ function ConnectorRow({ c, multiAccount, open, setOpen }: { c: Connector; multiA
         {c.status === "signingIn" ? null
           : c.status === "checking" ? <PillButton size="sm" busy aria-label={`Testing ${title}`}>Testing…</PillButton>
           : <PillButton size="sm" aria-label={`Test ${title}`} onClick={() => act("connector.test", c.key)}>Test</PillButton>}
+        {c.kind !== "vault" && (!c.app || c.app === "composio") ? <PillButton size="sm" aria-label={`Edit ${title}`} onClick={() => act("connector.edit", c.key)}>Edit</PillButton> : null}
         {multiAccount ? <PillButton size="sm" aria-label={`Rename ${title}`} onClick={() => setOpen({ kind: "rename", key: c.key })}>Rename</PillButton> : null}
         <PillButton size="sm" variant="danger" ref={trigger} aria-label={`${vault ? "Disconnect" : "Remove"} ${title}`} onClick={() => setOpen({ kind: "remove", key: c.key })}>
           {vault ? "Disconnect" : "Remove"}

@@ -353,7 +353,7 @@ public class ShellSettingsBuilderTests
                 { App = "notion", Label = new string('L', 80), Kind = ConnectorViewKind.Remote, Auth = ConnectorViewAuth.Browser, Since = "2026-10-20T09:00:00Z" }],
         });
         var json = JsonSerializer.SerializeToNode(view.Integrations, ShellContract.Options)!["connectors"]![0]!.AsObject();
-        Assert.Equal(["key", "name", "host", "status", "toolCount", "app", "label", "kind", "auth", "since"], json.Select(p => p.Key));
+        Assert.Equal(["key", "name", "host", "status", "toolCount", "app", "label", "kind", "auth", "since", "revision", "capabilityDescription"], json.Select(p => p.Key));
         Assert.Equal(30, view.Integrations.Connectors[0].Label!.Length);
     }
 

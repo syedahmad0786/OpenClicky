@@ -68,6 +68,11 @@ export function VoicePage({ state }: { state: ShellState }) {
           <PillButton onClick={() => act("playTestSound")}>Play a test sound</PillButton>
         </Row>
       </Group>
+      <Group title="Dictation tools">
+        <Row title="Dictation history and next-session vocabulary" description="Optional local text history, clear controls, and names or key terms for your next dictation.">
+          <PillButton onClick={() => act("dictation.tools")}>Open dictation tools</PillButton>
+        </Row>
+      </Group>
     </Page>
   );
 }

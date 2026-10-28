@@ -1,0 +1,22 @@
+  Determining projects to restore...
+  Restored D:\OpenClicky\.codex-build\aside-shared-settings-integration-20261028\apps\windows\OpenClicky.Providers\OpenClicky.Providers.csproj (in 364 ms).
+  Restored D:\OpenClicky\.codex-build\aside-shared-settings-integration-20261028\apps\windows\OpenClicky.Core\OpenClicky.Core.csproj (in 364 ms).
+  Restored D:\OpenClicky\.codex-build\aside-shared-settings-integration-20261028\tests\OpenClicky.Core.Tests\OpenClicky.Core.Tests.csproj (in 364 ms).
+  OpenClicky.Core -> D:\OpenClicky\.codex-build\aside-shared-settings-integration-20261028\apps\windows\OpenClicky.Core\bin\Debug\net8.0\OpenClicky.Core.dll
+  OpenClicky.Providers -> D:\OpenClicky\.codex-build\aside-shared-settings-integration-20261028\apps\windows\OpenClicky.Providers\bin\Debug\net8.0\OpenClicky.Providers.dll
+  OpenClicky.Core.Tests -> D:\OpenClicky\.codex-build\aside-shared-settings-integration-20261028\tests\OpenClicky.Core.Tests\bin\Debug\net8.0\OpenClicky.Core.Tests.dll
+Test run for D:\OpenClicky\.codex-build\aside-shared-settings-integration-20261028\tests\OpenClicky.Core.Tests\bin\Debug\net8.0\OpenClicky.Core.Tests.dll (.NETCoreApp,Version=v8.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:02.30]     OpenClicky.Core.Tests.ShellSettingsBuilderTests.ConnectorViewCarriesNoSecretFields [FAIL]
+  Failed OpenClicky.Core.Tests.ShellSettingsBuilderTests.ConnectorViewCarriesNoSecretFields [9 ms]
+  Error Message:
+   Assert.Equal() Failure: Collections differ
+Expected: <generated>                                                      [┬╖┬╖┬╖, "kind", "auth", "since"]
+Actual:   SelectEnumerableIterator<KeyValuePair<string, JsonNode>, string> [┬╖┬╖┬╖, "kind", "auth", "since", "revision", "capabilityDescription"]
+                                                                                                          Γåæ (pos 10)
+  Stack Trace:
+     at OpenClicky.Core.Tests.ShellSettingsBuilderTests.ConnectorViewCarriesNoSecretFields() in D:\OpenClicky\.codex-build\aside-shared-settings-integration-20261028\tests\OpenClicky.Core.Tests\ShellSettingsBuilderTests.cs:line 356
+   at System.RuntimeMethodHandle.InvokeMethod(Object target, Void** arguments, Signature sig, Boolean isConstructor)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+
+Failed!  - Failed:     1, Passed:   120, Skipped:     0, Total:   121, Duration: 821 ms - OpenClicky.Core.Tests.dll (net8.0)

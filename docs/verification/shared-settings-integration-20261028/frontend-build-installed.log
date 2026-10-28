@@ -1,0 +1,9 @@
+
+> openclicky-companion-workspace@0.1.0 build D:\OpenClicky\.codex-build\aside-shared-settings-integration-20261028\apps\companion-workspace
+> tsc -b && vite build && pnpm build:server
+
+src/shell/settings/integrations.test.tsx(380,46): error TS2322: Type 'string' is not assignable to type '"notes" | "microphone" | "clipboard" | "account" | "general" | "voice" | "dictation" | "shortcuts" | "cursor" | "integrations" | "agents" | "routines" | "access" | "memory" | "tasks" | "advanced" | "proactive"'.
+src/shell/settings/IntegrationsPage.tsx(88,137): error TS2345: Argument of type '"connector.edit"' is not assignable to parameter of type '"signIn" | "signOut" | "refreshModels" | "manageUsage" | "secret.edit" | "secret.remove" | "testMic" | "downloadWhisper" | "downloadWhisperMultilingual" | "downloadWhisperAccurate" | ... 47 more ... | "memory.clear"'.
+src/shell/settings/ShortcutsPage.tsx(55,42): error TS2345: Argument of type '"dictation.tools"' is not assignable to parameter of type '"signIn" | "signOut" | "refreshModels" | "manageUsage" | "secret.edit" | "secret.remove" | "testMic" | "downloadWhisper" | "downloadWhisperMultilingual" | "downloadWhisperAccurate" | ... 47 more ... | "memory.clear"'.
+src/shell/settings/VoicePage.tsx(73,42): error TS2345: Argument of type '"dictation.tools"' is not assignable to parameter of type '"signIn" | "signOut" | "refreshModels" | "manageUsage" | "secret.edit" | "secret.remove" | "testMic" | "downloadWhisper" | "downloadWhisperMultilingual" | "downloadWhisperAccurate" | ... 47 more ... | "memory.clear"'.
+ΓÇëELIFECYCLEΓÇë Command failed with exit code 2.

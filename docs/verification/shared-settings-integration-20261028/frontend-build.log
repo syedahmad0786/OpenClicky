@@ -1,0 +1,7 @@
+
+> openclicky-companion-workspace@0.1.0 build D:\OpenClicky\.codex-build\aside-shared-settings-integration-20261028\apps\companion-workspace
+> tsc -b && vite build && pnpm build:server
+
+'tsc' is not recognized as an internal or external command,
+operable program or batch file.
+ΓÇëELIFECYCLEΓÇë Command failed with exit code 1.

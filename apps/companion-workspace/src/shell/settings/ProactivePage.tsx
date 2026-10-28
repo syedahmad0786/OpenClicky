@@ -11,7 +11,7 @@ const CARDS: { flag: Flag; title: string; description: string }[] = [
   },
   {
     flag: "suggestions", title: "Suggestions",
-    description: "Once a day, sends the titles of your recent jobs and routines and the names of your connectors to your model provider, which suggests up to three tasks. Nothing runs until you click Do it, which sends the shown message as a chat message, with the window in front.",
+    description: "At the selected daily cadence, sends the titles of your recent jobs and routines and the names of your connectors to your model provider, which suggests up to three tasks. Nothing runs until you click Do it, which sends the shown message as a chat message, with the window in front.",
   },
   {
     flag: "integrationNudges", title: "Connect nudges",
@@ -36,6 +36,13 @@ export function ProactivePage({ state }: { state: ShellState }) {
             <Toggle label={c.title} checked={p[c.flag]} onChange={(v) => patch(`proactive.${c.flag}`, v)} />
           </Row>
         ))}
+      </Group>
+      <Group title="Suggestion schedule">
+        <Row title="Suggestions per day" description={`Local time slots: ${p.suggestionCadence === 5 ? "09:00, 11:00, 13:00, 15:00, 17:00" : p.suggestionCadence === 3 ? "09:00, 13:00, 17:00" : "09:00"}. Only runs when Suggestions is enabled and you are available.`}>
+          <select className="settings-input" aria-label="Suggestions per day" value={p.suggestionCadence ?? 1} onChange={(e) => patch("proactive.suggestionCadence", Number(e.target.value))}>
+            <option value={1}>Once daily</option><option value={3}>Three times daily</option><option value={5}>Five times daily</option>
+          </select>
+        </Row>
       </Group>
       <Group title="Calendar">
         <Row title="Calendar from" description="The connector OpenClicky asks for today's events. Add one in Integrations.">

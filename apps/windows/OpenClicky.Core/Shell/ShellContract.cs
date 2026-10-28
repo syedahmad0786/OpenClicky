@@ -150,7 +150,10 @@ public sealed record SettingsAgents(
 
 public sealed record SettingsAccess(AccessModeView Mode, string DenyList, bool RememberHistory);
 public sealed record SettingsAdvanced(bool UseLocalProxy, string ProxyUrl, bool ForceGdiCapture);
-public sealed record SettingsProactive(bool MorningBrief, bool Suggestions, bool IntegrationNudges, bool MeetingCountdown, string? CalendarConnector);
+public sealed record SettingsProactive(bool MorningBrief, bool Suggestions, bool IntegrationNudges, bool MeetingCountdown, string? CalendarConnector)
+{
+    public int SuggestionCadence { get; init; } = 1;
+}
 
 public sealed partial record SettingsView(
     SettingsAccount Account,
@@ -241,7 +244,7 @@ public static class ShellIntentParser
         "signIn", "signOut", "refreshModels", "manageUsage", "secret.edit", "secret.remove", "testMic", "downloadWhisper", "downloadWhisperMultilingual", "downloadWhisperAccurate", "playTestSound",
         "previewVoice", "clearHistory", "exportMemory", "openNotes", "openClipboard", "openTasks", "chooseAgentFolder",
         "resetAgentFolder", "openPrivacySetting", "routine.run", "routine.pause", "routine.resume", "routine.delete",
-        "connector.add", "connector.test", "connector.remove", "connector.signIn", "connector.label", "chrome.setup", "recordHotkey", "resetHotkeys", "openLogs",
+        "dictation.tools", "connector.edit", "connector.add", "connector.test", "connector.remove", "connector.signIn", "connector.label", "chrome.setup", "recordHotkey", "resetHotkeys", "openLogs",
         // Extras pages: ids and texts travel in arg (see ExtrasArgs).
         "note.save", "note.delete", "note.export",
         "clipboard.collect", "clipboard.add", "clipboard.edit", "clipboard.copy", "clipboard.copyAll", "clipboard.copyNext",

@@ -74,3 +74,17 @@ it("Proactive: a stored connector that is no longer listed shows as None", () =>
   render(<SettingsPanel state={make((s) => { s.settings.proactive.calendarConnector = "gone_cal"; })} />);
   expect((screen.getByRole("combobox", { name: "Calendar from" }) as HTMLSelectElement).value).toBe("");
 });
+
+it("Proactive: cadence selection posts numeric values without enabling suggestions", () => {
+  const posts = host();
+  render(<SettingsPanel state={make()} />);
+  const cadence = screen.getByRole("combobox", { name: "Suggestions per day" });
+  expect(cadence).toHaveValue("1");
+  fireEvent.change(cadence, { target: { value: "3" } });
+  fireEvent.change(cadence, { target: { value: "5" } });
+  expect(posts("settings.patch")).toEqual([
+    { kind: "settings.patch", key: "proactive.suggestionCadence", value: 3 },
+    { kind: "settings.patch", key: "proactive.suggestionCadence", value: 5 },
+  ]);
+  expect(screen.getByRole("switch", { name: "Suggestions" })).toHaveAttribute("aria-checked", "false");
+});

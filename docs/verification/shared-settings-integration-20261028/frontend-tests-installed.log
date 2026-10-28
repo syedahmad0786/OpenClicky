@@ -1,0 +1,36 @@
+
+[1m[46m RUN [49m[22m [36mv3.2.4 [39m[90mD:/OpenClicky/.codex-build/aside-shared-settings-integration-20261028/apps/companion-workspace[39m
+
+ [32mΓ£ô[39m src/shell/settings/proactivePage.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[33m 1662[2mms[22m[39m
+   [33m[2mΓ£ô[22m[39m Proactive: four toggles render off and the sidebar lists the section [33m 576[2mms[22m[39m
+ [32mΓ£ô[39m src/shell/settings/voicePages.test.tsx [2m([22m[2m18 tests[22m[2m)[22m[33m 7435[2mms[22m[39m
+   [33m[2mΓ£ô[22m[39m Voice: speed chips post voice.speed and mark the current speed [33m 1937[2mms[22m[39m
+   [33m[2mΓ£ô[22m[39m Voice: available tile previews and patches; unavailable tiles are dimmed and ask for the OpenAI key [33m 517[2mms[22m[39m
+   [33m[2mΓ£ô[22m[39m Voice: the OpenAI key row asks the host for the key and never takes it on the page [33m 509[2mms[22m[39m
+   [33m[2mΓ£ô[22m[39m Voice: toggles patch, output device list posts and test sound acts [33m 378[2mms[22m[39m
+   [33m[2mΓ£ô[22m[39m Dictation: auto-detect toggle posts, language tiles are disabled while auto and filter by search [33m 423[2mms[22m[39m
+   [33m[2mΓ£ô[22m[39m Dictation: dictionary adds on Enter, dedupes case-insensitively and removes [33m 514[2mms[22m[39m
+   [33m[2mΓ£ô[22m[39m Dictation: dictionary cap of 50 is enforced in the UI [33m 589[2mms[22m[39m
+   [33m[2mΓ£ô[22m[39m Shortcuts: Reset to defaults asks in the page first [33m 395[2mms[22m[39m
+   [33m[2mΓ£ô[22m[39m Cursor: four colour tiles post cursor.colour; toggles patch [33m 459[2mms[22m[39m
+ [32mΓ£ô[39m src/shell/settings/integrations.test.tsx [2m([22m[2m29 tests[22m[2m)[22m[33m 12271[2mms[22m[39m
+   [33m[2mΓ£ô[22m[39m GroupsConnectedAndAvailable [33m 806[2mms[22m[39m
+   [33m[2mΓ£ô[22m[39m StatusChips: checking [33m 344[2mms[22m[39m
+   [33m[2mΓ£ô[22m[39m SignInButtonByStatus [33m 967[2mms[22m[39m
+   [33m[2mΓ£ô[22m[39m AddAnotherAccount [33m 1408[2mms[22m[39m
+   [33m[2mΓ£ô[22m[39m RenameLabel [33m 340[2mms[22m[39m
+   [33m[2mΓ£ô[22m[39m ConnectAvailable [33m 441[2mms[22m[39m
+   [33m[2mΓ£ô[22m[39m Vault row disconnects with its own confirm [33m 563[2mms[22m[39m
+   [33m[2mΓ£ô[22m[39m EditorRemoteBrowser [33m 801[2mms[22m[39m
+   [33m[2mΓ£ô[22m[39m Editor hints follow the authentication; client ID is only for browser sign-in [33m 853[2mms[22m[39m
+   [33m[2mΓ£ô[22m[39m EditorLocalCommand [33m 668[2mms[22m[39m
+   [33m[2mΓ£ô[22m[39m EditorValidation [33m 978[2mms[22m[39m
+   [33m[2mΓ£ô[22m[39m A header or variable error stays visible with Advanced collapsed [33m 1001[2mms[22m[39m
+   [33m[2mΓ£ô[22m[39m Editor local validation mirrors the host [33m 861[2mms[22m[39m
+   [33m[2mΓ£ô[22m[39m Typed secrets are dropped when the editor closes [33m 539[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m      Tests [22m [1m[32m53 passed[39m[22m[90m (53)[39m
+[2m   Start at [22m 10:09:41
+[2m   Duration [22m 35.07s[2m (transform 2.88s, setup 1.11s, collect 11.49s, tests 21.37s, environment 50.79s, prepare 3.17s)[22m
+

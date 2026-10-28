@@ -366,3 +366,33 @@ it("ShowsWhatLeavesThisPc", () => {
   expect(screen.getByText("When an agent uses an app, its request goes to that app, and what comes back goes to your model provider with the task. Keys and sign-ins stay encrypted on this PC.")).toBeInTheDocument();
   expect(screen.getByText("Apps and services your agents can use.")).toBeInTheDocument();
 });
+
+it("Custom edit dispatches native key and renders verified capability metadata", () => {
+  const posts = host();
+  render(<SettingsPanel state={make((s) => { s.settings.integrations.connectors = [conn({ key: "custom", name: "Custom", capabilityDescription: "Tools: read_item", revision: 2 })]; })} />);
+  expect(screen.getByText("Tools: read_item")).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: "Edit Custom" }));
+  expect(posts()).toEqual([sent("connector.edit", "custom")]);
+});
+
+it.each(["voice", "shortcuts"] as const)("%s opens the single native dictation tools route", (section) => {
+  const posts = host();
+  render(<SettingsPanel state={make((s) => { s.notch.section = section; })} />);
+  fireEvent.click(screen.getByRole("button", { name: "Open dictation tools" }));
+  expect(posts()).toEqual([sent("dictation.tools")]);
+});
+
+it("Native actions are allowlisted and route to canonical handlers without creating another runtime", () => {
+  const root = resolve(__dirname, "../../../../../apps/windows");
+  const contract = readFileSync(resolve(root, "OpenClicky.Core/Shell/ShellContract.cs"), "utf8");
+  const routes = readFileSync(resolve(root, "OpenClicky.App/Settings/TrayApplicationContext.Settings.cs"), "utf8");
+  const tools = readFileSync(resolve(root, "OpenClicky.App/Settings/TrayApplicationContext.DictationTools.cs"), "utf8");
+  expect(contract).toContain('"connector.edit"');
+  expect(contract).toContain('"dictation.tools"');
+  expect(routes).toContain('case "dictation.tools": ShowDictationTools(); break;');
+  expect(routes).toContain('case "connector.edit" or "connector.add"');
+  expect(tools).toContain('if (_dictationArchive is null)');
+  expect(tools).toContain('AttachDictationArchive(new DictationTranscriptArchive');
+  expect(tools).toContain('_dictationVocabularyReady');
+  expect(tools).not.toContain('WhisperRuntime');
+});
