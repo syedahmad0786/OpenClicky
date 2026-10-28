@@ -796,16 +796,17 @@ internal sealed partial class TrayApplicationContext : ApplicationContext
                 // The run's own hooks (E's per-run model): the extension's Stop stops only this run, a pause holds its page commands,
                 // and an approval waits out the pause and then takes the screen as this run, so no other run's input lands on the dialog.
                 // Page commands themselves go over the debugging protocol, not the user's mouse and keyboard, so they take no lease.
-                var browser = CreateBrowserSession(access, work, id, me.Stop, control.WaitAsync, async t =>
-                {
-                    await control.WaitAsync(t).ConfigureAwait(false);
-                    return new AsyncHold(await LeaseScreenAsync(me, t).ConfigureAwait(false));
-                });
+                OwnedJobSession? browserLease = null;
                 OpenCodeTaskResult result;
                 try
                 {
+                    browserLease = await CreateBrowserSessionAsync(access, work, id, me.Stop, control.WaitAsync, async t =>
+                    {
+                        await control.WaitAsync(t).ConfigureAwait(false);
+                        return new AsyncHold(await LeaseScreenAsync(me, t).ConfigureAwait(false));
+                    }, token).ConfigureAwait(false);
                     result = await OpenWorkCompanionRunner.RunAsync(task + MemoryContext(), _settings, _secrets,
-                        host, access, p => RecordProgress(id, p), token, runtimeDirectory: RuntimePath("openwork"), browser: browser,
+                        host, access, p => RecordProgress(id, p), token, runtimeDirectory: RuntimePath("openwork"), browser: browserLease.Session,
                         workspaceDirectory: _work.JobFolder(work.Job),
                         jobFiles: new JobOutputTools(_work.OutputFolder(work.Job)),
                         connectors: connectors,
@@ -816,8 +817,8 @@ internal sealed partial class TrayApplicationContext : ApplicationContext
                 }
                 finally
                 {
-                    if (browser is not null) await browser.EndAsync(tidy: !token.IsCancellationRequested, CancellationToken.None).ConfigureAwait(false);
-                    foreach (var connector in connectors) connector.Dispose();
+                    try { if (browserLease is not null) await browserLease.EndAsync(!token.IsCancellationRequested).ConfigureAwait(false); }
+                    finally { foreach (var connector in connectors) connector.Dispose(); }
                 }
                 var answer = result.Messages.LastOrDefault(m => m.Role == "assistant" && !string.IsNullOrWhiteSpace(m.Text))?.Text ?? "";
                 // The reply is untrusted: the result block is parsed (files checked inside the job folder) and never shown, spoken or logged.
@@ -1559,4 +1560,3 @@ internal static class DebugLog
         }
     }
 }
-

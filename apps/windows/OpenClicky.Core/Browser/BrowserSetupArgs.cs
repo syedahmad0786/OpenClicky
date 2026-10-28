@@ -27,7 +27,7 @@ public static class BrowserSetupArgs
                 "connect" when Browser(root) is { } b && Str(root, "profile") is { } p && SafeName(p, allowEmpty: true) => new("connect", Browser: b, Profile: p),
                 "get" when Browser(root) is { } b && Downloads.Contains(b) => new("get", Browser: b),
                 "select" when Str(root, "id") is { } id && SafeName(id, allowEmpty: false) => new("select", Id: id),
-                "openExtensions" or "showFolder" or "copyPath" => new(Str(root, "op")!),
+                "jobRoute" or "openExtensions" or "showFolder" or "copyPath" => new(Str(root, "op")!),
                 _ => null,
             };
         }

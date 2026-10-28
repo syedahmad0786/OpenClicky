@@ -114,6 +114,9 @@ const GET = [["chrome", "Get Chrome"], ["edge", "Get Edge"], ["brave", "Get Brav
 export function BrowserCard({ chrome, browser }: { chrome: Integrations["chrome"]; browser: Integrations["browser"] }) {
   return (
     <Group title="Browser">
+      <Row title="Browser for new jobs" description="Choose external Chrome or explicitly opt in to an OpenClicky workspace. Queued jobs keep their route.">
+        <PillButton onClick={() => send({ op: "jobRoute" })}>Choose job route</PillButton>
+      </Row>
       {chrome === "noBrowser" ? (
         <>
           <Row title="No supported browser found" description="OpenClicky works with Chrome, Edge, Brave, Vivaldi and Chromium. Install one, then come back here." />
