@@ -1,0 +1,8 @@
+  Determining projects to restore...
+  Restored D:\OpenClicky\.codex-build\aside-owned-browser-20261028\apps\windows\OpenClicky.Providers\OpenClicky.Providers.csproj (in 518 ms).
+  Restored D:\OpenClicky\.codex-build\aside-owned-browser-20261028\apps\windows\OpenClicky.Core\OpenClicky.Core.csproj (in 518 ms).
+  Restored D:\OpenClicky\.codex-build\aside-owned-browser-20261028\tests\OpenClicky.Core.Tests\OpenClicky.Core.Tests.csproj (in 532 ms).
+  OpenClicky.Core -> D:\OpenClicky\.codex-build\aside-owned-browser-20261028\apps\windows\OpenClicky.Core\bin\Release\net8.0\OpenClicky.Core.dll
+  OpenClicky.Providers -> D:\OpenClicky\.codex-build\aside-owned-browser-20261028\apps\windows\OpenClicky.Providers\bin\Release\net8.0\OpenClicky.Providers.dll
+D:\OpenClicky\.codex-build\aside-owned-browser-20261028\tests\OpenClicky.Core.Tests\OwnedBrowser\OwnedBrowserTests.cs(1,23): error CS0234: The type or namespace name 'OwnedBrowser' does not exist in the namespace 'OpenClicky.Core' (are you missing an assembly reference?) [D:\OpenClicky\.codex-build\aside-owned-browser-20261028\tests\OpenClicky.Core.Tests\OpenClicky.Core.Tests.csproj]
+EXIT=1

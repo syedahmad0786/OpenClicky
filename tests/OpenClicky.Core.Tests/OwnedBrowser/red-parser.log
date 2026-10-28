@@ -1,0 +1,46 @@
+  OpenClicky.Core -> D:\OpenClicky\.codex-build\aside-owned-browser-20261028\apps\windows\OpenClicky.Core\bin\Release\net8.0\OpenClicky.Core.dll
+  OpenClicky.Providers -> D:\OpenClicky\.codex-build\aside-owned-browser-20261028\apps\windows\OpenClicky.Providers\bin\Release\net8.0\OpenClicky.Providers.dll
+  OpenClicky.Core.Tests -> D:\OpenClicky\.codex-build\aside-owned-browser-20261028\tests\OpenClicky.Core.Tests\bin\Release\net8.0\OpenClicky.Core.Tests.dll
+Test run for D:\OpenClicky\.codex-build\aside-owned-browser-20261028\tests\OpenClicky.Core.Tests\bin\Release\net8.0\OpenClicky.Core.Tests.dll (.NETCoreApp,Version=v8.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:02.10]     OpenClicky.Core.Tests.OwnedBrowser.OwnedBrowserTests.DuplicateJsonPropertiesFailClosed(value: "{\"Version\":99,\"Version\":1,\"Workspaces\":[]}") [FAIL]
+[xUnit.net 00:00:02.28]     OpenClicky.Core.Tests.OwnedBrowser.OwnedBrowserTests.DuplicateJsonPropertiesFailClosed(value: "{\"Version\":1,\"Workspaces\":[],\"Workspaces\":[]"┬╖┬╖┬╖) [FAIL]
+  Failed OpenClicky.Core.Tests.OwnedBrowser.OwnedBrowserTests.DuplicateJsonPropertiesFailClosed(value: "{\"Version\":99,\"Version\":1,\"Workspaces\":[]}") [106 ms]
+  Error Message:
+   System.AggregateException : One or more errors occurred. (Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)) (The process cannot access the file 'store.lock' because it is being used by another process.)
+---- Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+---- System.IO.IOException : The process cannot access the file 'store.lock' because it is being used by another process.
+  Stack Trace:
+
+----- Inner Stack Trace #1 (Xunit.Sdk.ThrowsException) -----
+   at OpenClicky.Core.Tests.OwnedBrowser.OwnedBrowserTests.DuplicateJsonPropertiesFailClosed(String value) in D:\OpenClicky\.codex-build\aside-owned-browser-20261028\tests\OpenClicky.Core.Tests\OwnedBrowser\OwnedBrowserTests.cs:line 128
+   at System.RuntimeMethodHandle.InvokeMethod(Object target, Void** arguments, Signature sig, Boolean isConstructor)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+----- Inner Stack Trace #2 (System.IO.IOException) -----
+   at System.IO.FileSystem.RemoveDirectoryRecursive(String fullPath, WIN32_FIND_DATA& findData, Boolean topLevel)
+   at System.IO.FileSystem.RemoveDirectory(String fullPath, Boolean recursive)
+   at OpenClicky.Core.Tests.OwnedBrowser.OwnedBrowserTests.Dispose() in D:\OpenClicky\.codex-build\aside-owned-browser-20261028\tests\OpenClicky.Core.Tests\OwnedBrowser\OwnedBrowserTests.cs:line 9
+   at ReflectionAbstractionExtensions.DisposeTestClass(ITest test, Object testClass, IMessageBus messageBus, ExecutionTimer timer, CancellationTokenSource cancellationTokenSource) in /_/src/xunit.execution/Extensions/ReflectionAbstractionExtensions.cs:line 79
+  Failed OpenClicky.Core.Tests.OwnedBrowser.OwnedBrowserTests.DuplicateJsonPropertiesFailClosed(value: "{\"Version\":1,\"Workspaces\":[],\"Workspaces\":[]"┬╖┬╖┬╖) [179 ms]
+  Error Message:
+   System.AggregateException : One or more errors occurred. (Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)) (The process cannot access the file 'store.lock' because it is being used by another process.)
+---- Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.IO.InvalidDataException)
+---- System.IO.IOException : The process cannot access the file 'store.lock' because it is being used by another process.
+  Stack Trace:
+
+----- Inner Stack Trace #1 (Xunit.Sdk.ThrowsException) -----
+   at OpenClicky.Core.Tests.OwnedBrowser.OwnedBrowserTests.DuplicateJsonPropertiesFailClosed(String value) in D:\OpenClicky\.codex-build\aside-owned-browser-20261028\tests\OpenClicky.Core.Tests\OwnedBrowser\OwnedBrowserTests.cs:line 128
+   at InvokeStub_OwnedBrowserTests.DuplicateJsonPropertiesFailClosed(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+----- Inner Stack Trace #2 (System.IO.IOException) -----
+   at System.IO.FileSystem.RemoveDirectoryRecursive(String fullPath, WIN32_FIND_DATA& findData, Boolean topLevel)
+   at System.IO.FileSystem.RemoveDirectory(String fullPath, Boolean recursive)
+   at OpenClicky.Core.Tests.OwnedBrowser.OwnedBrowserTests.Dispose() in D:\OpenClicky\.codex-build\aside-owned-browser-20261028\tests\OpenClicky.Core.Tests\OwnedBrowser\OwnedBrowserTests.cs:line 9
+   at ReflectionAbstractionExtensions.DisposeTestClass(ITest test, Object testClass, IMessageBus messageBus, ExecutionTimer timer, CancellationTokenSource cancellationTokenSource) in /_/src/xunit.execution/Extensions/ReflectionAbstractionExtensions.cs:line 79
+
+Failed!  - Failed:     2, Passed:    29, Skipped:     0, Total:    31, Duration: 4 s - OpenClicky.Core.Tests.dll (net8.0)
+EXIT=1
