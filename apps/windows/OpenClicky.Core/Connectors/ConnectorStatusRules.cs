@@ -4,7 +4,7 @@ using OpenClicky.Core.Shell;
 namespace OpenClicky.Core;
 
 /// <summary>The latest real check of a connector (initialize + tools/list) this session.</summary>
-public sealed record ConnectorCheck(ConnectorStatus Status, int? ToolCount, string Message);
+public sealed record ConnectorCheck(ConnectorStatus Status, int? ToolCount, string Message) { public string? CapabilityDescription { get; init; } }
 
 public static class ConnectorStatusRules
 {
@@ -18,3 +18,4 @@ public static class ConnectorStatusRules
         : info.Auth == ConnectorAuth.Browser && !info.SignedIn ? ConnectorStatus.NeedsSignIn
         : ConnectorStatus.Configured;
 }
+

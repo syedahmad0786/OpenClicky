@@ -1,0 +1,5 @@
+  Determining projects to restore...
+  Restored D:\OpenClicky\.codex-build\aside-f-connectors-mvp-20261028\apps\windows\OpenClicky.Providers\OpenClicky.Providers.csproj (in 353 ms).
+  Restored D:\OpenClicky\.codex-build\aside-f-connectors-mvp-20261028\apps\windows\OpenClicky.Core\OpenClicky.Core.csproj (in 353 ms).
+  Restored D:\OpenClicky\.codex-build\aside-f-connectors-mvp-20261028\tests\OpenClicky.Core.Tests\OpenClicky.Core.Tests.csproj (in 357 ms).
+D:\OpenClicky\.codex-build\aside-f-connectors-mvp-20261028\apps\windows\OpenClicky.Core\Connectors.cs(47,21): error CS0260: Missing partial modifier on declaration of type 'ConnectorRegistry'; another partial declaration of this type exists [D:\OpenClicky\.codex-build\aside-f-connectors-mvp-20261028\apps\windows\OpenClicky.Core\OpenClicky.Core.csproj]
