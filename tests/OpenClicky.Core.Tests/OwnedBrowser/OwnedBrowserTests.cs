@@ -8,6 +8,81 @@ public sealed class OwnedBrowserTests : IDisposable
     private static string Id() => Guid.NewGuid().ToString("N");
     public void Dispose() { if (Directory.Exists(root)) Directory.Delete(root, true); }
 
+    [Fact]
+    public void InitializerThatObtainsLeaseLaterLoadsAlreadyCommittedWorkspaceAndTab()
+    {
+        var id = Id();
+        Guid tabId = default;
+        using var second = new OwnedBrowserStore(root, () =>
+        {
+            using var first = new OwnedBrowserStore(root);
+            first.CreateWorkspace(id, "First initializer");
+            tabId = first.OpenTab(id, "https://example.com/retained").Id;
+        });
+        var workspace = Assert.Single(second.List());
+        Assert.Equal(id, workspace.Id);
+        var tab = Assert.Single(workspace.Tabs);
+        Assert.Equal(tabId, tab.Id);
+        Assert.Equal("https://example.com/retained", tab.Url);
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void InterruptedBootstrapWithoutStateCanRetry(bool hasBootstrapMarker)
+    {
+        var directory = Path.Combine(root, "OwnedBrowser-v1");
+        Directory.CreateDirectory(directory);
+        File.WriteAllText(Path.Combine(directory, "store.lock"), "");
+        if (hasBootstrapMarker)
+            File.WriteAllText(Path.Combine(directory, ".owned-browser-bootstrap"), "OpenClicky.OwnedBrowser/1");
+        using (var store = new OwnedBrowserStore(root))
+            Assert.Empty(store.List());
+        using var reopened = new OwnedBrowserStore(root);
+        Assert.Empty(reopened.List());
+        Assert.False(File.Exists(Path.Combine(directory, ".owned-browser-bootstrap")));
+    }
+
+    [Fact]
+    public void BootstrapWithCommittedStateFinalizesWithoutResettingIt()
+    {
+        var directory = Path.Combine(root, "OwnedBrowser-v1");
+        Directory.CreateDirectory(directory);
+        File.WriteAllText(Path.Combine(directory, ".owned-browser-bootstrap"), "OpenClicky.OwnedBrowser/1");
+        // Formatting makes a rewrite observable even though initial state is empty.
+        File.WriteAllText(Path.Combine(directory, "state.json"), "{ \"Version\": 1, \"Workspaces\": [] }");
+        var before = File.ReadAllBytes(Path.Combine(directory, "state.json"));
+        using var recovered = new OwnedBrowserStore(root);
+        Assert.Empty(recovered.List());
+        Assert.Equal(before, File.ReadAllBytes(Path.Combine(directory, "state.json")));
+        Assert.False(File.Exists(Path.Combine(directory, ".owned-browser-bootstrap")));
+    }
+
+    [Fact]
+    public void BootstrapMarkerCannotResetEstablishedMissingState()
+    {
+        using (var store = new OwnedBrowserStore(root))
+            store.CreateWorkspace(Id(), "Established");
+        var directory = Path.Combine(root, "OwnedBrowser-v1");
+        File.WriteAllText(Path.Combine(directory, ".owned-browser-bootstrap"), "OpenClicky.OwnedBrowser/1");
+        File.Delete(Path.Combine(directory, "state.json"));
+        Assert.Throws<InvalidDataException>(() => new OwnedBrowserStore(root));
+        Assert.False(File.Exists(Path.Combine(directory, "state.json")));
+    }
+
+    [Theory]
+    [InlineData("foreign")]
+    [InlineData("store.lock.foreign")]
+    public void BootstrapDoesNotAdoptUnrecognizedFiles(string filename)
+    {
+        var directory = Path.Combine(root, "OwnedBrowser-v1");
+        Directory.CreateDirectory(directory);
+        File.WriteAllText(Path.Combine(directory, ".owned-browser-bootstrap"), "OpenClicky.OwnedBrowser/1");
+        File.WriteAllText(Path.Combine(directory, filename), "keep");
+        Assert.Throws<InvalidOperationException>(() => new OwnedBrowserStore(root));
+        Assert.Equal("keep", File.ReadAllText(Path.Combine(directory, filename)));
+    }
+
     [Fact] public void CanonicalIdentity()
     {
         var id = Guid.NewGuid();

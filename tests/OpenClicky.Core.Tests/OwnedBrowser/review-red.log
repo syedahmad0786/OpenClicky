@@ -1,0 +1,45 @@
+  OpenClicky.Core -> D:\OpenClicky\.codex-build\aside-owned-browser-20261028\apps\windows\OpenClicky.Core\bin\Release\net8.0\OpenClicky.Core.dll
+  OpenClicky.Providers -> D:\OpenClicky\.codex-build\aside-owned-browser-20261028\apps\windows\OpenClicky.Providers\bin\Release\net8.0\OpenClicky.Providers.dll
+  OpenClicky.Core.Tests -> D:\OpenClicky\.codex-build\aside-owned-browser-20261028\tests\OpenClicky.Core.Tests\bin\Release\net8.0\OpenClicky.Core.Tests.dll
+Test run for D:\OpenClicky\.codex-build\aside-owned-browser-20261028\tests\OpenClicky.Core.Tests\bin\Release\net8.0\OpenClicky.Core.Tests.dll (.NETCoreApp,Version=v8.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.92]     OpenClicky.Core.Tests.OwnedBrowser.OwnedBrowserTests.BootstrapWithCommittedStateFinalizesWithoutResettingIt [FAIL]
+  Failed OpenClicky.Core.Tests.OwnedBrowser.OwnedBrowserTests.BootstrapWithCommittedStateFinalizesWithoutResettingIt [98 ms]
+  Error Message:
+   System.InvalidOperationException : Refusing a foreign browser root.
+  Stack Trace:
+     at OpenClicky.Core.OwnedBrowser.OwnedBrowserStore..ctor(String storageParent, Action beforeLease) in D:\OpenClicky\.codex-build\aside-owned-browser-20261028\apps\windows\OpenClicky.Core\OwnedBrowser\OwnedBrowserStore.cs:line 33
+   at OpenClicky.Core.OwnedBrowser.OwnedBrowserStore..ctor(String storageParent) in D:\OpenClicky\.codex-build\aside-owned-browser-20261028\apps\windows\OpenClicky.Core\OwnedBrowser\OwnedBrowserStore.cs:line 19
+   at OpenClicky.Core.Tests.OwnedBrowser.OwnedBrowserTests.BootstrapWithCommittedStateFinalizesWithoutResettingIt() in D:\OpenClicky\.codex-build\aside-owned-browser-20261028\tests\OpenClicky.Core.Tests\OwnedBrowser\OwnedBrowserTests.cs:line 58
+   at System.RuntimeMethodHandle.InvokeMethod(Object target, Void** arguments, Signature sig, Boolean isConstructor)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:01.14]     OpenClicky.Core.Tests.OwnedBrowser.OwnedBrowserTests.InterruptedBootstrapWithoutStateCanRetry(hasBootstrapMarker: True) [FAIL]
+[xUnit.net 00:00:01.14]     OpenClicky.Core.Tests.OwnedBrowser.OwnedBrowserTests.InterruptedBootstrapWithoutStateCanRetry(hasBootstrapMarker: False) [FAIL]
+[xUnit.net 00:00:01.23]     OpenClicky.Core.Tests.OwnedBrowser.OwnedBrowserTests.InitializerThatObtainsLeaseLaterLoadsAlreadyCommittedWorkspaceAndTab [FAIL]
+  Failed OpenClicky.Core.Tests.OwnedBrowser.OwnedBrowserTests.InterruptedBootstrapWithoutStateCanRetry(hasBootstrapMarker: True) [3 ms]
+  Error Message:
+   System.InvalidOperationException : Refusing a foreign browser root.
+  Stack Trace:
+     at OpenClicky.Core.OwnedBrowser.OwnedBrowserStore..ctor(String storageParent, Action beforeLease) in D:\OpenClicky\.codex-build\aside-owned-browser-20261028\apps\windows\OpenClicky.Core\OwnedBrowser\OwnedBrowserStore.cs:line 33
+   at OpenClicky.Core.OwnedBrowser.OwnedBrowserStore..ctor(String storageParent) in D:\OpenClicky\.codex-build\aside-owned-browser-20261028\apps\windows\OpenClicky.Core\OwnedBrowser\OwnedBrowserStore.cs:line 19
+   at OpenClicky.Core.Tests.OwnedBrowser.OwnedBrowserTests.InterruptedBootstrapWithoutStateCanRetry(Boolean hasBootstrapMarker) in D:\OpenClicky\.codex-build\aside-owned-browser-20261028\tests\OpenClicky.Core.Tests\OwnedBrowser\OwnedBrowserTests.cs:line 39
+   at System.RuntimeMethodHandle.InvokeMethod(Object target, Void** arguments, Signature sig, Boolean isConstructor)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+  Failed OpenClicky.Core.Tests.OwnedBrowser.OwnedBrowserTests.InterruptedBootstrapWithoutStateCanRetry(hasBootstrapMarker: False) [2 ms]
+  Error Message:
+   System.InvalidOperationException : Refusing a foreign browser root.
+  Stack Trace:
+     at OpenClicky.Core.OwnedBrowser.OwnedBrowserStore..ctor(String storageParent, Action beforeLease) in D:\OpenClicky\.codex-build\aside-owned-browser-20261028\apps\windows\OpenClicky.Core\OwnedBrowser\OwnedBrowserStore.cs:line 33
+   at OpenClicky.Core.OwnedBrowser.OwnedBrowserStore..ctor(String storageParent) in D:\OpenClicky\.codex-build\aside-owned-browser-20261028\apps\windows\OpenClicky.Core\OwnedBrowser\OwnedBrowserStore.cs:line 19
+   at OpenClicky.Core.Tests.OwnedBrowser.OwnedBrowserTests.InterruptedBootstrapWithoutStateCanRetry(Boolean hasBootstrapMarker) in D:\OpenClicky\.codex-build\aside-owned-browser-20261028\tests\OpenClicky.Core.Tests\OwnedBrowser\OwnedBrowserTests.cs:line 39
+   at InvokeStub_OwnedBrowserTests.InterruptedBootstrapWithoutStateCanRetry(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed OpenClicky.Core.Tests.OwnedBrowser.OwnedBrowserTests.InitializerThatObtainsLeaseLaterLoadsAlreadyCommittedWorkspaceAndTab [40 ms]
+  Error Message:
+   Assert.Single() Failure: The collection was empty
+  Stack Trace:
+     at OpenClicky.Core.Tests.OwnedBrowser.OwnedBrowserTests.InitializerThatObtainsLeaseLaterLoadsAlreadyCommittedWorkspaceAndTab() in D:\OpenClicky\.codex-build\aside-owned-browser-20261028\tests\OpenClicky.Core.Tests\OwnedBrowser\OwnedBrowserTests.cs:line 22
+   at System.RuntimeMethodHandle.InvokeMethod(Object target, Void** arguments, Signature sig, Boolean isConstructor)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+
+Failed!  - Failed:     4, Passed:    34, Skipped:     0, Total:    38, Duration: 2 s - OpenClicky.Core.Tests.dll (net8.0)
