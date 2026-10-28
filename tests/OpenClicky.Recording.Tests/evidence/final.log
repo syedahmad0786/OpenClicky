@@ -1,0 +1,8 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  OpenClicky.Recording -> D:\OpenClicky\.codex-build\aside-recording-engine-20261028\apps\windows\OpenClicky.Recording\bin\Release\net8.0\OpenClicky.Recording.dll
+  OpenClicky.Recording.Tests -> D:\OpenClicky\.codex-build\aside-recording-engine-20261028\tests\OpenClicky.Recording.Tests\bin\Release\net8.0\OpenClicky.Recording.Tests.dll
+Test run for D:\OpenClicky\.codex-build\aside-recording-engine-20261028\tests\OpenClicky.Recording.Tests\bin\Release\net8.0\OpenClicky.Recording.Tests.dll (.NETCoreApp,Version=v8.0)
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:    16, Skipped:     0, Total:    16, Duration: 4 s - OpenClicky.Recording.Tests.dll (net8.0)

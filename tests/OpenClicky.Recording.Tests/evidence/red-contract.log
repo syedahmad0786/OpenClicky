@@ -1,0 +1,123 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  OpenClicky.Recording -> D:\OpenClicky\.codex-build\aside-recording-engine-20261028\apps\windows\OpenClicky.Recording\bin\Release\net8.0\OpenClicky.Recording.dll
+  OpenClicky.Recording.Tests -> D:\OpenClicky\.codex-build\aside-recording-engine-20261028\tests\OpenClicky.Recording.Tests\bin\Release\net8.0\OpenClicky.Recording.Tests.dll
+Test run for D:\OpenClicky\.codex-build\aside-recording-engine-20261028\tests\OpenClicky.Recording.Tests\bin\Release\net8.0\OpenClicky.Recording.Tests.dll (.NETCoreApp,Version=v8.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:01.03]     RecorderTests.PrecancelDoesNotCreateOutput [FAIL]
+[xUnit.net 00:00:01.04]     RecorderTests.DeviceIsOneArgumentNoShell [FAIL]
+[xUnit.net 00:00:01.04]     RecorderTests.UnsafeOutputRootsRejected(root: "C:\\bad:stream") [FAIL]
+[xUnit.net 00:00:01.04]     RecorderTests.UnsafeOutputRootsRejected(root: "relative") [FAIL]
+[xUnit.net 00:00:01.04]     RecorderTests.UnsafeOutputRootsRejected(root: "\\\\server\\share") [FAIL]
+[xUnit.net 00:00:01.05]     RecorderTests.RejectInvalidRectangleAndLimits [FAIL]
+[xUnit.net 00:00:01.05]     RecorderTests.InvalidExecutableFailsWithoutPublishing [FAIL]
+[xUnit.net 00:00:01.05]     RecorderTests.CancelDeletesPartialAndIsIdempotent [FAIL]
+  Failed RecorderTests.PrecancelDoesNotCreateOutput [141 ms]
+  Error Message:
+   Assert.ThrowsAny() Failure: Exception type was not compatible
+Expected: typeof(System.OperationCanceledException)
+Actual:   typeof(System.NotImplementedException)
+---- System.NotImplementedException : The method or operation is not implemented.
+  Stack Trace:
+     at RecorderTests.PrecancelDoesNotCreateOutput() in D:\OpenClicky\.codex-build\aside-recording-engine-20261028\tests\OpenClicky.Recording.Tests\RecorderTests.cs:line 15
+--- End of stack trace from previous location ---
+----- Inner Stack Trace -----
+   at OpenClicky.Recording.FfmpegRecorder.StartAsync(RecordingRequest request, CancellationToken cancellationToken) in D:\OpenClicky\.codex-build\aside-recording-engine-20261028\apps\windows\OpenClicky.Recording\Contract.cs:line 9
+   at RecorderTests.<>c__DisplayClass7_0.<PrecancelDoesNotCreateOutput>b__0() in D:\OpenClicky\.codex-build\aside-recording-engine-20261028\tests\OpenClicky.Recording.Tests\RecorderTests.cs:line 15
+  Failed RecorderTests.DeviceIsOneArgumentNoShell [2 ms]
+  Error Message:
+   System.NotImplementedException : The method or operation is not implemented.
+  Stack Trace:
+     at OpenClicky.Recording.FfmpegRecorder.BuildArguments(RecordingRequest request, String outputPath) in D:\OpenClicky\.codex-build\aside-recording-engine-20261028\apps\windows\OpenClicky.Recording\Contract.cs:line 10
+   at RecorderTests.DeviceIsOneArgumentNoShell() in D:\OpenClicky\.codex-build\aside-recording-engine-20261028\tests\OpenClicky.Recording.Tests\RecorderTests.cs:line 14
+   at System.RuntimeMethodHandle.InvokeMethod(Object target, Void** arguments, Signature sig, Boolean isConstructor)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed RecorderTests.UnsafeOutputRootsRejected(root: "C:\\bad:stream") [< 1 ms]
+  Error Message:
+   Assert.ThrowsAny() Failure: No exception was thrown
+Expected: typeof(System.ArgumentException)
+  Stack Trace:
+     at RecorderTests.UnsafeOutputRootsRejected(String root) in D:\OpenClicky\.codex-build\aside-recording-engine-20261028\tests\OpenClicky.Recording.Tests\RecorderTests.cs:line 13
+   at System.RuntimeMethodHandle.InvokeMethod(Object target, Void** arguments, Signature sig, Boolean isConstructor)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+  Failed RecorderTests.UnsafeOutputRootsRejected(root: "relative") [< 1 ms]
+  Error Message:
+   Assert.ThrowsAny() Failure: No exception was thrown
+Expected: typeof(System.ArgumentException)
+  Stack Trace:
+     at RecorderTests.UnsafeOutputRootsRejected(String root) in D:\OpenClicky\.codex-build\aside-recording-engine-20261028\tests\OpenClicky.Recording.Tests\RecorderTests.cs:line 13
+   at InvokeStub_RecorderTests.UnsafeOutputRootsRejected(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed RecorderTests.UnsafeOutputRootsRejected(root: "\\\\server\\share") [< 1 ms]
+  Error Message:
+   Assert.ThrowsAny() Failure: No exception was thrown
+Expected: typeof(System.ArgumentException)
+  Stack Trace:
+     at RecorderTests.UnsafeOutputRootsRejected(String root) in D:\OpenClicky\.codex-build\aside-recording-engine-20261028\tests\OpenClicky.Recording.Tests\RecorderTests.cs:line 13
+   at InvokeStub_RecorderTests.UnsafeOutputRootsRejected(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed RecorderTests.RejectInvalidRectangleAndLimits [2 ms]
+  Error Message:
+   Assert.Throws() Failure: Exception type was not an exact match
+Expected: typeof(System.ArgumentException)
+Actual:   typeof(System.NotImplementedException)
+---- System.NotImplementedException : The method or operation is not implemented.
+  Stack Trace:
+     at RecorderTests.RejectInvalidRectangleAndLimits() in D:\OpenClicky\.codex-build\aside-recording-engine-20261028\tests\OpenClicky.Recording.Tests\RecorderTests.cs:line 11
+--- End of stack trace from previous location ---
+----- Inner Stack Trace -----
+   at OpenClicky.Recording.FfmpegRecorder.StartAsync(RecordingRequest request, CancellationToken cancellationToken) in D:\OpenClicky\.codex-build\aside-recording-engine-20261028\apps\windows\OpenClicky.Recording\Contract.cs:line 9
+   at RecorderTests.<>c__DisplayClass4_0.<RejectInvalidRectangleAndLimits>b__0() in D:\OpenClicky\.codex-build\aside-recording-engine-20261028\tests\OpenClicky.Recording.Tests\RecorderTests.cs:line 11
+  Failed RecorderTests.InvalidExecutableFailsWithoutPublishing [1 ms]
+  Error Message:
+   System.NotImplementedException : The method or operation is not implemented.
+  Stack Trace:
+     at OpenClicky.Recording.FfmpegRecorder.StartAsync(RecordingRequest request, CancellationToken cancellationToken) in D:\OpenClicky\.codex-build\aside-recording-engine-20261028\apps\windows\OpenClicky.Recording\Contract.cs:line 9
+   at RecorderTests.InvalidExecutableFailsWithoutPublishing() in D:\OpenClicky\.codex-build\aside-recording-engine-20261028\tests\OpenClicky.Recording.Tests\RecorderTests.cs:line 20
+--- End of stack trace from previous location ---
+  Failed RecorderTests.CancelDeletesPartialAndIsIdempotent [< 1 ms]
+  Error Message:
+   System.NotImplementedException : The method or operation is not implemented.
+  Stack Trace:
+     at OpenClicky.Recording.FfmpegRecorder.StartAsync(RecordingRequest request, CancellationToken cancellationToken) in D:\OpenClicky\.codex-build\aside-recording-engine-20261028\apps\windows\OpenClicky.Recording\Contract.cs:line 9
+   at RecorderTests.CancelDeletesPartialAndIsIdempotent() in D:\OpenClicky\.codex-build\aside-recording-engine-20261028\tests\OpenClicky.Recording.Tests\RecorderTests.cs:line 17
+--- End of stack trace from previous location ---
+[xUnit.net 00:00:01.09]     RecorderTests.SyntheticEncodeContainsVideoAndAudio [FAIL]
+[xUnit.net 00:00:01.09]     RecorderTests.StopProducesPlayableLocalOutput [FAIL]
+[xUnit.net 00:00:01.09]     RecorderTests.ConsentAndExplicitSourcesRequired [FAIL]
+[xUnit.net 00:00:01.09]     RecorderTests.RuntimeCancellationStopsProcess [FAIL]
+  Failed RecorderTests.SyntheticEncodeContainsVideoAndAudio [2 ms]
+  Error Message:
+   System.NotImplementedException : The method or operation is not implemented.
+  Stack Trace:
+     at OpenClicky.Recording.FfmpegRecorder.StartAsync(RecordingRequest request, CancellationToken cancellationToken) in D:\OpenClicky\.codex-build\aside-recording-engine-20261028\apps\windows\OpenClicky.Recording\Contract.cs:line 9
+   at RecorderTests.SyntheticEncodeContainsVideoAndAudio() in D:\OpenClicky\.codex-build\aside-recording-engine-20261028\tests\OpenClicky.Recording.Tests\RecorderTests.cs:line 16
+--- End of stack trace from previous location ---
+  Failed RecorderTests.StopProducesPlayableLocalOutput [1 ms]
+  Error Message:
+   System.NotImplementedException : The method or operation is not implemented.
+  Stack Trace:
+     at OpenClicky.Recording.FfmpegRecorder.StartAsync(RecordingRequest request, CancellationToken cancellationToken) in D:\OpenClicky\.codex-build\aside-recording-engine-20261028\apps\windows\OpenClicky.Recording\Contract.cs:line 9
+   at RecorderTests.StopProducesPlayableLocalOutput() in D:\OpenClicky\.codex-build\aside-recording-engine-20261028\tests\OpenClicky.Recording.Tests\RecorderTests.cs:line 18
+--- End of stack trace from previous location ---
+  Failed RecorderTests.ConsentAndExplicitSourcesRequired [< 1 ms]
+  Error Message:
+   Assert.Throws() Failure: Exception type was not an exact match
+Expected: typeof(System.ArgumentException)
+Actual:   typeof(System.NotImplementedException)
+---- System.NotImplementedException : The method or operation is not implemented.
+  Stack Trace:
+     at RecorderTests.ConsentAndExplicitSourcesRequired() in D:\OpenClicky\.codex-build\aside-recording-engine-20261028\tests\OpenClicky.Recording.Tests\RecorderTests.cs:line 10
+--- End of stack trace from previous location ---
+----- Inner Stack Trace -----
+   at OpenClicky.Recording.FfmpegRecorder.StartAsync(RecordingRequest request, CancellationToken cancellationToken) in D:\OpenClicky\.codex-build\aside-recording-engine-20261028\apps\windows\OpenClicky.Recording\Contract.cs:line 9
+   at RecorderTests.<>c__DisplayClass3_0.<ConsentAndExplicitSourcesRequired>b__0() in D:\OpenClicky\.codex-build\aside-recording-engine-20261028\tests\OpenClicky.Recording.Tests\RecorderTests.cs:line 10
+  Failed RecorderTests.RuntimeCancellationStopsProcess [< 1 ms]
+  Error Message:
+   System.NotImplementedException : The method or operation is not implemented.
+  Stack Trace:
+     at OpenClicky.Recording.FfmpegRecorder.StartAsync(RecordingRequest request, CancellationToken cancellationToken) in D:\OpenClicky\.codex-build\aside-recording-engine-20261028\apps\windows\OpenClicky.Recording\Contract.cs:line 9
+   at RecorderTests.RuntimeCancellationStopsProcess() in D:\OpenClicky\.codex-build\aside-recording-engine-20261028\tests\OpenClicky.Recording.Tests\RecorderTests.cs:line 21
+--- End of stack trace from previous location ---
+
+Failed!  - Failed:    12, Passed:     1, Skipped:     0, Total:    13, Duration: 193 ms - OpenClicky.Recording.Tests.dll (net8.0)
