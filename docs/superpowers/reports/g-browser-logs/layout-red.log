@@ -1,0 +1,20 @@
+
+[1m[46m RUN [49m[22m [36mv3.2.4 [39m[90mD:/OpenClicky/.codex-build/aside-g-browser-ui-20261028/apps/companion-workspace[39m
+
+ [32mΓ£ô[39m src/browser/BrowserApp.test.tsx [2m([22m[2m13 tests[22m[2m)[22m[33m 372[2mms[22m[39m
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ» Failed Suites 1 ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»
+
+ FAIL  src/browser/layout.test.ts [ src/browser/layout.test.ts ]
+TypeError: The URL must be of scheme file
+ Γ¥» src/browser/layout.test.ts:4:12
+
+
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[1/1]ΓÄ»
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[32m13 passed[39m[22m[90m (13)[39m
+[2m   Start at [22m 09:47:36
+[2m   Duration [22m 2.08s[2m (transform 129ms, setup 247ms, collect 330ms, tests 372ms, environment 1.33s, prepare 494ms)[22m
+

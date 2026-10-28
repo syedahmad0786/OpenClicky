@@ -1,0 +1,6 @@
+
+> openclicky-companion-workspace@0.1.0 test D:\OpenClicky\.codex-build\aside-g-browser-ui-20261028\apps\companion-workspace
+> pnpm build:server && vitest run
+
+The system cannot find the path specified.
+ΓÇëELIFECYCLEΓÇë Test failed. See above for more details.

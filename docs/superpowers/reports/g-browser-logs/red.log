@@ -1,0 +1,32 @@
+
+[1m[46m RUN [49m[22m [36mv3.2.4 [39m[90mD:/OpenClicky/.codex-build/aside-g-browser-ui-20261028/apps/companion-workspace[39m
+
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/browser/BrowserApp.test.tsx [ src/browser/BrowserApp.test.tsx ]
+Error: Failed to resolve import "./BrowserApp" from "src/browser/BrowserApp.test.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: D:/OpenClicky/.codex-build/aside-g-browser-ui-20261028/apps/companion-workspace/src/browser/BrowserApp.test.tsx:3:27
+  2  |  import { afterEach, describe, expect, it, vi } from "vitest";
+  3  |  import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+  4  |  import { BrowserApp } from "./BrowserApp";
+     |                              ^
+  5  |  import { createBrowserBridge } from "./bridge";
+  6  |  afterEach(cleanup);
+ ❯ TransformPluginContext._formatLog node_modules/.pnpm/vite@7.1.7_@types+node@22.18.6_tsx@4.20.6/node_modules/vite/dist/node/chunks/dep-Bm2ujbhY.js:31185:43
+ ❯ TransformPluginContext.error node_modules/.pnpm/vite@7.1.7_@types+node@22.18.6_tsx@4.20.6/node_modules/vite/dist/node/chunks/dep-Bm2ujbhY.js:31182:14
+ ❯ normalizeUrl node_modules/.pnpm/vite@7.1.7_@types+node@22.18.6_tsx@4.20.6/node_modules/vite/dist/node/chunks/dep-Bm2ujbhY.js:29665:18
+ ❯ node_modules/.pnpm/vite@7.1.7_@types+node@22.18.6_tsx@4.20.6/node_modules/vite/dist/node/chunks/dep-Bm2ujbhY.js:29723:32
+ ❯ TransformPluginContext.transform node_modules/.pnpm/vite@7.1.7_@types+node@22.18.6_tsx@4.20.6/node_modules/vite/dist/node/chunks/dep-Bm2ujbhY.js:29691:4
+ ❯ EnvironmentPluginContainer.transform node_modules/.pnpm/vite@7.1.7_@types+node@22.18.6_tsx@4.20.6/node_modules/vite/dist/node/chunks/dep-Bm2ujbhY.js:30984:14
+ ❯ loadAndTransform node_modules/.pnpm/vite@7.1.7_@types+node@22.18.6_tsx@4.20.6/node_modules/vite/dist/node/chunks/dep-Bm2ujbhY.js:26116:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [2mno tests[22m
+[2m   Start at [22m 09:45:02
+[2m   Duration [22m 13.15s[2m (transform 34ms, setup 2.41s, collect 0ms, tests 0ms, environment 10.18s, prepare 205ms)[22m
+
