@@ -4,14 +4,35 @@ using OpenClicky.Core.Browser;
 namespace OpenClicky.App;
 internal sealed partial class OwnedBrowserWindow
 {
- internal IOwnedBrowserAutomationHost CreateAutomationHost() => new AutomationHost(this);
+ private readonly List<WeakReference<AutomationHost>> automationHosts = new();
+ internal IOwnedBrowserAutomationHost CreateAutomationHost() {
+  if(ending || IsDisposed) throw new InvalidOperationException("Window unavailable.");
+  var host=new AutomationHost(this);automationHosts.Add(new(host));return host;
+ }
+ private void RevokeAutomationHosts() {
+  foreach(var weak in automationHosts) if(weak.TryGetTarget(out var host)) host.Revoke();
+  automationHosts.Clear();
+ }
  private sealed class AutomationHost(OwnedBrowserWindow w):IOwnedBrowserAutomationHost
  {
   private readonly HashSet<Guid> owned=new();
-  private Task<T> Ui<T>(Func<Task<T>> action) {
+  private async Task<T> Ui<T>(Func<Task<T>> action) {
    var done=new TaskCompletionSource<T>(TaskCreationOptions.RunContinuationsAsynchronously);
-   if(w.IsDisposed || !w.IsHandleCreated) return Task.FromException<T>(new InvalidOperationException("Window unavailable."));
-   w.BeginInvoke(async ()=>{try{done.SetResult(await action());}catch(Exception e){done.SetException(e);}});return done.Task;
+   if(w.ending || w.IsDisposed || !w.IsHandleCreated) throw new InvalidOperationException("Window unavailable.");
+   EventHandler closed=(_,_)=>done.TrySetException(new InvalidOperationException("Window closed."));
+   w.Disposed+=closed;
+   try {
+    if(w.ending || w.IsDisposed) throw new InvalidOperationException("Window unavailable.");
+    w.BeginInvoke(async ()=>{try{if(w.ending)throw new InvalidOperationException("Window closing.");done.TrySetResult(await action());}catch(Exception e){done.TrySetException(e);}});
+    return await done.Task.ConfigureAwait(false);
+   } finally {w.Disposed-=closed;}
+  }
+  internal void Revoke() {
+   foreach(var id in owned.ToArray()) {
+    var workspace=w.tabs.TryGetValue(id,out var tab)?tab.WorkspaceId:null;
+    if(workspace is not null) Close(workspace,id);
+    else owned.Remove(id);
+   }
   }
   private OwnedBrowserTab Require(string workspace,Guid id) {
    if(w.ending || !owned.Contains(id) || !w.tabs.TryGetValue(id,out var tab) || tab.WorkspaceId!=workspace || !w.store.List().Any(x=>x.Id==workspace && x.Tabs.Any(t=>t.Id==id))) throw new InvalidOperationException("Stale or foreign tab.");return tab;
@@ -39,6 +60,6 @@ internal sealed partial class OwnedBrowserWindow
    if(w.store.List().Any(x=>x.Id==workspace&&x.Tabs.Any(t=>t.Id==id)))w.store.CloseTab(workspace,id);
    if(w.tabs.Remove(id,out var removed))removed.Dispose();owned.Remove(id);if(w.activeTab==id)w.activeTab=null;w.Publish();
   }
-  public async Task CloseAsync(string workspace,Guid id){if(w.IsDisposed){if(owned.Remove(id)&&w.store.List().Any(x=>x.Id==workspace&&x.Tabs.Any(t=>t.Id==id)))w.store.CloseTab(workspace,id);return;}await Ui(()=>{Close(workspace,id);return Task.FromResult(true);});}
+  public async Task CloseAsync(string workspace,Guid id){if(w.IsDisposed)return;await Ui(()=>{Close(workspace,id);return Task.FromResult(true);});}
  }
 }

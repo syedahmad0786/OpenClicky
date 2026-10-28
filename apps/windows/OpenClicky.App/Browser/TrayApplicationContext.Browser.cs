@@ -107,18 +107,30 @@ internal sealed partial class TrayApplicationContext
     }
 
     /// <summary>
-    /// The task's browser gate, on its access snapshot; null when no browser is connected. Its owner calls EndAsync on every exit.
+    /// The task's frozen-route browser gate and cleanup lifetime. The external route may have no session; owned setup fails closed.
     /// The run's hooks: <paramref name="stop"/> cancels it (the extension's Stop), <paramref name="pause"/> holds every page command
     /// while it is paused, and <paramref name="beforeApproval"/> runs before each approval and its lease is held while it asks.
     /// </summary>
-    private ChromeBridgeSession? CreateBrowserSession(AgentAccessMode access, JobRun? work, string runId, Action stop,
-        Func<CancellationToken, Task> pause, Func<CancellationToken, Task<IAsyncDisposable?>> beforeApproval)
+    private Task<OwnedJobSession> CreateBrowserSessionAsync(AgentAccessMode access, JobRun? work, string runId, Action stop,
+        Func<CancellationToken, Task> pause, Func<CancellationToken, Task<IAsyncDisposable?>> beforeApproval, CancellationToken token)
     {
-        if (_browserBridge is not { } bridge || !BrowserGate.OffersSession(bridge.IsConnected, BrowserRegistered())) return null;
+        var bridge = _browserBridge;
+        var route = work is not null && _browserRoutes.TryGetValue(work, out var frozen) ? frozen : new BrowserJobRoute();
         var identity = new BrowserTaskIdentity(runId, work?.Job.Id ?? "task-" + runId, work?.Job.Title ?? "OpenClicky task", work?.Job.Colour ?? "blue");
-        return new ChromeBridgeSession(new PausableBrowserBridge(bridge, pause), new BrowserApprovalBroker(_confirm.ConfirmNonInputAsync, beforeApproval),
-            access, identity, AgentDenyList.Fragments(AgentDenyList.ParseExtraFragments(_settings.AgentDenyListExtra)),
-            work is null ? null : _work.OutputFolder(work.Job), _browserStops.Register(runId, stop));
+        return OwnedJobSession.CreateAsync(route, bridge is not null && BrowserGate.OffersSession(bridge.IsConnected, BrowserRegistered()) ? bridge : null,
+            t => CreateOwnedJobHostAsync(route.WorkspaceId!, t), selected =>
+            {
+                var registration = _browserStops.Register(runId, stop);
+                try
+                {
+                    return new ChromeBridgeSession(new PausableBrowserBridge(selected, pause),
+                        new BrowserApprovalBroker(_confirm.ConfirmNonInputAsync,
+                            route.IsOwned ? async t => { await pause(t).ConfigureAwait(false); return null; } : beforeApproval),
+                        access, identity, AgentDenyList.Fragments(AgentDenyList.ParseExtraFragments(_settings.AgentDenyListExtra)),
+                        work is null ? null : _work.OutputFolder(work.Job), registration);
+                }
+                catch { registration.Dispose(); throw; }
+            }, identity, token);
     }
 
     /// <summary>Settings → Integrations, where the browser card lives (the classic "Set up Chrome tabs" button).</summary>
@@ -134,6 +146,7 @@ internal sealed partial class TrayApplicationContext
         if (BrowserSetupArgs.Parse(arg) is not { } request) { Log("settings: unknown browser setup arg"); return; }
         switch (request.Op)
         {
+            case "jobRoute": ShowBrowserRouteSetup(); break;
             case "connect": ConnectBrowser(request.Browser!, request.Profile!); break;
             case "openExtensions":
                 var stored = BrowserConnectionStore.Load(BrowserConnectionStore.DefaultPath);

@@ -3,7 +3,7 @@ using System.Text.Json;
 
 namespace OpenClicky.Core.Browser;
 
-public sealed record BrowserConnection(string? BrowserId = null, string? ProfileDirectory = null, string? SelectedInstance = null, bool Registered = false);
+public sealed record BrowserConnection(string? BrowserId = null, string? ProfileDirectory = null, string? SelectedInstance = null, bool Registered = false, string? OwnedWorkspaceId = null);
 
 /// <summary>The user's chosen browser/profile, kept at %LOCALAPPDATA%\OpenClicky\BrowserBridge\connection.json.</summary>
 public static class BrowserConnectionStore

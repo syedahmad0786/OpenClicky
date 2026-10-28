@@ -17,4 +17,5 @@
     <ProjectReference Include="..\..\apps\windows\OpenClicky.Core\OpenClicky.Core.csproj" />
     <ProjectReference Include="..\..\apps\windows\OpenClicky.Providers\OpenClicky.Providers.csproj" />
   </ItemGroup>
+  <ItemGroup><Compile Include="../../apps/windows/OpenClicky.App/Browser/OwnedJobSession.cs" Link="OwnedJobSession.cs" /></ItemGroup>
 </Project>

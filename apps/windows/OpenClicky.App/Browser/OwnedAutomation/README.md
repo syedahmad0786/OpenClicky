@@ -1,11 +1,11 @@
 # G5 owned browser transport MVP
 
-Parent wiring only, not activated by this commit:
+Parent route integration is implemented in the existing job factory; see JOB-ROUTING.md. Transport requirements:
 
 1. On the UI thread, after the native window is initialized, obtain window.CreateAutomationHost(). Create a separate host per job. Freeze the workspace at SEND time, alongside the existing BrowserTaskIdentity and access snapshot. Never derive workspace or page context later from activeWorkspace/activeTab/current text. This MVP adopts no existing user tab and has no implicit current page.
 2. Create OwnedBrowserAutomationBridge(host, identity.Task, identity.Owner, frozenWorkspaceId). In TrayApplicationContext.CreateBrowserSession selection, use this IBrowserBridge in the SAME PausableBrowserBridge, BrowserApprovalBroker, ChromeBridgeSession constructor and BrowserStopRegistry lease already used by Chrome. Keep Chrome selection/registration behavior unchanged. Background browser approval beforeApproval must not acquire or confer physical desktop permission.
 3. In every exit path await session.EndAsync(tidy, CancellationToken.None), then await ownedBridge.DisposeAsync() in finally as a cleanup retry. Stop cancels the job token; the existing job finalizer must perform these awaits. Dispose the adapter before the window/store. TrackTask disposal revokes immediately but does not synchronously block the UI thread on cleanup.
-4. AgentControl remains false. Only parent attachment of an approved, live adapter may change capability reporting; merely creating a host is not attachment. No factory, selection, settings, frontend or Tray behavior is changed here.
+4. AgentControl remains false. Only parent attachment of an approved, live adapter may change capability reporting; merely creating a host is not attachment. The parent route is explicitly selected through browser setup. The isolated unified MVP remains manual.
 
 Supported: tabs, open (new owned tab), close, snapshot, extract, click, fill (non-password/file input and textarea), scroll, back, end. All page operations require explicit local numeric tabId. Click/fill also require the snapshot token returned by the latest snapshot, plus ref. Unsupported operations including arbitrary javascript, upload, download, batch and coordinate input fail closed. No CDP/debugging port, desktop input, provider call or page-facing privileged bridge.
 

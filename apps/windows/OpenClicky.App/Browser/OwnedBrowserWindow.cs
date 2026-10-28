@@ -145,9 +145,7 @@ internal sealed partial class OwnedBrowserWindow : Form
     { try { await DispatchAsync(new("native", command, JsonSerializer.SerializeToElement(payload))); } catch { error = "Browser shortcut unavailable in the current state."; Publish(); } }
     protected override void Dispose(bool disposing)
     {
-        if (disposing && !ending) { ending = true; chrome.Dispose(); foreach (var tab in tabs.Values) tab.Dispose(); tabs.Clear(); }
+        if (disposing && !ending) { ending = true; RevokeAutomationHosts(); chrome.Dispose(); foreach (var tab in tabs.Values) tab.Dispose(); tabs.Clear(); }
         base.Dispose(disposing);
     }
 }
-
-

@@ -236,6 +236,7 @@ internal sealed partial class TrayApplicationContext
             // The access mode is snapshotted here, once: a settings change never widens a running job.
             run = new JobRun(saved, string.IsNullOrWhiteSpace(followUp) ? saved.Prompt : followUp.Trim(), routineId,
                 _sandboxDemo ? AgentAccessMode.ConfirmEach : _settings.AgentAccess, outputs, fromTalk);
+            CaptureBrowserRoute(run);
             try { _work.RetireNote(run.Job); } // the agent starts a fresh note.md; the last one stays readable
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { Log("job_note_error=" + ex.GetType().Name); }
             _work.SetJobState(run.Job.Id, WorkJobStates.Running, DateTimeOffset.UtcNow);
