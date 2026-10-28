@@ -797,6 +797,44 @@ public class CompanionWorkflowTests
     }
 
     [Fact]
+    public async Task EarlyReturnTurnWaitsForHighlightConsumptionBeforeIdle()
+    {
+        HighlightGesture? pending = null;
+        var takeStarted = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var allowTake = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var hotkey = new RaisingHotkey();
+        using var talk = new TalkOrchestrator(hotkey, new Overlay(), new Capture(), new Mic(), () => null,
+            () => new Talk((_, _) => Task.FromResult("ok [POINT:none]")), new Tts(),
+            () => new AppSettings { PersistConversationHistory = false, DebugTranscriptOverride = "What is this?" },
+            log: _ => { }, windowTitle: () => "1Password",
+            takeHighlight: () =>
+            {
+                takeStarted.TrySetResult();
+                allowTake.Task.GetAwaiter().GetResult();
+                return Interlocked.Exchange(ref pending, null);
+            });
+        talk.HeldRevealDelay = TimeSpan.Zero;
+        talk.Start();
+        talk.HeldTalkStarted += () => pending = Gesture(DateTimeOffset.UtcNow);
+
+        var completed = HoldTalkAsync(talk, hotkey);
+        try
+        {
+            await takeStarted.Task.WaitAsync(TimeSpan.FromSeconds(10));
+            // The consumer is deliberately parked, not merely slow: Idle must not precede cleanup.
+            Assert.False(completed.IsCompleted);
+            Assert.Equal(CompanionVoiceState.Processing, talk.State);
+            Assert.NotNull(pending);
+        }
+        finally
+        {
+            allowTake.TrySetResult();
+            await completed.WaitAsync(TimeSpan.FromSeconds(10));
+        }
+        Assert.Null(pending);
+    }
+
+    [Fact]
     public async Task EarlyReturnTurnDropsHighlight()
     {
         HighlightGesture? pending = null;
