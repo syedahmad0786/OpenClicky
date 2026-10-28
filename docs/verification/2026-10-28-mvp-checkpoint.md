@@ -44,3 +44,13 @@ An earlier test inadvertently attempted a real recording launch. The historical 
 Full receipts and logs: D:\OpenClicky\.artifacts\unified-20261028. Important files: mvp-final-native-build-result.json, mvp-final-native-tests-result.json, mvp-frontend-reconciled-tests-result.json, mvp-final-native-smokes-result.json, mvp-final-speech-result.json, mvp-final-stage-result.json. Synthetic transcript/notes and initial/follow-up evidence are also in speech-verification.
 
 OpenClicky.App.dll SHA256: 72ABF9C830CB3BBDCC9BCABD1EB641BF1C98D67ECDD5C6286A151E5ECCF988EB.
+
+## Final native verification at 16:41 PKT
+
+- Product source remains `103138428a66f69a26fb2de494d0a749eb7d16ec`; App DLL SHA256 `D6FA3CA7693687FF842CF6AA3B62CAD501317C1F07D903AEC3BE6C1FD331E192`. Documentation reconciliation does not rebuild or replace the frozen package.
+- Final aggregate: 3,081 formal tests (Core2,596 + Input52 + Recording24 + MeetingAudio22 + frontend387), Release builds, all three hidden native fixtures, staged composition and exact staged file-only synthetic speech passed.
+- Explicit visible production-context lifetime fixture passed: both windows, minimize/close preserve tray, zero source enumeration calls, canonical idle quit confirmed, exit0, owned GUID profile cleaned. This is not a long-duration or real-capture acceptance.
+- Visible toolbar pixels actually inspected: DPI144, native chrome180px, all three rows visible, footer bottom707 within viewport bottom719. Exact matching already-running isolated MVP PID16972 was checked read-only and its browser reopened from its idle-status tray menu. Zero physical input; two expected own context-key events. No recording controls, source refresh, normal host or account/provider settings touched. Existing process left running; its lifetime not adopted or terminated.
+- Current receipts: `D:\OpenClicky\.artifacts\unified-20261028\mvp-native-final-verification.json`, `mvp-fixed-visible-toolbar-result.json`, `mvp-fixed-lifetime-result.json`, `mvp-verified-speech-result.json` and `mvp-handoff.json`. Screenshot is saved in the parent session temporary directory and inspected before acceptance.
+- Independent source-file review remains unavailable, no conclusion. Real hardware/providers/accounts, production profiles, physical cross-monitor transitions and all99-feature acceptance remain unverified; E-S5 is provider-limited and E-S8 deferred. Native Win32 Edit insertion scope and the historical recording-launch incident remain unchanged.
+- See `2026-10-28-native-followup-fix.md` for failed optional hidden-image evidence and scope details. All native readiness monitors are deleted. No product code changed after the frozen verified build.
