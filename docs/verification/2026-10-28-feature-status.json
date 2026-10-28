@@ -519,13 +519,14 @@
       "referenceBehavior": "Paste + verify + clipboard restore; per-app strategies; refuses passwords/address bars; clipboard fallback card",
       "historicalDisposition": "Built — keeps the verified Unicode `SendInput` + UIA read-back, refuses passwords; a failed or unverifiable insert goes to the clipboard with a card; native check pending. Evidence: `DictationFlowTests`; Agent.Smoke `--dictation` fixture check (real control read back as `Say: Hello, world.`; real clipboard read back, user's clipboard restored)",
       "requestedCutoff": true,
-      "currentClassification": "Implementation exists; native acceptance remains scoped/pending",
-      "currentVerification": "Global baseline: Release build, Core/Input and frontend unit suites; not row-specific end-to-end proof",
-      "status": "Pending integration/acceptance",
+      "currentClassification": "Guarded native Win32 Edit multiline path integrated; uncertified destinations remain draft-only.",
+      "currentVerification": "Final release and full automated suites pass. Per-feature native/provider acceptance is not inferred from aggregate tests.",
+      "status": "Integrated; native/account acceptance remains scoped",
       "evidence": [
         "STATUS.md",
         "docs/heyclicky-parity/feature-ledger.md",
-        "docs/verification/2026-10-28-baseline.json"
+        "docs/verification/2026-10-28-baseline.json",
+        "docs/verification/2026-10-28-mvp-checkpoint.md"
       ]
     },
     {
@@ -609,13 +610,14 @@
       "referenceBehavior": "Keeps dictated transcripts for 14 days",
       "historicalDisposition": "Skip — not in the spec; it would keep a store of everything dictated; add only if a history UI is asked for",
       "requestedCutoff": true,
-      "currentClassification": "Unimplemented feature gap",
-      "currentVerification": "No new implementation acceptance",
-      "status": "Pending integration/acceptance",
+      "currentClassification": "Opt-in 14-day archive and lazy native history dialog integrated.",
+      "currentVerification": "Final release and full automated suites pass. Per-feature native/provider acceptance is not inferred from aggregate tests.",
+      "status": "Integrated; native/account acceptance remains scoped",
       "evidence": [
         "STATUS.md",
         "docs/heyclicky-parity/feature-ledger.md",
-        "docs/verification/2026-10-28-baseline.json"
+        "docs/verification/2026-10-28-baseline.json",
+        "docs/verification/2026-10-28-mvp-checkpoint.md"
       ]
     },
     {
@@ -639,13 +641,14 @@
       "referenceBehavior": "Adds the signed-in name and session terms to the vocabulary",
       "historicalDisposition": "Skip — the dictionary covers names the user cares about, and field context already reaches the tidy-up",
       "requestedCutoff": true,
-      "currentClassification": "Unimplemented feature gap",
-      "currentVerification": "No new implementation acceptance",
-      "status": "Pending integration/acceptance",
+      "currentClassification": "CurrentDictationPrompt factory and next-session vocabulary readiness wired.",
+      "currentVerification": "Final release and full automated suites pass. Per-feature native/provider acceptance is not inferred from aggregate tests.",
+      "status": "Integrated; native/account acceptance remains scoped",
       "evidence": [
         "STATUS.md",
         "docs/heyclicky-parity/feature-ledger.md",
-        "docs/verification/2026-10-28-baseline.json"
+        "docs/verification/2026-10-28-baseline.json",
+        "docs/verification/2026-10-28-mvp-checkpoint.md"
       ]
     },
     {
@@ -789,13 +792,14 @@
       "referenceBehavior": "Morning paper, suggestion cards, integration nudges (10 s dwell, ≤3/24 h, 48 h snooze), meeting countdown (from 75 s) — paused in 1.1.1",
       "historicalDisposition": "Built — brief, suggestions, connect nudges, meeting countdown; off by default; native check pending (rows P1–P4 below; sub-project P).",
       "requestedCutoff": true,
-      "currentClassification": "Implementation exists; native acceptance remains scoped/pending",
-      "currentVerification": "Global baseline: Release build, Core/Input and frontend unit suites; not row-specific end-to-end proof",
-      "status": "Pending integration/acceptance",
+      "currentClassification": "Validated proactive 1/3/5 cadence selector wired to existing scheduler.",
+      "currentVerification": "Final release and full automated suites pass. Per-feature native/provider acceptance is not inferred from aggregate tests.",
+      "status": "Integrated; native/account acceptance remains scoped",
       "evidence": [
         "STATUS.md",
         "docs/heyclicky-parity/feature-ledger.md",
-        "docs/verification/2026-10-28-baseline.json"
+        "docs/verification/2026-10-28-baseline.json",
+        "docs/verification/2026-10-28-mvp-checkpoint.md"
       ]
     },
     {
@@ -939,13 +943,14 @@
       "referenceBehavior": "The routines tool can change and inspect routines",
       "historicalDisposition": "Skip — the Settings Routines list already offers Run now, Pause/Resume and Delete; creation is by voice (plan task E11)",
       "requestedCutoff": true,
-      "currentClassification": "Unimplemented feature gap",
-      "currentVerification": "No new implementation acceptance",
-      "status": "Pending integration/acceptance",
+      "currentClassification": "Voice routine status/update/pause/resume/delete proposals wired; mutations await visible confirmation.",
+      "currentVerification": "Final release and full automated suites pass. Per-feature native/provider acceptance is not inferred from aggregate tests.",
+      "status": "Integrated; native/account acceptance remains scoped",
       "evidence": [
         "STATUS.md",
         "docs/heyclicky-parity/feature-ledger.md",
-        "docs/verification/2026-10-28-baseline.json"
+        "docs/verification/2026-10-28-baseline.json",
+        "docs/verification/2026-10-28-mvp-checkpoint.md"
       ]
     },
     {
@@ -1269,13 +1274,14 @@
       "referenceBehavior": "Edit in place",
       "historicalDisposition": "Skip — secrets are write-only by design: remove and add again. Labels can be renamed",
       "requestedCutoff": true,
-      "currentClassification": "Unimplemented feature gap",
-      "currentVerification": "No new implementation acceptance",
-      "status": "Pending integration/acceptance",
+      "currentClassification": "Native saved-connector edit routing and revision metadata wired.",
+      "currentVerification": "Final release and full automated suites pass. Per-feature native/provider acceptance is not inferred from aggregate tests.",
+      "status": "Integrated; native/account acceptance remains scoped",
       "evidence": [
         "STATUS.md",
         "docs/heyclicky-parity/feature-ledger.md",
-        "docs/verification/2026-10-28-baseline.json"
+        "docs/verification/2026-10-28-baseline.json",
+        "docs/verification/2026-10-28-mvp-checkpoint.md"
       ]
     },
     {
@@ -1299,13 +1305,14 @@
       "referenceBehavior": "Short summary under each app",
       "historicalDisposition": "Skip — agents call `connector_tools` for the real list; add it only if the tool description gets too long",
       "requestedCutoff": true,
-      "currentClassification": "Unimplemented feature gap",
-      "currentVerification": "No new implementation acceptance",
-      "status": "Pending integration/acceptance",
+      "currentClassification": "Bounded tool-derived capability descriptions wired.",
+      "currentVerification": "Final release and full automated suites pass. Per-feature native/provider acceptance is not inferred from aggregate tests.",
+      "status": "Integrated; native/account acceptance remains scoped",
       "evidence": [
         "STATUS.md",
         "docs/heyclicky-parity/feature-ledger.md",
-        "docs/verification/2026-10-28-baseline.json"
+        "docs/verification/2026-10-28-baseline.json",
+        "docs/verification/2026-10-28-mvp-checkpoint.md"
       ]
     },
     {
@@ -1344,13 +1351,14 @@
       "referenceBehavior": "Chrome/Brave/Edge/Arc/Vivaldi detection, profile picker, Install for me / I'll install it, Connected/Working, Disconnect",
       "historicalDisposition": "Built — Settings → Integrations → Browser lists detected Chrome (stable/Beta/Dev/Canary), Chromium, Edge, Brave and Vivaldi with their profiles; Connect registers the native host per browser (HKCU only, on the click), opens the profile's extensions page, shows the extension folder and copies its path; Connected / Working / Disconnect states and a profile switch when several profiles connect; native check pending. Evidence: `BrowserCatalogTests`, `BrowserConnectionStoreTests`, `BrowserNativeHostRegistrarTests`, `BrowserSetupArgsTests`, `BrowserGateTests`, vitest `browserCard.test.tsx` (commits e7727f4..cd76b02)",
       "requestedCutoff": true,
-      "currentClassification": "Implementation exists; native acceptance remains scoped/pending",
-      "currentVerification": "Global baseline: Release build, Core/Input and frontend unit suites; not row-specific end-to-end proof",
-      "status": "Pending integration/acceptance",
+      "currentClassification": "Explicit owned-browser route choice added to existing browser setup path.",
+      "currentVerification": "Final release and full automated suites pass. Per-feature native/provider acceptance is not inferred from aggregate tests.",
+      "status": "Integrated; native/account acceptance remains scoped",
       "evidence": [
         "STATUS.md",
         "docs/heyclicky-parity/feature-ledger.md",
-        "docs/verification/2026-10-28-baseline.json"
+        "docs/verification/2026-10-28-baseline.json",
+        "docs/verification/2026-10-28-mvp-checkpoint.md"
       ]
     },
     {
@@ -1359,13 +1367,14 @@
       "referenceBehavior": "MV3 extension using the debugging protocol: 24 operations (tabs, open, close, snapshot, extract, click, fill, type, press, scroll, wait_for, back, screenshot, click_at, hover_at, drag_at, javascript, upload, download, dialog, keep, batch …); page diffs; stable element refs; refuses password typing",
       "historicalDisposition": "Built — one `openclicky_browser` tool with the 24 operations over `chrome.debugger`; accessibility snapshots with stable refs (retired on navigation, never reused) and page diffs; password fields refused for `fill`, `type`, batch and `javascript`; `javascript` runs in an isolated world with cookies, storage and password values blocked; Confirm-each default, Preview read-only, Auto always asks for `javascript` and `upload`, decline ends the task's browser work; full-duplex native-host relay to a pipe-authenticated bridge server (up to 4 profiles, one selected); native check pending. Evidence: vitest `snapshot.test.mjs`, `page.test.mjs`, `inpage.test.mjs`, `core.test.mjs` (extension, 61 checks); `BrowserBridgeServerTests`, `BrowserOpsTests`, `BrowserUploadPolicyTests`, `ChromeBridgeSessionTests`, `BrowserNativeHostExeSmokeTests` (built exe → `ready{app:false}` → `ready{app:true}`); real-Chrome harness `apps/chrome-extension/test/cdp-smoke.mjs` (headless Chrome 155, throwaway profile, loopback CDP) — PASS: fixture server binds 127.0.0.1, DevTools endpoint is on 127.0.0.1, `netstat` shows the DevTools port listening only on 127.0.0.1 and owned by our Chrome, no non-loopback local address accepts a connection, navigate and settle, frame loading events fire, snapshot lists controls with refs, refs identical on a second snapshot, click returns a diff with the new line, fill and read-back (text, select, contenteditable), password fill and type refused with the exact refusal and the field stays empty, password text absent from snapshot and extract, covered click fails then succeeds with dismiss, extract has the table CSV and no field values, javascript returns the title and blocks `document.cookie`, `frames[0]` and `window[0]` cookie reads, storage and password reads, the alert blocks a click until `answerDialog`, screenshot is CSS-pixel sized (checked at device scale 2) and enables `click_at`, navigation retires refs, Enter before a snapshot is refused in a new epoch, back (commits e7727f4..cd76b02)",
       "requestedCutoff": true,
-      "currentClassification": "Implementation exists; native acceptance remains scoped/pending",
-      "currentVerification": "Global baseline: Release build, Core/Input and frontend unit suites; not row-specific end-to-end proof",
-      "status": "Pending integration/acceptance",
+      "currentClassification": "Owned transport connected to existing parent session factory; queued route freeze and bounded shutdown drain included.",
+      "currentVerification": "Final release and full automated suites pass. Per-feature native/provider acceptance is not inferred from aggregate tests.",
+      "status": "Integrated; native/account acceptance remains scoped",
       "evidence": [
         "STATUS.md",
         "docs/heyclicky-parity/feature-ledger.md",
-        "docs/verification/2026-10-28-baseline.json"
+        "docs/verification/2026-10-28-baseline.json",
+        "docs/verification/2026-10-28-mvp-checkpoint.md"
       ]
     },
     {
@@ -1518,5 +1527,15 @@
         "docs/verification/2026-10-28-baseline.json"
       ]
     }
-  ]
+  ],
+  "latestMvpCheckpoint": {
+    "observedAt": "2026-10-28T05:54:09.538Z",
+    "sourceRevision": "f1b0c94b71603664efc516f0f75328e0c3e8b4e8",
+    "automatedTestsPassed": 3072,
+    "requestedFeatures": 99,
+    "totalLedgerIds": 101,
+    "completeFeatureAcceptance": false,
+    "visibleNativeUi": "blocked by active desktop; safe-idle follow-up",
+    "report": "docs/verification/2026-10-28-mvp-checkpoint.md"
+  }
 }
